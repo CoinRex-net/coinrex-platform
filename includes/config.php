@@ -321,6 +321,8 @@ define('AUTH_URL', BASE_URL . '/auth');
 // Security Keys
 define('CSRF_KEY', getenv('COINREX_CSRF_KEY') ?: '');
 define('ENCRYPTION_KEY', getenv('COINREX_ENCRYPTION_KEY') ?: '');
+define('BITCOTASKS_SECRET_KEY', trim((string) (getenv('COINREX_BITCOTASKS_SECRET_KEY') ?: '')));
+define('BITCOTASKS_ALLOWED_IPS', trim((string) (getenv('COINREX_BITCOTASKS_ALLOWED_IPS') ?: '')));
 
 // Site Settings
 define('SITE_NAME', 'CoinRex');
