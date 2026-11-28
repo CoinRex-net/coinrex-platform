@@ -49,24 +49,7 @@ require_once __DIR__ . '/../includes/header.php';
         <p>Premium guides, product updates, and strategic insights for LearnHub, BoostHub, DevHub, and rewards.</p>
     </section>
 
-    <?php if ($leaderboardAd): ?>
-        <section class="blog-ad blog-ad-leaderboard">
-            <span class="ad-badge">Sponsored</span>
-            <?php if (!empty($leaderboardAd['target_url'])): ?><a href="<?php echo htmlspecialchars((string) $leaderboardAd['target_url'], ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="nofollow sponsored noopener"><?php endif; ?>
-                <?php if ((($leaderboardAd['ad_type'] ?? '') === 'image' || ($leaderboardAd['ad_type'] ?? '') === 'gif') && !empty($leaderboardAd['media_url'])): ?>
-                    <img src="<?php echo htmlspecialchars((string) $leaderboardAd['media_url'], ENT_QUOTES, 'UTF-8'); ?>" alt="Sponsored Ad" class="ad-media">
-                <?php else: ?>
-                    <h4><?php echo htmlspecialchars((string) ($leaderboardAd['title'] ?? 'Sponsored'), ENT_QUOTES, 'UTF-8'); ?></h4>
-                    <p><?php echo htmlspecialchars((string) ($leaderboardAd['description'] ?? ''), ENT_QUOTES, 'UTF-8'); ?></p>
-                    <?php if (!empty($leaderboardAd['cta_text']) && !empty($leaderboardAd['target_url'])): ?>
-                        <div style="margin-top:8px;"><span class="blog-ad-cta"><?php echo htmlspecialchars((string) $leaderboardAd['cta_text'], ENT_QUOTES, 'UTF-8'); ?></span></div>
-                    <?php endif; ?>
-                <?php endif; ?>
-            <?php if (!empty($leaderboardAd['target_url'])): ?></a><?php endif; ?>
-        </section>
-    <?php endif; ?>
-
-    <?php echo function_exists('blogRenderAadsUnit') ? blogRenderAadsUnit('blog-listing') : ''; ?>
+    <?php echo function_exists('blogRenderRotatingSponsorSlot') ? blogRenderRotatingSponsorSlot($leaderboardAd, 'blog-listing', 'Blog sponsor spotlight') : ''; ?>
 
     <form method="get" class="blog-search">
         <input type="text" name="q" placeholder="Search articles" value="<?php echo htmlspecialchars($q, ENT_QUOTES, 'UTF-8'); ?>" class="blog-search-input">

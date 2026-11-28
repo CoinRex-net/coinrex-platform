@@ -303,3 +303,30 @@ function blogRenderAadsUnit(string $surface = 'site'): string {
     <?php
     return (string) ob_get_clean();
 }
+
+/**
+ * Render exactly one sponsor source in a shared slot. When both an admin ad
+ * and A-ADS are available, choose one with an even per-request shuffle.
+ */
+function blogRenderRotatingSponsorSlot(?array $admin_ad, string $surface = 'site', string $label = 'Sponsor spotlight'): string {
+    $aads_html = blogRenderAadsUnit($surface);
+    $has_admin_ad = !empty($admin_ad);
+    $has_aads = trim($aads_html) !== '';
+
+    if (!$has_admin_ad) {
+        return $has_aads ? $aads_html : '';
+    }
+    if (!$has_aads) {
+        return blogRenderSponsorSpotlight($admin_ad, $surface, $label);
+    }
+
+    try {
+        $show_aads = random_int(0, 1) === 1;
+    } catch (Throwable $e) {
+        $show_aads = mt_rand(0, 1) === 1;
+    }
+
+    return $show_aads
+        ? $aads_html
+        : blogRenderSponsorSpotlight($admin_ad, $surface, $label);
+}

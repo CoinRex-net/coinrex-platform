@@ -42,6 +42,76 @@
     color-scheme: normal;
 }
 
+/* Admin-created sponsor creative when it wins the same shuffled Blog slot. */
+.blog-shell .sponsor-spotlight {
+    position: relative;
+    width: 100%;
+    margin: 18px 0;
+    overflow: hidden;
+    border: 1px solid rgba(99, 102, 241, 0.22);
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(79, 70, 229, 0.1), rgba(15, 23, 42, 0.78));
+    box-sizing: border-box;
+}
+
+.blog-shell .sponsor-spotlight__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin: 10px 14px 8px;
+    color: #a5b4fc;
+    font-size: 0.65rem;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.blog-shell .sponsor-spotlight__link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px;
+    color: inherit;
+    text-decoration: none;
+}
+
+.blog-shell .sponsor-spotlight--media .sponsor-spotlight__link {
+    display: block;
+    padding: 0;
+    line-height: 0;
+}
+
+.blog-shell .sponsor-spotlight__media {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 260px;
+    object-fit: contain;
+}
+
+.blog-shell .sponsor-spotlight__copy strong {
+    color: #f8fafc;
+    font-size: 1rem;
+}
+
+.blog-shell .sponsor-spotlight__copy p {
+    margin: 6px 0 0;
+    color: #cbd5e1;
+    font-size: 0.8rem;
+    line-height: 1.5;
+}
+
+.blog-shell .sponsor-spotlight__cta {
+    flex: 0 0 auto;
+    padding: 9px 13px;
+    border-radius: 999px;
+    color: #fff;
+    background: linear-gradient(135deg, #4f46e5, #2563eb);
+    font-size: 0.75rem;
+    font-weight: 900;
+}
+
 @media (max-width: 720px) {
     .coinrex-aads {
         margin: 14px 0;
@@ -52,5 +122,21 @@
     .coinrex-aads__label,
     .coinrex-aads__iframe {
         width: calc(100% - 16px);
+    }
+
+    .blog-shell .sponsor-spotlight {
+        margin: 14px 0;
+        border-radius: 13px;
+    }
+
+    .blog-shell .sponsor-spotlight__link {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .blog-shell .sponsor-spotlight__cta {
+        width: 100%;
+        text-align: center;
+        box-sizing: border-box;
     }
 }

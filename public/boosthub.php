@@ -222,8 +222,7 @@ require_once __DIR__ . '/../includes/header.php';
             </div>
         </div>
 
-        <?php echo function_exists('blogRenderSponsorSpotlight') ? blogRenderSponsorSpotlight($boosthub_spotlight_ad, 'boosthub', 'BoostHub sponsor spotlight') : ''; ?>
-        <?php echo function_exists('blogRenderAadsUnit') ? blogRenderAadsUnit('boosthub') : ''; ?>
+        <?php echo function_exists('blogRenderRotatingSponsorSlot') ? blogRenderRotatingSponsorSlot($boosthub_spotlight_ad, 'boosthub', 'BoostHub sponsor spotlight') : ''; ?>
 
         <!-- ── PENDING REVIEW PANEL ── -->
         <?php if ($is_logged_in): ?>

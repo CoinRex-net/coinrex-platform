@@ -246,24 +246,7 @@ require_once __DIR__ . '/../includes/header.php';
 </style>
 <?php endif; ?>
 <main class="blog-shell">
-    <?php if ($postLeaderboardAd): ?>
-        <section class="blog-ad blog-ad-leaderboard" style="margin-bottom:14px;">
-            <span class="ad-badge">Sponsored</span>
-            <?php if (!empty($postLeaderboardAd['target_url'])): ?><a href="<?php echo htmlspecialchars((string) $postLeaderboardAd['target_url'], ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="nofollow sponsored noopener"><?php endif; ?>
-                <?php if ((($postLeaderboardAd['ad_type'] ?? '') === 'image' || ($postLeaderboardAd['ad_type'] ?? '') === 'gif') && !empty($postLeaderboardAd['media_url'])): ?>
-                    <img src="<?php echo htmlspecialchars((string) $postLeaderboardAd['media_url'], ENT_QUOTES, 'UTF-8'); ?>" alt="Sponsored Ad" class="ad-media">
-                <?php else: ?>
-                    <h4><?php echo htmlspecialchars((string) ($postLeaderboardAd['title'] ?? 'Sponsored'), ENT_QUOTES, 'UTF-8'); ?></h4>
-                    <p><?php echo htmlspecialchars((string) ($postLeaderboardAd['description'] ?? ''), ENT_QUOTES, 'UTF-8'); ?></p>
-                    <?php if (!empty($postLeaderboardAd['cta_text']) && !empty($postLeaderboardAd['target_url'])): ?>
-                        <div style="margin-top:8px;"><span class="blog-ad-cta"><?php echo htmlspecialchars((string) $postLeaderboardAd['cta_text'], ENT_QUOTES, 'UTF-8'); ?></span></div>
-                    <?php endif; ?>
-                <?php endif; ?>
-            <?php if (!empty($postLeaderboardAd['target_url'])): ?></a><?php endif; ?>
-        </section>
-    <?php endif; ?>
-
-    <?php echo function_exists('blogRenderAadsUnit') ? blogRenderAadsUnit('blog-post') : ''; ?>
+    <?php echo function_exists('blogRenderRotatingSponsorSlot') ? blogRenderRotatingSponsorSlot($postLeaderboardAd, 'blog-post', 'Blog sponsor spotlight') : ''; ?>
 
     <div class="post-layout">
         <section class="post-main">

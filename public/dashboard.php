@@ -475,8 +475,7 @@ require_once __DIR__ . '/../includes/header.php';
             </div>
         </section>
 
-        <?php echo function_exists('blogRenderSponsorSpotlight') ? blogRenderSponsorSpotlight($dashboard_rexhub_spotlight_ad, 'dashboard-rexhub', 'RexHub sponsor spotlight') : ''; ?>
-        <?php echo function_exists('blogRenderAadsUnit') ? blogRenderAadsUnit('dashboard-rexhub') : ''; ?>
+        <?php echo function_exists('blogRenderRotatingSponsorSlot') ? blogRenderRotatingSponsorSlot($dashboard_rexhub_spotlight_ad, 'dashboard-rexhub', 'RexHub sponsor spotlight') : ''; ?>
 
         <?php if ($pro_weekly_streak_state !== null): ?>
             <?php require __DIR__ . '/../includes/dashboard/pro-weekly-streak.php'; ?>

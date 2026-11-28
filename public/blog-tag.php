@@ -11,6 +11,7 @@ if (!$tag) { http_response_code(404); die('Tag not found'); }
 $stmt = $db->prepare("SELECT p.* FROM blog_posts p JOIN blog_post_tags pt ON pt.post_id=p.id WHERE pt.tag_id=? AND p.status='published' ORDER BY COALESCE(p.published_at,p.created_at) DESC");
 $stmt->execute([(int)$tag['id']]);
 $posts = $stmt->fetchAll() ?: [];
+$tagLeaderboardAd = function_exists('blogGetRandomAdByPlacement') ? blogGetRandomAdByPlacement($db, 'blog_leaderboard') : null;
 require_once __DIR__ . '/../includes/header.php';
 ?>
 <link rel="stylesheet" href="<?php echo ASSETS_URL; ?>/css/blog.css">
@@ -20,7 +21,7 @@ require_once __DIR__ . '/../includes/header.php';
         <h1>Tag: <?php echo htmlspecialchars((string)$tag['name'], ENT_QUOTES, 'UTF-8'); ?></h1>
         <p>Topic-focused articles matched by tag relevance.</p>
     </section>
-    <?php echo function_exists('blogRenderAadsUnit') ? blogRenderAadsUnit('blog-tag') : ''; ?>
+    <?php echo function_exists('blogRenderRotatingSponsorSlot') ? blogRenderRotatingSponsorSlot($tagLeaderboardAd, 'blog-tag', 'Blog sponsor spotlight') : ''; ?>
     <div class="archive-list">
     <?php foreach ($posts as $post): ?>
         <?php $postImageUrl = blogFeaturedImageUrl($post['featured_image'] ?? ''); ?>
