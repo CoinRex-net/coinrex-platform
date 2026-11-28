@@ -14,11 +14,13 @@ $posts = $stmt->fetchAll() ?: [];
 require_once __DIR__ . '/../includes/header.php';
 ?>
 <link rel="stylesheet" href="<?php echo ASSETS_URL; ?>/css/blog.css">
+<link rel="stylesheet" href="<?php echo ASSETS_URL; ?>/css/aads-unit.css?v=<?php echo (int) @filemtime(dirname(__DIR__) . '/assets/css/aads-unit.css'); ?>">
 <main class="blog-shell">
     <section class="blog-hero">
         <h1>Tag: <?php echo htmlspecialchars((string)$tag['name'], ENT_QUOTES, 'UTF-8'); ?></h1>
         <p>Topic-focused articles matched by tag relevance.</p>
     </section>
+    <?php echo function_exists('blogRenderAadsUnit') ? blogRenderAadsUnit('blog-tag') : ''; ?>
     <div class="archive-list">
     <?php foreach ($posts as $post): ?>
         <?php $postImageUrl = blogFeaturedImageUrl($post['featured_image'] ?? ''); ?>

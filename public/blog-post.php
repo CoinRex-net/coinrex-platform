@@ -141,6 +141,7 @@ $canonical_url = $seo_base_url . '/blog-post.php/' . rawurlencode($slug);
 require_once __DIR__ . '/../includes/header.php';
 ?>
 <link rel="stylesheet" href="<?php echo ASSETS_URL; ?>/css/blog.css">
+<link rel="stylesheet" href="<?php echo ASSETS_URL; ?>/css/aads-unit.css?v=<?php echo (int) @filemtime(dirname(__DIR__) . '/assets/css/aads-unit.css'); ?>">
 <?php if ($isMarkdown): ?>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/5.5.1/github-markdown-dark.min.css">
 <style>
@@ -261,6 +262,8 @@ require_once __DIR__ . '/../includes/header.php';
             <?php if (!empty($postLeaderboardAd['target_url'])): ?></a><?php endif; ?>
         </section>
     <?php endif; ?>
+
+    <?php echo function_exists('blogRenderAadsUnit') ? blogRenderAadsUnit('blog-post') : ''; ?>
 
     <div class="post-layout">
         <section class="post-main">

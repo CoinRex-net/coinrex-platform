@@ -199,6 +199,7 @@ require_once __DIR__ . '/../includes/header.php';
 ?>
 
 <link rel="stylesheet" href="<?php echo ASSETS_URL; ?>/css/boosthub-premium.css?v=<?php echo (int) @filemtime(dirname(__DIR__) . '/assets/css/boosthub-premium.css'); ?>">
+<link rel="stylesheet" href="<?php echo ASSETS_URL; ?>/css/aads-unit.css?v=<?php echo (int) @filemtime(dirname(__DIR__) . '/assets/css/aads-unit.css'); ?>">
 
 <main class="boosthub-premium">
     <div class="boosthub-shell">
@@ -222,6 +223,7 @@ require_once __DIR__ . '/../includes/header.php';
         </div>
 
         <?php echo function_exists('blogRenderSponsorSpotlight') ? blogRenderSponsorSpotlight($boosthub_spotlight_ad, 'boosthub', 'BoostHub sponsor spotlight') : ''; ?>
+        <?php echo function_exists('blogRenderAadsUnit') ? blogRenderAadsUnit('boosthub') : ''; ?>
 
         <!-- ── PENDING REVIEW PANEL ── -->
         <?php if ($is_logged_in): ?>

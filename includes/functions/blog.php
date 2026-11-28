@@ -263,3 +263,43 @@ function blogGetRandomAdByPlacement(PDO $db, string $placement): ?array {
     $row = $stmt->fetch();
     return $row ?: null;
 }
+
+/**
+ * Render the shared A-ADS adaptive unit without altering the provider tag.
+ * The public unit ID is configurable so placements can be disabled or rotated
+ * without changing page templates.
+ */
+function blogRenderAadsUnit(string $surface = 'site'): string {
+    $enabled_value = strtolower(trim((string) (getenv('COINREX_AADS_ENABLED') ?: 'true')));
+    if (in_array($enabled_value, ['0', 'false', 'no', 'off'], true)) {
+        return '';
+    }
+
+    $unit_id = trim((string) (getenv('COINREX_AADS_UNIT_ID') ?: '2463580'));
+    if (!preg_match('/^[1-9][0-9]{0,19}$/D', $unit_id)) {
+        return '';
+    }
+
+    $surface = preg_replace('/[^a-z0-9_-]/i', '', $surface) ?: 'site';
+    $frame_id = 'aads-frame-' . $unit_id . '-' . $surface;
+    $source = 'https://acceptable.a-ads.com/' . rawurlencode($unit_id) . '/?size=Adaptive';
+
+    ob_start();
+    ?>
+    <!-- BEGIN AADS AD UNIT <?php echo htmlspecialchars($unit_id, ENT_QUOTES, 'UTF-8'); ?> -->
+    <aside class="coinrex-aads coinrex-aads--<?php echo htmlspecialchars($surface, ENT_QUOTES, 'UTF-8'); ?>" aria-label="Advertisement">
+        <span class="coinrex-aads__label">Advertisement</span>
+        <div class="coinrex-aads__frame" id="<?php echo htmlspecialchars($frame_id, ENT_QUOTES, 'UTF-8'); ?>">
+            <iframe
+                class="coinrex-aads__iframe"
+                data-aa="<?php echo htmlspecialchars($unit_id, ENT_QUOTES, 'UTF-8'); ?>"
+                src="<?php echo htmlspecialchars($source, ENT_QUOTES, 'UTF-8'); ?>"
+                title="Sponsored advertisement"
+                scrolling="no"
+                loading="lazy"></iframe>
+        </div>
+    </aside>
+    <!-- END AADS AD UNIT <?php echo htmlspecialchars($unit_id, ENT_QUOTES, 'UTF-8'); ?> -->
+    <?php
+    return (string) ob_get_clean();
+}

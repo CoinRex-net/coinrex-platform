@@ -378,6 +378,7 @@ require_once __DIR__ . '/../includes/header.php';
 <link rel="stylesheet" href="<?php echo ASSETS_URL; ?>/css/rexhub-spotlight.css?v=<?php echo (int) @filemtime(dirname(__DIR__) . '/assets/css/rexhub-spotlight.css'); ?>">
 <link rel="stylesheet" href="<?php echo ASSETS_URL; ?>/css/pro-weekly-streak.css?v=<?php echo (int) @filemtime(dirname(__DIR__) . '/assets/css/pro-weekly-streak.css'); ?>">
 <link rel="stylesheet" href="<?php echo ASSETS_URL; ?>/css/engagement.css?v=<?php echo (int) @filemtime(dirname(__DIR__) . '/assets/css/engagement.css'); ?>">
+<link rel="stylesheet" href="<?php echo ASSETS_URL; ?>/css/aads-unit.css?v=<?php echo (int) @filemtime(dirname(__DIR__) . '/assets/css/aads-unit.css'); ?>">
 
 <?php if($engagement_announcement): ?>
 <div class="eng-overlay" id="announcementModal">
@@ -475,6 +476,7 @@ require_once __DIR__ . '/../includes/header.php';
         </section>
 
         <?php echo function_exists('blogRenderSponsorSpotlight') ? blogRenderSponsorSpotlight($dashboard_rexhub_spotlight_ad, 'dashboard-rexhub', 'RexHub sponsor spotlight') : ''; ?>
+        <?php echo function_exists('blogRenderAadsUnit') ? blogRenderAadsUnit('dashboard-rexhub') : ''; ?>
 
         <?php if ($pro_weekly_streak_state !== null): ?>
             <?php require __DIR__ . '/../includes/dashboard/pro-weekly-streak.php'; ?>

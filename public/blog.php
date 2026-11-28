@@ -42,6 +42,7 @@ if ($infeedAfterPost > 20) $infeedAfterPost = 20;
 require_once __DIR__ . '/../includes/header.php';
 ?>
 <link rel="stylesheet" href="<?php echo ASSETS_URL; ?>/css/blog.css">
+<link rel="stylesheet" href="<?php echo ASSETS_URL; ?>/css/aads-unit.css?v=<?php echo (int) @filemtime(dirname(__DIR__) . '/assets/css/aads-unit.css'); ?>">
 <main class="blog-shell">
     <section class="blog-hero">
         <h1>CoinRex Blog</h1>
@@ -64,6 +65,8 @@ require_once __DIR__ . '/../includes/header.php';
             <?php if (!empty($leaderboardAd['target_url'])): ?></a><?php endif; ?>
         </section>
     <?php endif; ?>
+
+    <?php echo function_exists('blogRenderAadsUnit') ? blogRenderAadsUnit('blog-listing') : ''; ?>
 
     <form method="get" class="blog-search">
         <input type="text" name="q" placeholder="Search articles" value="<?php echo htmlspecialchars($q, ENT_QUOTES, 'UTF-8'); ?>" class="blog-search-input">

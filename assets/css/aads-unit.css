@@ -1,0 +1,56 @@
+/* Shared A-ADS adaptive placement used across public hub and blog surfaces. */
+.coinrex-aads {
+    position: relative;
+    width: 100%;
+    margin: 18px 0;
+    padding: 12px 0 10px;
+    overflow: hidden;
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    border-radius: 16px;
+    background: rgba(15, 23, 42, 0.46);
+    box-sizing: border-box;
+}
+
+.coinrex-aads__label {
+    display: block;
+    width: 70%;
+    margin: 0 auto 7px;
+    color: #64748b;
+    font-size: 0.6rem;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    line-height: 1;
+    text-align: right;
+    text-transform: uppercase;
+}
+
+.coinrex-aads__frame {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    margin: auto;
+}
+
+.coinrex-aads__iframe {
+    display: block;
+    width: 70%;
+    height: 150px;
+    margin: auto;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    color-scheme: normal;
+}
+
+@media (max-width: 720px) {
+    .coinrex-aads {
+        margin: 14px 0;
+        padding: 10px 0 8px;
+        border-radius: 13px;
+    }
+
+    .coinrex-aads__label,
+    .coinrex-aads__iframe {
+        width: calc(100% - 16px);
+    }
+}
