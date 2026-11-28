@@ -101,16 +101,19 @@ if ($allowedIps && !in_array($sourceIp, $allowedIps, true)) {
 // dashboard test tool and does not weaken authentication because the signed
 // payload is still mandatory.
 $input = array_merge($_GET, $_POST);
-$subId = bitcoTasksShortText($input['subId'] ?? '', 100);
-$transId = bitcoTasksShortText($input['transId'] ?? '', 100);
-$rewardRaw = trim((string) ($input['reward'] ?? ''));
+$subId = is_string($input['subId'] ?? null) ? $input['subId'] : '';
+$transId = is_string($input['transId'] ?? null) ? $input['transId'] : '';
+$rewardRaw = is_string($input['reward'] ?? null) ? $input['reward'] : '';
 $signature = strtolower(trim((string) ($input['signature'] ?? '')));
-$postbackStatus = trim((string) ($input['status'] ?? ''));
+$postbackStatus = is_string($input['status'] ?? null) ? $input['status'] : '';
 
 if ($subId === '' || $transId === '' || $rewardRaw === '' || $signature === '' || $postbackStatus === '') {
     bitcoTasksRespond(400, 'ERROR: Missing required parameters');
 }
-if (!ctype_digit($subId) || (int) $subId <= 0) {
+// CoinRex sends the canonical decimal users.id as BitcoTasks' subId. Compare
+// that representation byte-for-byte: no trimming, truncation, padding,
+// leading zero removal, or partial matching is allowed.
+if (!preg_match('/^[1-9][0-9]{0,9}$/D', $subId)) {
     bitcoTasksRespond(422, 'ERROR: Invalid subId');
 }
 if (!preg_match('/^[A-Za-z0-9._:-]{1,100}$/', $transId)) {
@@ -137,6 +140,9 @@ try {
 }
 
 $userId = (int) $subId;
+if ((string) $userId !== $subId) {
+    bitcoTasksRespond(422, 'ERROR: Invalid subId');
+}
 $user = getUserById($userId);
 if (!$user) {
     bitcoTasksRespond(422, 'ERROR: User not found');
