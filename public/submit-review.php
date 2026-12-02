@@ -319,7 +319,11 @@ if ($project_id > 0 && !isset($_SESSION['submit_review_started_at'][$project_id]
     $_SESSION['submit_review_started_at'][$project_id] = time();
 }
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_review'])) {
+// Treat every POST to this dedicated endpoint as a submission. The submit
+// button is disabled by JavaScript while the request is in flight, and disabled
+// controls are not included in form data. Depending on a button name/value here
+// therefore caused valid submissions to bypass the handler without an error.
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     foreach ($form as $key => $value) {
         $form[$key] = trim((string)($_POST[$key] ?? $value));
     }
@@ -359,7 +363,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_review'])) {
 
         $errors = [];
         foreach ($experience_score_fields as $score_field => $score_config) {
-            if (!coinrexReviewRatingIsValid($form[$score_field] ?? '')) {
+            $score_value = trim((string) ($form[$score_field] ?? ''));
+            if ($score_value !== '' && !coinrexReviewRatingIsValid($score_value)) {
                 $errors[] = ($score_config['label'] ?? 'Category rating') . ' must be rated from 1 to 5.';
             }
         }
@@ -537,7 +542,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_review'])) {
                         eligibility_check_id, eligibility_status, eligibility_wallet_address, eligibility_chain_id, eligibility_contract_address" : "") . ($reviews_has_verification_method ? ",
                         verification_method" : "") . ($reviews_has_instant_check_id ? ", instant_check_id" : "") . "
                     ) VALUES (
-                        ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?" . ($reviews_has_eligibility_columns ? ",
+                        ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?" . ($reviews_has_eligibility_columns ? ",
                         ?, ?, ?, ?, ?" : "") . ($reviews_has_verification_method ? ", ?" : "") . ($reviews_has_instant_check_id ? ", ?" : "") . "
                     )";
 
