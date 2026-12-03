@@ -1,4 +1,3 @@
-
 <?php
 $page_title = 'Developer Verification Application';
 $activePage = 'get-verified';
