@@ -88,6 +88,11 @@ function validateApproveEligibility(PDO $db, $review, $wallet_reuse_threshold = 
 $db = getDBConnection();
 ensureLevelEngineSchema($db);
 ensureRewardClaimSchema($db);
+// Approval helpers can initialize the early-airdrop schema. That initializer
+// may run DDL, which implicitly commits an active MySQL transaction. Run it
+// before moderation starts so the review, reward, counters, and notification
+// remain in one transaction through the explicit commit below.
+ensureEarlyAirdropSchema($db);
 ensureReviewEligibilitySchema($db);
 reviewEligibilityMonitoringEnsureSchema($db);
 $current_admin = getCurrentAdmin();
