@@ -1,11 +1,16 @@
 <?php
-// Start session
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
-
+// Load the main application configuration before starting a session. It sets
+// CoinRex's shared session save path and cookie options; starting a default PHP
+// session first makes DevHub and the central auth page read different session
+// stores, which creates an auth redirect loop for already signed-in users.
 if (!defined('BASE_URL')) {
     require_once __DIR__ . '/../../includes/config.php';
+}
+
+// Defensive fallback for unusual bootstrap paths that intentionally skip the
+// main session initializer while still including this DevHub configuration.
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
 }
 
 // DevHub Session Keys (legacy support)
