@@ -38,6 +38,37 @@
     font-weight: 700;
 }
 
+.section-direction-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 11px;
+    border: 1px solid rgba(59, 130, 246, 0.22);
+    border-radius: 999px;
+    background: rgba(59, 130, 246, 0.08);
+    color: var(--color-primary-light);
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1;
+    text-decoration: none;
+    transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.section-direction-link:hover {
+    border-color: rgba(59, 130, 246, 0.42);
+    background: rgba(59, 130, 246, 0.14);
+    transform: translateX(2px);
+}
+
+.section-direction-link:focus-visible {
+    outline: 2px solid var(--color-primary-light);
+    outline-offset: 2px;
+}
+
+.section-direction-link i {
+    font-size: 0.68rem;
+}
+
 /* =============================================
    NOTICE
    ============================================= */
