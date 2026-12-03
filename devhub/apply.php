@@ -13,7 +13,7 @@ $cooldown_seconds = 10 * 24 * 60 * 60;
 $identity_change_wait_seconds = 30 * 24 * 60 * 60;
 
 $stmt = $db->prepare("
-    SELECT id, full_name, username, email, password, has_verified_badge
+    SELECT *
     FROM users
     WHERE id = ?
     LIMIT 1
@@ -208,7 +208,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $state = buildDeveloperVerificationState($verification, $user, $user_id, $cooldown_seconds, $identity_change_wait_seconds);
 }
 
-if ($state['status'] === 'approved' && (int) ($user['has_verified_badge'] ?? 0) === 0) {
+if (
+    $state['status'] === 'approved'
+    && (int) ($user['has_verified_badge'] ?? 0) === 0
+    && function_exists('tableHasColumn')
+    && tableHasColumn('users', 'has_verified_badge')
+) {
     try {
         $stmt = $db->prepare("
             UPDATE users

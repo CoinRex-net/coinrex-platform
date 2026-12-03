@@ -102,8 +102,11 @@ if (!function_exists('isVerifiedDeveloper')) {
             }
         }
 
+        // Select the row instead of naming optional verification columns.
+        // Some deployed databases predate one or both badge columns; naming a
+        // missing column here causes a production-only fatal/blank response.
         $stmt = $db->prepare("
-            SELECT is_developer_verified, has_verified_badge
+            SELECT *
             FROM users
             WHERE id = ?
             LIMIT 1
