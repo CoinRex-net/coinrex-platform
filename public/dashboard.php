@@ -905,11 +905,11 @@ require_once __DIR__ . '/../includes/header.php';
                                 <span class="action-icon-btn-lock">🔒</span>
                             </span>
                         <?php endif; ?>
-                        <a href="<?php echo BASE_URL; ?>/public/my-reviews.php" class="action-icon-btn" title="My Reviews">
-                            <span class="action-icon-btn-icon"><i class="fas fa-clipboard-check" aria-hidden="true"></i></span>
-                            <span class="action-icon-btn-label">My Reviews</span>
-                        </a>
                     <?php endif; ?>
+                    <a href="<?php echo BASE_URL; ?>/public/my-reviews.php" class="action-icon-btn" title="My Reviews">
+                        <span class="action-icon-btn-icon"><i class="fas fa-clipboard-check" aria-hidden="true"></i></span>
+                        <span class="action-icon-btn-label">My Reviews</span>
+                    </a>
                     <?php if ($show_projects_feature && userCanAccessProjectReviewArea($user)): ?>
                         <a href="<?php echo BASE_URL; ?>/public/projects.php" class="action-icon-btn" title="View Projects">
                             <span class="action-icon-btn-icon">📁</span>
@@ -1121,12 +1121,10 @@ require_once __DIR__ . '/../includes/header.php';
         <section class="card reviews-card">
             <div class="section-head">
                 <h3>Recent Reviews</h3>
-                <?php if ($show_reviews_feature): ?>
-                    <a class="section-direction-link" href="<?php echo BASE_URL; ?>/public/my-reviews.php" aria-label="View all my reviews">
-                        <span>My Reviews</span>
-                        <i class="fas fa-arrow-right" aria-hidden="true"></i>
-                    </a>
-                <?php endif; ?>
+                <a class="section-direction-link" href="<?php echo BASE_URL; ?>/public/my-reviews.php" aria-label="View all my reviews">
+                    <span>My Reviews</span>
+                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                </a>
             </div>
             <div class="reviews-list">
                 <?php if (!empty($recent_reviews)): ?>
