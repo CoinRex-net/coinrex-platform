@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 $page_title = 'Projects';
 $activePage = 'projects';
 require_once __DIR__ . '/includes/header.php';
@@ -80,7 +80,7 @@ if ($has_feature_status_column) {
           AND COALESCE(avg_rating, 0) >= ?
           AND COALESCE(total_reviews, 0) >= ?
           AND LOWER(COALESCE(NULLIF(TRIM(feature_status), ''), 'none')) = 'none'
-          AND COALESCE(is_featured, 0) = 0
+          " . ($has_featured_column ? 'AND COALESCE(is_featured, 0) = 0' : '') . "
     ";
     $sync_stmt = $db->prepare($sync_pending_review_sql);
     $sync_stmt->execute([$feature_rating_threshold, $feature_review_threshold]);
@@ -158,7 +158,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                       AND COALESCE(avg_rating, 0) >= ?
                       AND COALESCE(total_reviews, 0) >= ?
                       AND LOWER(COALESCE(NULLIF(TRIM(feature_status), ''), 'none')) = 'none'
-                      AND COALESCE(is_featured, 0) = 0
+                      " . ($has_featured_column ? 'AND COALESCE(is_featured, 0) = 0' : '') . "
                 ");
                 $feature_pending_stmt->execute([$project_id, $feature_rating_threshold, $feature_review_threshold]);
                 $created_feature_queue_now = $feature_pending_stmt->rowCount() > 0;
@@ -493,42 +493,42 @@ if (!empty($projects)) {
 
 $promotion_overview_stmt = $db->query("
     SELECT
-        COALESCE(SUM(CASE WHEN COALESCE(is_featured, 0) = 1 THEN 1 ELSE 0 END), 0) AS featured_live,
-        COALESCE(SUM(CASE WHEN LOWER(COALESCE(NULLIF(TRIM(feature_status), ''), 'none')) = 'eligible' THEN 1 ELSE 0 END), 0) AS eligible_count,
-        COALESCE(SUM(CASE WHEN LOWER(COALESCE(NULLIF(TRIM(feature_status), ''), 'none')) = 'pending_review' THEN 1 ELSE 0 END), 0) AS feature_queue_count,
-        COALESCE(SUM(CASE WHEN LOWER(COALESCE(NULLIF(TRIM(priority_review_status), ''), 'none')) = 'requested' THEN 1 ELSE 0 END), 0) AS priority_requested_count,
-        COALESCE(SUM(CASE WHEN LOWER(COALESCE(NULLIF(TRIM(priority_review_status), ''), 'none')) = 'active' THEN 1 ELSE 0 END), 0) AS priority_active_count,
-        COALESCE(SUM(CASE WHEN COALESCE(is_sponsored, 0) = 1 THEN 1 ELSE 0 END), 0) AS sponsored_live,
-        COALESCE(SUM(CASE WHEN LOWER(COALESCE(NULLIF(TRIM(sponsored_status), ''), 'none')) = 'requested' THEN 1 ELSE 0 END), 0) AS sponsored_requested_count
-    FROM projects
+        COALESCE(SUM(CASE WHEN {$featured_select} = 1 THEN 1 ELSE 0 END), 0) AS featured_live,
+        COALESCE(SUM(CASE WHEN {$feature_status_select} = 'eligible' THEN 1 ELSE 0 END), 0) AS eligible_count,
+        COALESCE(SUM(CASE WHEN {$feature_status_select} = 'pending_review' THEN 1 ELSE 0 END), 0) AS feature_queue_count,
+        COALESCE(SUM(CASE WHEN {$priority_review_status_select} = 'requested' THEN 1 ELSE 0 END), 0) AS priority_requested_count,
+        COALESCE(SUM(CASE WHEN {$priority_review_status_select} = 'active' THEN 1 ELSE 0 END), 0) AS priority_active_count,
+        COALESCE(SUM(CASE WHEN {$sponsored_select} = 1 THEN 1 ELSE 0 END), 0) AS sponsored_live,
+        COALESCE(SUM(CASE WHEN {$sponsored_status_select} = 'requested' THEN 1 ELSE 0 END), 0) AS sponsored_requested_count
+    FROM projects p
 ")->fetch() ?: [];
 
 $promotion_queue_stmt = $db->query("
-    SELECT id, name, category, approval_status,
-           COALESCE(is_featured, 0) AS is_featured,
-           COALESCE(is_sponsored, 0) AS is_sponsored,
-           LOWER(COALESCE(NULLIF(TRIM(feature_status), ''), 'none')) AS feature_status,
-           LOWER(COALESCE(NULLIF(TRIM(priority_review_status), ''), 'none')) AS priority_review_status,
-           LOWER(COALESCE(NULLIF(TRIM(sponsored_status), ''), 'none')) AS sponsored_status,
-           COALESCE(total_reviews, 0) AS total_reviews,
-           COALESCE(avg_rating, 0) AS avg_rating
-    FROM projects
-    WHERE LOWER(COALESCE(NULLIF(TRIM(approval_status), ''), 'pending')) = 'approved'
+    SELECT p.id, p.name, p.category, p.approval_status,
+           {$featured_select} AS is_featured,
+           {$sponsored_select} AS is_sponsored,
+           {$feature_status_select} AS feature_status,
+           {$priority_review_status_select} AS priority_review_status,
+           {$sponsored_status_select} AS sponsored_status,
+           COALESCE(p.total_reviews, 0) AS total_reviews,
+           COALESCE(p.avg_rating, 0) AS avg_rating
+    FROM projects p
+    WHERE LOWER(COALESCE(NULLIF(TRIM(p.approval_status), ''), 'pending')) = 'approved'
       AND (
-            LOWER(COALESCE(NULLIF(TRIM(feature_status), ''), 'none')) IN ('eligible', 'pending_review')
-         OR LOWER(COALESCE(NULLIF(TRIM(priority_review_status), ''), 'none')) = 'requested'
-         OR LOWER(COALESCE(NULLIF(TRIM(sponsored_status), ''), 'none')) = 'requested'
-         OR COALESCE(is_sponsored, 0) = 1
+            {$feature_status_select} IN ('eligible', 'pending_review')
+         OR {$priority_review_status_select} = 'requested'
+         OR {$sponsored_status_select} = 'requested'
+         OR {$sponsored_select} = 1
       )
     ORDER BY
         CASE
-            WHEN LOWER(COALESCE(NULLIF(TRIM(priority_review_status), ''), 'none')) = 'requested' THEN 0
-            WHEN LOWER(COALESCE(NULLIF(TRIM(feature_status), ''), 'none')) = 'pending_review' THEN 1
-            WHEN LOWER(COALESCE(NULLIF(TRIM(sponsored_status), ''), 'none')) = 'requested' THEN 2
+            WHEN {$priority_review_status_select} = 'requested' THEN 0
+            WHEN {$feature_status_select} = 'pending_review' THEN 1
+            WHEN {$sponsored_status_select} = 'requested' THEN 2
             WHEN LOWER(COALESCE(NULLIF(TRIM(feature_status), ''), 'none')) = 'eligible' THEN 3
             ELSE 4
         END,
-        created_at DESC
+        p.created_at DESC
     LIMIT 40
 ")->fetchAll() ?: [];
 
