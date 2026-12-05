@@ -615,8 +615,13 @@ function renderReviewFeedCard(array $review, int $index, int $offset, bool $is_p
             </div>
 
             <div class="review-comments-template" id="review-comments-<?php echo $review_id; ?>" hidden>
-                <aside class="comments-project-summary" aria-label="Selected project">
-                    <span class="comments-project-eyebrow">Selected project</span>
+                <aside class="comments-project-summary is-collapsed" aria-label="Selected project">
+                    <div class="comments-project-controls">
+                        <span class="comments-project-eyebrow">Selected project</span>
+                        <button type="button" class="comments-project-toggle" data-toggle-project-details aria-expanded="false">
+                            <span>Show details</span><i class="fas fa-chevron-down" aria-hidden="true"></i>
+                        </button>
+                    </div>
                     <span class="review-project-logo-wrap comments-project-logo<?php echo $project_logo !== '' ? ' has-logo-image' : ' is-fallback'; ?>"<?php if ($project_logo !== ''): ?> style="background-image: url('<?php echo esc($project_logo); ?>');" aria-label="<?php echo esc($project_name); ?> logo"<?php endif; ?>>
                         <span class="review-project-logo-fallback"><?php echo esc($project_initials); ?></span>
                     </span>
@@ -639,14 +644,18 @@ function renderReviewFeedCard(array $review, int $index, int $offset, bool $is_p
                 <section class="comments-discussion" aria-label="Review comments">
                 <div class="comments-modal-head">
                     <span>Comments<?php if ($comment_count > 0): ?> (<?php echo number_format($comment_count); ?>)<?php endif; ?></span>
-                    <strong><?php echo esc($review['project_name'] ?? 'Review'); ?></strong>
                 </div>
                 <?php if ($current_user && !$current_user_commented): ?>
                     <form method="POST" class="comment-compose-form">
                         <input type="hidden" name="csrf_token" value="<?php echo esc(appCsrfToken()); ?>">
                         <input type="hidden" name="action" value="submit_review_comment">
                         <input type="hidden" name="review_id" value="<?php echo $review_id; ?>">
-                        <label>Write a comment<textarea name="comment_text" maxlength="500" rows="3" placeholder="@user #tag $REX" required></textarea></label>
+                        <label>Write a comment
+                            <span class="comment-input-wrap">
+                                <textarea name="comment_text" maxlength="500" rows="3" placeholder="@username #tag $REX" required></textarea>
+                                <span class="comment-colored-placeholder" aria-hidden="true"><span class="comment-token mention">@username</span> <span class="comment-token tag">#tag</span> <span class="comment-token currency">$REX</span></span>
+                            </span>
+                        </label>
                         <button type="submit">Comment</button>
                     </form>
                 <?php elseif (!$current_user): ?>
@@ -1233,6 +1242,14 @@ require_once __DIR__ . '/../includes/header.php';
     });
 
     document.addEventListener('click', function(e) {
+        const toggle = e.target.closest('[data-toggle-project-details]');
+        if (toggle && commentsModalBody.contains(toggle)) {
+            const summary = toggle.closest('.comments-project-summary');
+            const collapsed = summary.classList.toggle('is-collapsed');
+            toggle.setAttribute('aria-expanded', String(!collapsed));
+            toggle.querySelector('span').textContent = collapsed ? 'Show details' : 'Hide details';
+            return;
+        }
         const commentsBtn = e.target.closest('[data-comments-review]');
         if (!commentsBtn || !commentsModal || !commentsModalBody) return;
         e.preventDefault();
