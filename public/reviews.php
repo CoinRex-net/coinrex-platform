@@ -584,7 +584,7 @@ function renderReviewFeedCard(array $review, int $index, int $offset, bool $is_p
                         <input type="hidden" name="action" value="cast_experience_vote">
                         <input type="hidden" name="review_id" value="<?php echo $review_id; ?>">
                         <button type="submit" name="vote_type" value="same_experience" class="engagement-btn" title="<?php echo esc($vote_reason ?: 'Same experience: spend 10RR and earn 1 $REX.'); ?>" aria-describedby="vote-status-<?php echo $review_id; ?>" <?php echo $can_vote ? '' : 'disabled'; ?>>
-                            <i class="fas fa-check"></i><span>Same</span><strong><?php echo number_format($same_count); ?></strong>
+                            <i class="fas fa-heart" aria-hidden="true"></i><span>Same</span><strong><?php echo number_format($same_count); ?></strong>
                         </button>
                     </form>
                     <form method="POST" action="" class="engagement-action-form">
@@ -592,7 +592,7 @@ function renderReviewFeedCard(array $review, int $index, int $offset, bool $is_p
                         <input type="hidden" name="action" value="cast_experience_vote">
                         <input type="hidden" name="review_id" value="<?php echo $review_id; ?>">
                         <button type="submit" name="vote_type" value="different_experience" class="engagement-btn" title="<?php echo esc($vote_reason ?: 'Different experience: spend 10RR and earn 1 $REX.'); ?>" aria-describedby="vote-status-<?php echo $review_id; ?>" <?php echo $can_vote ? '' : 'disabled'; ?>>
-                            <i class="fas fa-code-compare"></i><span>Different</span><strong><?php echo number_format($different_count); ?></strong>
+                            <i class="fas fa-heart-crack" aria-hidden="true"></i><span>Different</span><strong><?php echo number_format($different_count); ?></strong>
                         </button>
                     </form>
                     <form method="POST" action="" class="engagement-action-form">
@@ -937,10 +937,10 @@ require_once __DIR__ . '/../includes/header.php';
             <div class="review-bottom-row" style="margin-top:0;">
                 <div class="review-engagement-bar" style="margin-bottom:14px;">
                     <button type="button" class="engagement-btn" disabled>
-                        <i class="fas fa-check"></i><span>Same</span><strong id="modalSameCount">0</strong>
+                        <i class="fas fa-heart" aria-hidden="true"></i><span>Same</span><strong id="modalSameCount">0</strong>
                     </button>
                     <button type="button" class="engagement-btn" disabled>
-                        <i class="fas fa-code-compare"></i><span>Different</span><strong id="modalDifferentCount">0</strong>
+                        <i class="fas fa-heart-crack" aria-hidden="true"></i><span>Different</span><strong id="modalDifferentCount">0</strong>
                     </button>
                     <button type="button" class="engagement-btn" disabled>
                         <i class="fas fa-arrow-up"></i><span>Up</span><strong id="modalUpCount">0</strong>
