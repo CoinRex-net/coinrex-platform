@@ -215,6 +215,7 @@ $reviews_stmt = $db->prepare("SELECT
     ap.expires_at AS priority_expires_at,
     p.name AS project_name,
     p.logo AS project_logo,
+    p.description AS project_description,
     p.category AS project_category,
     {$featured_select} AS is_featured,
     {$sponsored_select} AS is_sponsored,
@@ -415,7 +416,7 @@ function hydrateReviewFeedEngagement(array $reviews, PDO $db, ?array $current_us
         " . ($current_user ? "LEFT JOIN review_comment_likes l ON l.comment_id = c.id AND l.user_id = " . (int) $current_user['id'] : "") . "
         WHERE c.review_id IN ($placeholders)
           AND c.status = 'visible'
-        ORDER BY c.created_at DESC
+        ORDER BY c.created_at DESC, c.id DESC
     ");
     $comment_stmt->execute($ids);
     foreach ($comment_stmt->fetchAll() ?: [] as $comment) {
@@ -430,7 +431,7 @@ function hydrateReviewFeedEngagement(array $reviews, PDO $db, ?array $current_us
 
 $reviews = hydrateReviewFeedEngagement($reviews, $db, $current_user);
 
-function renderReviewFeedCard(array $review, int $index, int $offset, bool $is_public_view, ?array $current_user, ?array $current_user_level_state, array $experience_votes, array $slot_costs) {
+function renderReviewFeedCard(array $review, int $index, int $offset, bool $is_public_view, ?array $current_user, ?array $current_user_level_state, array $experience_votes, array $slot_costs, ?array $rexrank_stats) {
     $wallet = walletTypeLabel($review['wallet_address'] ?? '');
     $rating = (float)($review['rating'] ?? 0);
     $full_name = trim((string) ($review['full_name'] ?? ''));
@@ -454,10 +455,25 @@ function renderReviewFeedCard(array $review, int $index, int $offset, bool $is_p
     $read_rate = $impression_count > 0 ? round(($read_full_count / max(1, $impression_count)) * 100, 1) : 0;
     $vote_count = $same_count + $different_count;
     $current_vote = $experience_votes[$review_id] ?? '';
-    $current_level = normalizeUserLevel($current_user_level_state['level'] ?? ($current_user['level'] ?? 'beginner'));
-    $can_vote = (bool) $current_user && in_array($current_level, ['pro', 'expert'], true) && (int) ($current_user['id'] ?? 0) !== (int) ($review['user_id'] ?? 0) && $current_vote === '';
+    $current_level = normalizeUserLevel($current_user['level'] ?? 'beginner');
     $is_owner = (bool) $current_user && (int) ($current_user['id'] ?? 0) === (int) ($review['user_id'] ?? 0);
-    $can_up = (bool) $current_user && !$is_owner && empty($review['current_user_upped']);
+    $vote_reason = '';
+    if (!$current_user) {
+        $vote_reason = 'Sign in to vote.';
+    } elseif ($is_owner) {
+        $vote_reason = 'You cannot vote on your own review.';
+    } elseif (!in_array($current_level, ['pro', 'expert'], true)) {
+        $vote_reason = 'Same / Different voting unlocks at Pro.';
+    } elseif ($current_vote !== '') {
+        $vote_reason = 'You already voted ' . ($current_vote === 'same_experience' ? 'Same' : 'Different') . ' on this review. Votes cannot be changed.';
+    } elseif ((int) ($rexrank_stats['daily_votes'] ?? 0) >= (int) ($rexrank_stats['daily_vote_limit'] ?? 10)) {
+        $vote_reason = 'Daily limit reached: 10 Same / Different votes combined.';
+    } elseif ((float) ($rexrank_stats['balance'] ?? 0) < 10) {
+        $vote_reason = 'You need at least 10RR to vote.';
+    }
+    $can_vote = $vote_reason === '';
+    $up_reason = !$current_user ? 'Sign in to UP this review.' : ($is_owner ? 'You cannot UP your own review.' : (!empty($review['current_user_upped']) ? 'You already upped this review.' : ''));
+    $can_up = $up_reason === '';
     $expert_can_act = $current_user && userCanAccessExpertTools($current_user_level_state);
     $level_class = 'beginner';
     $level_icon = 'fas fa-seedling';
@@ -475,6 +491,14 @@ function renderReviewFeedCard(array $review, int $index, int $offset, bool $is_p
     $project_logo = (string) ($review['project_logo'] ?? '');
     $project_total_reviews = (int) ($review['project_total_reviews'] ?? 0);
     $project_avg_rating = (float) ($review['project_avg_rating'] ?? 0);
+    $project_description = trim(preg_replace('/\s+/', ' ', strip_tags((string) ($review['project_description'] ?? ''))));
+    if (function_exists('mb_strlen') && function_exists('mb_substr')) {
+        if (mb_strlen($project_description, 'UTF-8') > 220) {
+            $project_description = rtrim(mb_substr($project_description, 0, 219, 'UTF-8')) . '…';
+        }
+    } elseif (strlen($project_description) > 220) {
+        $project_description = rtrim(substr($project_description, 0, 219)) . '…';
+    }
     $is_warning_project = $project_total_reviews >= 100 && $project_avg_rating < 2;
     $full_content_raw = trim((string)($review['review_content'] ?? ''));
     $priority_slot = (string) ($review['priority_slot_group'] ?? '');
@@ -559,7 +583,7 @@ function renderReviewFeedCard(array $review, int $index, int $offset, bool $is_p
                         <input type="hidden" name="csrf_token" value="<?php echo esc(appCsrfToken()); ?>">
                         <input type="hidden" name="action" value="cast_experience_vote">
                         <input type="hidden" name="review_id" value="<?php echo $review_id; ?>">
-                        <button type="submit" name="vote_type" value="same_experience" class="engagement-btn" <?php echo $can_vote ? '' : 'disabled'; ?>>
+                        <button type="submit" name="vote_type" value="same_experience" class="engagement-btn" title="<?php echo esc($vote_reason ?: 'Same experience: spend 10RR and earn 1 $REX.'); ?>" aria-describedby="vote-status-<?php echo $review_id; ?>" <?php echo $can_vote ? '' : 'disabled'; ?>>
                             <i class="fas fa-check"></i><span>Same</span><strong><?php echo number_format($same_count); ?></strong>
                         </button>
                     </form>
@@ -567,7 +591,7 @@ function renderReviewFeedCard(array $review, int $index, int $offset, bool $is_p
                         <input type="hidden" name="csrf_token" value="<?php echo esc(appCsrfToken()); ?>">
                         <input type="hidden" name="action" value="cast_experience_vote">
                         <input type="hidden" name="review_id" value="<?php echo $review_id; ?>">
-                        <button type="submit" name="vote_type" value="different_experience" class="engagement-btn" <?php echo $can_vote ? '' : 'disabled'; ?>>
+                        <button type="submit" name="vote_type" value="different_experience" class="engagement-btn" title="<?php echo esc($vote_reason ?: 'Different experience: spend 10RR and earn 1 $REX.'); ?>" aria-describedby="vote-status-<?php echo $review_id; ?>" <?php echo $can_vote ? '' : 'disabled'; ?>>
                             <i class="fas fa-code-compare"></i><span>Different</span><strong><?php echo number_format($different_count); ?></strong>
                         </button>
                     </form>
@@ -575,19 +599,46 @@ function renderReviewFeedCard(array $review, int $index, int $offset, bool $is_p
                         <input type="hidden" name="csrf_token" value="<?php echo esc(appCsrfToken()); ?>">
                         <input type="hidden" name="action" value="cast_review_up">
                         <input type="hidden" name="review_id" value="<?php echo $review_id; ?>">
-                        <button type="submit" class="engagement-btn" <?php echo $can_up ? '' : 'disabled'; ?>>
+                        <button type="submit" class="engagement-btn" title="<?php echo esc($up_reason ?: 'UP this review for free and earn 1RR.'); ?>" aria-describedby="up-status-<?php echo $review_id; ?>" <?php echo $can_up ? '' : 'disabled'; ?>>
                             <i class="fas fa-arrow-up"></i><span>Up</span><strong><?php echo number_format($up_count); ?></strong>
                         </button>
                     </form>
-                    <button type="button" class="engagement-btn" data-comments-review="<?php echo $review_id; ?>" data-comments-title="<?php echo esc($review['project_name'] ?? 'Review'); ?>">
-                        <i class="fas fa-comment"></i><span>Comments</span><strong><?php echo number_format($comment_count); ?></strong>
+                    <button type="button" class="engagement-btn" data-comments-review="<?php echo $review_id; ?>" data-comment-count="<?php echo $comment_count; ?>" data-comments-title="<?php echo esc($review['project_name'] ?? 'Review'); ?>">
+                        <i class="fas fa-comment"></i><span>Comments</span><?php if ($comment_count > 0): ?><strong><?php echo number_format($comment_count); ?></strong><?php endif; ?>
                     </button>
                 </div>
             </div>
 
+            <div class="review-vote-status">
+                <p id="vote-status-<?php echo $review_id; ?>"><strong>Same / Different:</strong> <?php echo esc($vote_reason ?: '10RR per vote; earn 1 $REX. Choose once per review.'); ?></p>
+                <p id="up-status-<?php echo $review_id; ?>"><strong>UP:</strong> <?php echo esc($up_reason ?: 'Free; earn 1RR. Once per review.'); ?></p>
+            </div>
+
             <div class="review-comments-template" id="review-comments-<?php echo $review_id; ?>" hidden>
+                <aside class="comments-project-summary" aria-label="Selected project">
+                    <span class="comments-project-eyebrow">Selected project</span>
+                    <span class="review-project-logo-wrap comments-project-logo<?php echo $project_logo !== '' ? ' has-logo-image' : ' is-fallback'; ?>"<?php if ($project_logo !== ''): ?> style="background-image: url('<?php echo esc($project_logo); ?>');" aria-label="<?php echo esc($project_name); ?> logo"<?php endif; ?>>
+                        <span class="review-project-logo-fallback"><?php echo esc($project_initials); ?></span>
+                    </span>
+                    <h2><?php echo esc($project_name); ?></h2>
+                    <div class="comments-project-rating">
+                        <span>Current rating</span>
+                        <?php echo renderUniversalRating([
+                            'provider' => 'coinrex',
+                            'value' => $project_avg_rating,
+                            'scale' => 5,
+                            'size' => 'sm',
+                            'variant' => 'cr-row-small',
+                        ]); ?>
+                        <strong><?php echo number_format($project_avg_rating, 1); ?> / 5</strong>
+                    </div>
+                    <p class="comments-project-review-total"><strong><?php echo number_format($project_total_reviews); ?></strong> approved reviews</p>
+                    <p class="comments-project-description"><?php echo esc($project_description !== '' ? $project_description : 'No description available.'); ?></p>
+                    <a class="comments-project-link" href="<?php echo BASE_URL; ?>/public/project-detail.php?id=<?php echo (int) $review['project_id']; ?>">View project <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                </aside>
+                <section class="comments-discussion" aria-label="Review comments">
                 <div class="comments-modal-head">
-                    <span>Comments</span>
+                    <span>Comments<?php if ($comment_count > 0): ?> (<?php echo number_format($comment_count); ?>)<?php endif; ?></span>
                     <strong><?php echo esc($review['project_name'] ?? 'Review'); ?></strong>
                 </div>
                 <?php if ($current_user && !$current_user_commented): ?>
@@ -595,7 +646,7 @@ function renderReviewFeedCard(array $review, int $index, int $offset, bool $is_p
                         <input type="hidden" name="csrf_token" value="<?php echo esc(appCsrfToken()); ?>">
                         <input type="hidden" name="action" value="submit_review_comment">
                         <input type="hidden" name="review_id" value="<?php echo $review_id; ?>">
-                        <textarea name="comment_text" maxlength="500" rows="3" placeholder="@user #tag $REX"></textarea>
+                        <label>Write a comment<textarea name="comment_text" maxlength="500" rows="3" placeholder="@user #tag $REX" required></textarea></label>
                         <button type="submit">Comment</button>
                     </form>
                 <?php elseif (!$current_user): ?>
@@ -604,7 +655,8 @@ function renderReviewFeedCard(array $review, int $index, int $offset, bool $is_p
                     <div class="comment-once-note">You already commented.</div>
                 <?php endif; ?>
 
-                <div class="comment-list">
+                <h3 class="recent-comments-heading">Recent comments</h3>
+                <div class="comment-list" tabindex="0" role="region" aria-label="Recent comments">
                     <?php if (empty($review['comments'])): ?>
                         <p class="comment-empty">No comments yet.</p>
                     <?php else: ?>
@@ -642,6 +694,7 @@ function renderReviewFeedCard(array $review, int $index, int $offset, bool $is_p
                         <?php endforeach; ?>
                     <?php endif; ?>
                 </div>
+                </section>
             </div>
         </div>
 
@@ -666,10 +719,10 @@ function renderReviewFeedCard(array $review, int $index, int $offset, bool $is_p
     return (string) ob_get_clean();
 }
 
-function renderReviewFeedCards(array $reviews, int $offset, bool $is_public_view, ?array $current_user, ?array $current_user_level_state, array $experience_votes, array $slot_costs) {
+function renderReviewFeedCards(array $reviews, int $offset, bool $is_public_view, ?array $current_user, ?array $current_user_level_state, array $experience_votes, array $slot_costs, ?array $rexrank_stats) {
     $html = '';
     foreach ($reviews as $index => $review) {
-        $html .= renderReviewFeedCard($review, (int) $index, $offset, $is_public_view, $current_user, $current_user_level_state, $experience_votes, $slot_costs);
+        $html .= renderReviewFeedCard($review, (int) $index, $offset, $is_public_view, $current_user, $current_user_level_state, $experience_votes, $slot_costs, $rexrank_stats);
     }
     return $html;
 }
@@ -677,7 +730,7 @@ function renderReviewFeedCards(array $reviews, int $offset, bool $is_public_view
 if (!empty($_GET['ajax'])) {
     header('Content-Type: application/json');
     echo json_encode([
-        'cards_html' => renderReviewFeedCards($reviews, $offset, $is_public_view, $current_user, $current_user_level_state, $experience_votes, $slot_costs),
+        'cards_html' => renderReviewFeedCards($reviews, $offset, $is_public_view, $current_user, $current_user_level_state, $experience_votes, $slot_costs, $rexrank_stats),
         'page' => $page,
         'has_more' => $page < $total_pages,
         'total_pages' => $total_pages,
@@ -708,6 +761,17 @@ require_once __DIR__ . '/../includes/header.php';
             <strong><i class="fas fa-triangle-exclamation"></i> Verified feed</strong>
             <p>Approved reviews are proof-checked, but opinions remain user-submitted.</p>
         </section>
+
+        <details class="review-voting-rules">
+            <summary>Same, Different &amp; UP: voting rules</summary>
+            <ul>
+                <li><strong>Same / Different:</strong> Choose Same when your experience matches the review, or Different when it differs. Only signed-in Pro and Expert users can vote.</li>
+                <li>Each experience vote costs <strong>10RR</strong>. The review author receives <strong>10RR</strong> and the voter earns <strong>1 $REX</strong>, for either choice.</li>
+                <li>Choose Same or Different <strong>once per review</strong>; votes cannot be changed. The combined limit is <strong>10 experience votes per day</strong>.</li>
+                <li><strong>UP:</strong> Any signed-in user, including Beginner, can support a review for free and earn <strong>1RR</strong>. One UP per review; no daily UP limit is currently enforced.</li>
+                <li>Only approved reviews can receive votes or UPs. You cannot vote on or UP your own review. An UP is separate from your Same / Different vote.</li>
+            </ul>
+        </details>
 
         <?php if ($current_user && $rexrank_stats): ?>
             <section class="rexrank-wallet-strip">
@@ -758,7 +822,7 @@ require_once __DIR__ . '/../includes/header.php';
                     </section>
                 <?php else: ?>
                     <section class="reviews-feed" id="reviewsFeed" data-current-page="<?php echo (int) $page; ?>" data-has-more="<?php echo $page < $total_pages ? '1' : '0'; ?>">
-                        <?php echo renderReviewFeedCards($reviews, $offset, $is_public_view, $current_user, $current_user_level_state, $experience_votes, $slot_costs); ?>
+                        <?php echo renderReviewFeedCards($reviews, $offset, $is_public_view, $current_user, $current_user_level_state, $experience_votes, $slot_costs, $rexrank_stats); ?>
                     </section>
 
                     <div class="reviews-load-state" id="reviewsLoadState" data-total-pages="<?php echo (int) $total_pages; ?>">
@@ -882,14 +946,15 @@ require_once __DIR__ . '/../includes/header.php';
                         <i class="fas fa-arrow-up"></i><span>Up</span><strong id="modalUpCount">0</strong>
                     </button>
                     <button type="button" class="engagement-btn">
-                        <i class="fas fa-comment"></i><span>Comments</span><strong id="modalCommentCount">0</strong>
+                        <i class="fas fa-comment"></i><span>Comments</span><strong id="modalCommentCount" hidden></strong>
                     </button>
                 </div>
             </div>
 
             <!-- Modal Comments -->
             <div id="modalCommentsWrap" style="display:none;">
-                <div class="comment-list" id="modalCommentList" style="max-height:300px; overflow-y:auto;"></div>
+                <h3 class="recent-comments-heading">Recent comments</h3>
+                <div class="comment-list" id="modalCommentList" tabindex="0" role="region" aria-label="Recent comments"></div>
             </div>
 
             <input type="hidden" id="modalReviewId" value="">
@@ -897,7 +962,7 @@ require_once __DIR__ . '/../includes/header.php';
     </div>
 </div>
 
-<div id="commentsModal" class="priority-modal comments-modal" role="dialog" aria-modal="true" aria-hidden="true">
+<div id="commentsModal" class="priority-modal comments-modal" role="dialog" aria-label="Project and review comments" aria-modal="true" aria-hidden="true">
     <div class="priority-modal__backdrop" data-close-comments></div>
     <div class="priority-modal__panel comments-modal__panel">
         <button type="button" class="priority-modal__close" data-close-comments aria-label="Close comments modal">
@@ -1023,16 +1088,18 @@ require_once __DIR__ . '/../includes/header.php';
         // Engagement counts from card
         var sameVal = 0, diffVal = 0, upVal = 0, commVal = 0;
         var countBtns = card.querySelectorAll('.engagement-btn strong');
-        if (countBtns.length >= 4) {
+        if (countBtns.length >= 3) {
             sameVal = countBtns[0].textContent.replace(/[^0-9]/g, '') || '0';
             diffVal = countBtns[1].textContent.replace(/[^0-9]/g, '') || '0';
             upVal = countBtns[2].textContent.replace(/[^0-9]/g, '') || '0';
-            commVal = countBtns[3].textContent.replace(/[^0-9]/g, '') || '0';
         }
+        var commentsButton = card.querySelector('[data-comments-review]');
+        commVal = commentsButton ? Number(commentsButton.dataset.commentCount) || 0 : 0;
         mSameCount.textContent = numberWithCommas(sameVal);
         mDifferentCount.textContent = numberWithCommas(diffVal);
         mUpCount.textContent = numberWithCommas(upVal);
         mCommentCount.textContent = numberWithCommas(commVal);
+        mCommentCount.hidden = Number(commVal) === 0;
 
         // Votes
         var voteCountEl = card.querySelector('.meta-item:nth-child(4) span');
@@ -1065,8 +1132,28 @@ require_once __DIR__ . '/../includes/header.php';
         document.body.style.overflow = 'hidden';
         requestAnimationFrame(function() {
             modal.classList.add('review-modal--open');
+            sizeCommentList(mCommentList);
         });
     }
+
+    function sizeCommentList(list) {
+        if (!list) return;
+        const cards = Array.from(list.querySelectorAll('.comment-card')).slice(0, 3);
+        list.style.maxHeight = '';
+        if (!cards.length) return;
+        const gap = parseFloat(getComputedStyle(list).rowGap) || 0;
+        const height = cards.reduce(function(total, card) {
+            return total + card.offsetHeight;
+        }, 0) + gap * (cards.length - 1);
+        list.style.maxHeight = Math.ceil(height) + 'px';
+    }
+
+    window.addEventListener('resize', function() {
+        if (commentsModal && commentsModal.classList.contains('priority-modal--open')) {
+            sizeCommentList(commentsModalBody.querySelector('.comment-list'));
+        }
+        if (modal.classList.contains('review-modal--open')) sizeCommentList(mCommentList);
+    });
 
     function numberWithCommas(x) {
         return Number(x).toLocaleString('en-US');
@@ -1156,6 +1243,11 @@ require_once __DIR__ . '/../includes/header.php';
         commentsModal.setAttribute('aria-hidden', 'false');
         commentsModal.classList.add('priority-modal--open');
         document.body.style.overflow = 'hidden';
+        requestAnimationFrame(function() {
+            const list = commentsModalBody.querySelector('.comment-list');
+            sizeCommentList(list);
+            if (list) list.scrollTop = 0;
+        });
     });
 
     document.querySelectorAll('[data-close-comments]').forEach(function(close) {
