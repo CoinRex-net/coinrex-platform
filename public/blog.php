@@ -98,7 +98,7 @@ require_once __DIR__ . '/../includes/header.php';
     <aside class="blog-sidebar">
         <div class="widget"><h4>Explore</h4><a href="<?php echo BASE_URL; ?>/blog-category.php?slug=platform-guides">Platform Guides</a><br><a href="<?php echo BASE_URL; ?>/blog-category.php?slug=product-updates">Product Updates</a></div>
         <?php if ($sidebarAd): ?>
-            <div class="widget blog-ad blog-ad-sidebar">
+            <div class="widget blog-ad blog-ad-sidebar<?php echo in_array(($sidebarAd['ad_type'] ?? ''), ['image', 'gif'], true) && !empty($sidebarAd['media_url']) ? ' blog-ad-sidebar-media' : ''; ?>">
                 <span class="ad-badge">Sponsored</span>
                 <?php if (!empty($sidebarAd['target_url'])): ?><a href="<?php echo htmlspecialchars((string) $sidebarAd['target_url'], ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="nofollow sponsored noopener"><?php endif; ?>
                     <?php if ((($sidebarAd['ad_type'] ?? '') === 'image' || ($sidebarAd['ad_type'] ?? '') === 'gif') && !empty($sidebarAd['media_url'])): ?>
