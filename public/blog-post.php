@@ -250,7 +250,7 @@ require_once __DIR__ . '/../includes/header.php';
 
     <div class="post-layout">
         <section class="post-main">
-            <a href="<?php echo BASE_URL; ?>/blog.php">â† Back to Blog</a>
+            <a class="blog-back-link" href="<?php echo BASE_URL; ?>/public/blog.php"><span aria-hidden="true">&larr;</span> Back to Blog</a>
             <h1><?php echo htmlspecialchars((string) $post['title'], ENT_QUOTES, 'UTF-8'); ?></h1>
             <p class="blog-meta">
                 <span>By <?php echo htmlspecialchars((string) ($post['author_name'] ?: 'CoinRex Team'), ENT_QUOTES, 'UTF-8'); ?></span>
