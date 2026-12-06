@@ -41,9 +41,9 @@ if ($infeedAfterPost > 20) $infeedAfterPost = 20;
 
 require_once __DIR__ . '/../includes/header.php';
 ?>
-<link rel="stylesheet" href="<?php echo ASSETS_URL; ?>/css/blog.css">
+<link rel="stylesheet" href="<?php echo ASSETS_URL; ?>/css/blog.css?v=<?php echo (int) @filemtime(dirname(__DIR__) . '/assets/css/blog.css'); ?>">
 <link rel="stylesheet" href="<?php echo ASSETS_URL; ?>/css/aads-unit.css?v=<?php echo (int) @filemtime(dirname(__DIR__) . '/assets/css/aads-unit.css'); ?>">
-<main class="blog-shell">
+<main class="blog-shell blog-listing">
     <section class="blog-hero">
         <h1>CoinRex Blog</h1>
         <p>Premium guides, product updates, and strategic insights for LearnHub, BoostHub, DevHub, and rewards.</p>
@@ -59,14 +59,15 @@ require_once __DIR__ . '/../includes/header.php';
     <div class="blog-cards">
         <?php foreach ($posts as $idx => $post): ?>
             <?php $postImageUrl = blogFeaturedImageUrl($post['featured_image'] ?? ''); ?>
-            <article class="blog-card">
+            <article class="blog-card blog-card-post">
                 <?php if ($postImageUrl !== ''): ?>
                     <a class="blog-card-image" href="<?php echo BASE_URL; ?>/blog-post.php/<?php echo urlencode((string) $post['slug']); ?>" aria-label="<?php echo htmlspecialchars((string) $post['title'], ENT_QUOTES, 'UTF-8'); ?>">
                         <img src="<?php echo htmlspecialchars($postImageUrl, ENT_QUOTES, 'UTF-8'); ?>" alt="<?php echo htmlspecialchars((string) $post['title'], ENT_QUOTES, 'UTF-8'); ?>" loading="lazy">
                     </a>
                 <?php endif; ?>
-                <h3 style="margin-top:0;"><a href="<?php echo BASE_URL; ?>/blog-post.php/<?php echo urlencode((string) $post['slug']); ?>"><?php echo htmlspecialchars((string) $post['title'], ENT_QUOTES, 'UTF-8'); ?></a></h3>
-                <p style="opacity:.8;"><?php echo htmlspecialchars((string) ($post['excerpt'] ?: mb_substr(strip_tags((string) $post['content']), 0, 130) . '...'), ENT_QUOTES, 'UTF-8'); ?></p>
+                <div class="blog-card-content">
+                <h3><a href="<?php echo BASE_URL; ?>/blog-post.php/<?php echo urlencode((string) $post['slug']); ?>"><?php echo htmlspecialchars((string) $post['title'], ENT_QUOTES, 'UTF-8'); ?></a></h3>
+                <p class="blog-card-description"><?php echo htmlspecialchars((string) ($post['excerpt'] ?: mb_substr(strip_tags((string) $post['content']), 0, 130) . '...'), ENT_QUOTES, 'UTF-8'); ?></p>
                 <div class="blog-meta">
                     <span>By <?php echo htmlspecialchars((string) ($post['author_name'] ?: 'CoinRex Team'), ENT_QUOTES, 'UTF-8'); ?></span>
                     <span><?php echo date('M d, Y', strtotime((string) ($post['published_at'] ?: $post['created_at']))); ?></span>
@@ -74,8 +75,9 @@ require_once __DIR__ . '/../includes/header.php';
                         <span class="chip"><?php echo htmlspecialchars(explode(',', (string) $post['categories'])[0], ENT_QUOTES, 'UTF-8'); ?></span>
                     <?php endif; ?>
                 </div>
-                <div style="margin-top:12px;">
-                    <a href="<?php echo BASE_URL; ?>/blog-post.php/<?php echo urlencode((string) $post['slug']); ?>"><span class="blog-cta">Read Full Article</span></a>
+                <div class="blog-card-actions">
+                    <a class="blog-cta" href="<?php echo BASE_URL; ?>/blog-post.php/<?php echo urlencode((string) $post['slug']); ?>">Read Full Article &rarr;</a>
+                </div>
                 </div>
             </article>
 

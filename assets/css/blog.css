@@ -127,3 +127,36 @@
 @media (max-width:480px){
   .blog-card-image,.archive-item-image,.post-featured-image{border-radius:10px}
 }
+
+/* Compact article rows on the blog listing. */
+.blog-listing .blog-grid{grid-template-columns:minmax(0,1fr) 340px;align-items:start}
+.blog-listing .blog-cards{min-width:0;align-content:start}
+.blog-listing .blog-card-post{flex-direction:row;align-items:flex-start;gap:18px;min-height:0}
+.blog-listing .blog-card-post:hover{transform:translateY(-3px)}
+.blog-listing .blog-card-image{flex:0 0 210px;width:210px;aspect-ratio:4 / 3;margin:0;border-radius:12px}
+.blog-listing .blog-card-content{flex:1;min-width:0;margin-top:0;display:flex;flex-direction:column;gap:10px}
+.blog-listing .blog-card-content h3{margin:0;overflow-wrap:anywhere}
+.blog-listing .blog-card-description{margin:0;color:var(--color-text-secondary);font-size:.9rem;line-height:1.6;overflow-wrap:anywhere}
+.blog-listing .blog-card-actions{margin-top:2px}
+.blog-listing .blog-card-actions .blog-cta{font-size:.85rem;padding:9px 13px}
+
+/* Keep sidebar creatives at their intrinsic size, fitting only narrow screens. */
+.blog-listing .blog-ad-sidebar{min-height:0;max-height:none;padding-top:40px}
+.blog-listing .blog-ad-sidebar > a{height:auto;align-items:center}
+.blog-listing .blog-ad-sidebar .ad-media{width:auto;max-width:100%;height:auto;max-height:none;object-fit:contain;padding:0;border:0;border-radius:0;margin:0 auto;box-sizing:border-box}
+
+@media (max-width:1100px) and (min-width:981px){
+  .blog-listing .blog-card-image{flex-basis:170px;width:170px}
+}
+@media (max-width:980px){
+  .blog-listing .blog-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:600px){
+  .blog-listing .blog-card-post{gap:12px}
+  .blog-listing .blog-card-image{flex-basis:110px;width:110px;aspect-ratio:1}
+  .blog-listing .blog-card-content h3{font-size:1rem}
+  .blog-listing .blog-meta{gap:6px;font-size:.75rem}
+}
+@media (max-width:380px){
+  .blog-listing .blog-card-image{flex-basis:84px;width:84px}
+}
