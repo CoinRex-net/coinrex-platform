@@ -144,12 +144,12 @@
 .blog-listing .blog-card-actions{margin-top:2px}
 .blog-listing .blog-card-actions .blog-cta{font-size:.85rem;padding:9px 13px}
 
-/* Keep sidebar creatives at their intrinsic size, fitting only narrow screens. */
+/* Match sidebar widgets while keeping creatives centered at their natural size. */
 .blog-shell .blog-ad-sidebar{min-height:0;max-height:none;padding-top:40px}
 .blog-shell .blog-ad-sidebar > a{height:auto;align-items:center}
 .blog-shell .blog-ad-sidebar .ad-media{width:auto;max-width:100%;height:auto;max-height:none;object-fit:contain;padding:0;border:0;border-radius:0;margin:0 auto;box-sizing:border-box}
-.blog-shell .blog-sidebar .blog-ad-sidebar-media{width:fit-content;max-width:100%;padding:0;border:0;border-radius:0;background:transparent;overflow:visible;box-sizing:border-box}
-.blog-shell .blog-ad-sidebar-media .ad-badge{position:static;display:table;margin:0 0 8px auto}
+.blog-shell .blog-sidebar .blog-ad-sidebar-media{width:100%;max-width:100%;padding:14px;box-sizing:border-box}
+.blog-shell .blog-ad-sidebar-media .ad-badge{position:static;display:table;margin:0 0 12px auto}
 
 @media (max-width:1100px) and (min-width:981px){
   .blog-listing .blog-card-image{flex-basis:170px;width:170px}
@@ -165,4 +165,7 @@
 }
 @media (max-width:380px){
   .blog-listing .blog-card-image{flex-basis:84px;width:84px}
+}
+@media (max-width:480px){
+  .blog-shell .blog-sidebar .blog-ad-sidebar-media{padding:12px}
 }
