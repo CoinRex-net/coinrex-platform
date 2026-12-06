@@ -140,7 +140,7 @@ $seo_base_url = defined('PUBLIC_BASE_URL') ? rtrim(PUBLIC_BASE_URL, '/') : rtrim
 $canonical_url = $seo_base_url . '/blog-post.php/' . rawurlencode($slug);
 require_once __DIR__ . '/../includes/header.php';
 ?>
-<link rel="stylesheet" href="<?php echo ASSETS_URL; ?>/css/blog.css">
+<link rel="stylesheet" href="<?php echo ASSETS_URL; ?>/css/blog.css?v=<?php echo (int) @filemtime(dirname(__DIR__) . '/assets/css/blog.css'); ?>">
 <link rel="stylesheet" href="<?php echo ASSETS_URL; ?>/css/aads-unit.css?v=<?php echo (int) @filemtime(dirname(__DIR__) . '/assets/css/aads-unit.css'); ?>">
 <?php if ($isMarkdown): ?>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/5.5.1/github-markdown-dark.min.css">
@@ -291,7 +291,7 @@ require_once __DIR__ . '/../includes/header.php';
             </div>
 
             <?php if ($postSidebarAd): ?>
-                <div class="widget blog-ad blog-ad-sidebar">
+                <div class="widget blog-ad blog-ad-sidebar<?php echo in_array(($postSidebarAd['ad_type'] ?? ''), ['image', 'gif'], true) && !empty($postSidebarAd['media_url']) ? ' blog-ad-sidebar-media' : ''; ?>">
                     <span class="ad-badge">Sponsored</span>
                     <?php if (!empty($postSidebarAd['target_url'])): ?><a href="<?php echo htmlspecialchars((string) $postSidebarAd['target_url'], ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="nofollow sponsored noopener"><?php endif; ?>
                         <?php if ((($postSidebarAd['ad_type'] ?? '') === 'image' || ($postSidebarAd['ad_type'] ?? '') === 'gif') && !empty($postSidebarAd['media_url'])): ?>
