@@ -1062,6 +1062,9 @@ function getDefaultNavigationControls(): array {
 }
 
 function ensureNavigationControlsSchema(PDO $db = null): void {
+    // Restored schemas are managed separately from application requests.
+    if (strtolower((string) getenv('COINREX_AUTO_SCHEMA')) === 'false') { return; }
+
     static $ensured = false;
     if ($ensured) {
         return;

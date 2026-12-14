@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "networks": {
+    "1": {
+      "name": "Ethereum Mainnet",
+      "nativeSymbol": "ETH",
+      "nativeDecimals": 18,
+      "explorerUrl": "https://etherscan.io",
+      "logoPath": "eip155/1/ethereum-mainnet.png",
+      "sourceUrl": "https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ethereum/info/logo.png",
+      "updatedAt": "2026-12-05T08:59:05.569Z"
+    },
+    "10": {
+      "name": "OP Mainnet",
+      "nativeSymbol": "ETH",
+      "nativeDecimals": 18,
+      "explorerUrl": "https://optimistic.etherscan.io",
+      "logoPath": "eip155/10/op-mainnet.png",
+      "sourceUrl": "https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/optimism/info/logo.png",
+      "updatedAt": "2026-12-05T08:59:09.848Z"
+    },
+    "56": {
+      "name": "BNB Smart Chain Mainnet",
+      "nativeSymbol": "BNB",
+      "nativeDecimals": 18,
+      "explorerUrl": "https://bscscan.com",
+      "logoPath": "eip155/56/bnb-smart-chain-mainnet.png",
+      "sourceUrl": "https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/smartchain/info/logo.png",
+      "updatedAt": "2026-12-05T08:59:06.272Z"
+    },
+    "137": {
+      "name": "Polygon Mainnet",
+      "nativeSymbol": "POL",
+      "nativeDecimals": 18,
+      "explorerUrl": "https://polygonscan.com",
+      "logoPath": "eip155/137/polygon-mainnet.png",
+      "sourceUrl": "https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/polygon/info/logo.png",
+      "updatedAt": "2026-12-05T08:59:07.073Z"
+    },
+    "8453": {
+      "name": "Base",
+      "nativeSymbol": "ETH",
+      "nativeDecimals": 18,
+      "explorerUrl": "https://basescan.org",
+      "logoPath": "eip155/8453/base.png",
+      "sourceUrl": "https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/base/info/logo.png",
+      "updatedAt": "2026-12-05T08:59:08.270Z"
+    },
+    "42161": {
+      "name": "Arbitrum One",
+      "nativeSymbol": "ETH",
+      "nativeDecimals": 18,
+      "explorerUrl": "https://arbiscan.io",
+      "logoPath": "eip155/42161/arbitrum-one.png",
+      "sourceUrl": "https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/arbitrum/info/logo.png",
+      "updatedAt": "2026-12-05T08:59:09.061Z"
+    },
+    "43114": {
+      "name": "Avalanche C-Chain",
+      "nativeSymbol": "AVAX",
+      "nativeDecimals": 18,
+      "explorerUrl": "https://snowscan.xyz",
+      "logoPath": "eip155/43114/avalanche-c-chain.png",
+      "sourceUrl": "https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/avalanchec/info/logo.png",
+      "updatedAt": "2026-12-05T08:59:11.038Z"
+    }
+  }
+}

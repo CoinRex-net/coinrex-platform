@@ -1705,6 +1705,9 @@ function submitTaskHubTask($user_id, $task_key, array $payload = [], PDO $db = n
  * Ensures the taskhub_learning_sessions table exists.
  */
 function ensureTaskHubLearningSessionsSchema(PDO $db = null) {
+    // Restored schemas are managed separately from application requests.
+    if (strtolower((string) getenv('COINREX_AUTO_SCHEMA')) === 'false') { return true; }
+
     $db = $db ?: getDBConnection();
     $db->exec("
         CREATE TABLE IF NOT EXISTS taskhub_learning_sessions (
@@ -1955,6 +1958,9 @@ function reviewTaskHubSubmission($log_id, $approve, PDO $db = null, array $optio
 
 
 function ensureTaskHubRejectionSchema(PDO $db = null) {
+    // Restored schemas are managed separately from application requests.
+    if (strtolower((string) getenv('COINREX_AUTO_SCHEMA')) === 'false') { return true; }
+
     static $schema_ready = false;
     if ($schema_ready) { return; }
     $db = $db ?: getDBConnection();

@@ -177,7 +177,7 @@ function createAssetService({ config, db, auth, realtime, providers, jsonOk }) {
     if (!walletAddress) return jsonOk(res, { history: [], items: [] });
 
     const externalHistory = await providers.fetchExternalHistory(networkSlug, walletAddress);
-    jsonOk(res, { history: externalHistory, items: externalHistory });
+    jsonOk(res, { status: 'ok', history: externalHistory, items: externalHistory });
   }
 
   return {

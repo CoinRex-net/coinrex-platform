@@ -4,6 +4,15 @@
  * Location: /coinrex/includes/config.php
  */
 
+// Indexing policy complements authorization; it does not grant access.
+require_once __DIR__ . '/seo.php';
+if (PHP_SAPI !== 'cli') {
+    $seoScript = (string) ($_SERVER['SCRIPT_NAME'] ?? '');
+    if (coinrexSeoPrivateRequest($seoScript)) {
+        header('X-Robots-Tag: noindex, nofollow', true);
+    }
+}
+
 // Local environment file loader
 if (!function_exists('coinrexLoadEnvFile')) {
     function coinrexLoadEnvFile($path) {

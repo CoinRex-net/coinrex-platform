@@ -52,6 +52,9 @@ function getUserReviewedProjectIds($user_id, PDO $db)
 }
 
 function ensureLevelEngineSchema(PDO $db = null) {
+    // Restored schemas are managed separately from application requests.
+    if (strtolower((string) getenv('COINREX_AUTO_SCHEMA')) === 'false') { return true; }
+
     static $schema_ready = false;
 
     if ($schema_ready) {
@@ -144,6 +147,9 @@ function ensureLevelEngineSchema(PDO $db = null) {
 }
 
 function ensureReviewCorrectionSchema(PDO $db = null) {
+    // Restored schemas are managed separately from application requests.
+    if (strtolower((string) getenv('COINREX_AUTO_SCHEMA')) === 'false') { return true; }
+
     static $schema_ready = false;
 
     if ($schema_ready) {
@@ -170,6 +176,9 @@ function ensureReviewCorrectionSchema(PDO $db = null) {
 }
 
 function ensureRexRankSchema(PDO $db = null) {
+    // Restored schemas are managed separately from application requests.
+    if (strtolower((string) getenv('COINREX_AUTO_SCHEMA')) === 'false') { return true; }
+
     static $schema_ready = false;
 
     if ($schema_ready) {
@@ -262,6 +271,9 @@ function ensureRexRankSchema(PDO $db = null) {
 }
 
 function ensureReviewInsightSchema(PDO $db = null) {
+    // Restored schemas are managed separately from application requests.
+    if (strtolower((string) getenv('COINREX_AUTO_SCHEMA')) === 'false') { return true; }
+
     static $schema_ready = false;
 
     if ($schema_ready) {

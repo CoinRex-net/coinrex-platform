@@ -148,6 +148,7 @@ function walletDb(): ?PDO
                 PDO::ATTR_EMULATE_PREPARES => false,
             ]
         );
+        if (strtolower((string) getenv('COINREX_AUTO_SCHEMA')) !== 'false') {
         $pdo->exec("
             CREATE TABLE IF NOT EXISTS rexlink_downloads (
                 id INT UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -159,6 +160,7 @@ function walletDb(): ?PDO
                 KEY idx_rexlink_downloads_date (downloaded_at)
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
         ");
+        }
     } catch (Throwable $e) {
         error_log('RexLink wallet database connection failed: ' . $e->getMessage());
         $pdo = false;

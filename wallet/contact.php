@@ -35,6 +35,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $db = walletDb();
             if ($db !== null) {
                 try {
+                    if (strtolower((string) getenv('COINREX_AUTO_SCHEMA')) !== 'false') {
                     $stmt = $db->prepare(
                         'CREATE TABLE IF NOT EXISTS wallet_contact_messages (
                             id INT UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -49,6 +50,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci'
                     );
                     $stmt->execute();
+                    }
 
                     $stmt = $db->prepare(
                         'INSERT INTO wallet_contact_messages (name, email, subject, message, ip_address)

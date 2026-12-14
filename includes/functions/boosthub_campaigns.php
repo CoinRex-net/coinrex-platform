@@ -10,6 +10,9 @@ function boostHubCampaignStatuses(): array {
  * Falls back cleanly when the database account cannot run DDL.
  */
 function ensureBoostHubCampaignSchema(PDO $db = null): bool {
+    // Restored schemas are managed separately from application requests.
+    if (strtolower((string) getenv('COINREX_AUTO_SCHEMA')) === 'false') { return true; }
+
     static $results = [];
     $db = $db ?: getDBConnection();
     $key = spl_object_id($db);
@@ -256,6 +259,9 @@ function boostHubPublicCampaignsAttachTasks(array $campaigns, int $user, PDO $db
 }
 
 function ensureBoostHubLandingPopupSchema(PDO $db = null): bool {
+    // Restored schemas are managed separately from application requests.
+    if (strtolower((string) getenv('COINREX_AUTO_SCHEMA')) === 'false') { return true; }
+
     static $results = [];
     $db = $db ?: getDBConnection();
     $key = spl_object_id($db);

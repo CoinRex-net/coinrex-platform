@@ -1,0 +1,10 @@
+{
+  "chainId": 43114,
+  "name": "Avalanche C-Chain",
+  "nativeSymbol": "AVAX",
+  "nativeDecimals": 18,
+  "explorerUrl": "https://snowscan.xyz",
+  "logoPath": "eip155/43114/avalanche-c-chain.png",
+  "sourceUrl": "https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/avalanchec/info/logo.png",
+  "updatedAt": "2026-12-05T08:59:11.038Z"
+}

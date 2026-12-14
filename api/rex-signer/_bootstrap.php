@@ -440,6 +440,8 @@ function rexSignerReleaseApprovedClaimApprovalsForEndedSessions(PDO $db, $sessio
 }
 
 function rexSignerExpireOldRows(PDO $db, array $options = []) {
+    if (strtolower((string) getenv('COINREX_BACKGROUND_TASKS')) === 'false') { return; }
+
     $publish_session_expired_events = !empty($options['publish_session_expired_events']);
     $expired_sessions = [];
     if ($publish_session_expired_events && tableExists('rex_signer_sessions')) {
@@ -471,6 +473,9 @@ function rexSignerExpireOldRows(PDO $db, array $options = []) {
 }
 
 function rexSignerEnsureSchema(PDO $db = null) {
+    // Restored schemas are managed separately from application requests.
+    if (strtolower((string) getenv('COINREX_AUTO_SCHEMA')) === 'false') { return true; }
+
     static $ready = false;
     if ($ready) {
         return;

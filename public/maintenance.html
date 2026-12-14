@@ -1,0 +1,65 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b14">
+  <meta name="robots" content="noindex, nofollow">
+  <title>We'll Be Back Soon | CoinRex</title>
+  <style>
+    :root { color-scheme: dark; --bg:#080b14; --text:#f7f8fc; --muted:#a4acc0; --gold:#f6b817; }
+    * { box-sizing: border-box; }
+    html, body { min-height: 100%; margin: 0; }
+    body {
+      display:grid; place-items:center; padding:24px; overflow-x:hidden;
+      color:var(--text); line-height:1.6;
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      background:
+        radial-gradient(circle at 15% 15%,rgba(246,184,23,.12),transparent 28rem),
+        radial-gradient(circle at 85% 85%,rgba(105,75,255,.13),transparent 30rem),var(--bg);
+    }
+    body::before {
+      content:""; position:fixed; inset:0; pointer-events:none; opacity:.25;
+      background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+      background-size:48px 48px; mask-image:linear-gradient(to bottom,black,transparent 85%);
+    }
+    main {
+      position:relative; width:min(100%,680px); padding:clamp(34px,7vw,64px); overflow:hidden;
+      border:1px solid rgba(255,255,255,.1); border-radius:28px; background:rgba(18,23,39,.8);
+      box-shadow:0 32px 90px rgba(0,0,0,.45); text-align:center; backdrop-filter:blur(18px);
+    }
+    main::after {
+      content:""; position:absolute; top:0; left:12%; width:76%; height:1px;
+      background:linear-gradient(90deg,transparent,var(--gold),transparent);
+    }
+    .logo { display:block; width:min(220px,64vw); max-height:86px; margin:0 auto 36px; object-fit:contain; }
+    .status {
+      display:inline-flex; align-items:center; gap:10px; margin-bottom:24px; padding:8px 14px;
+      border:1px solid rgba(246,184,23,.25); border-radius:999px; background:rgba(246,184,23,.12);
+      color:#ffd76d; font-size:.78rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
+    }
+    .dot {
+      width:8px; height:8px; border-radius:50%; background:var(--gold);
+      box-shadow:0 0 0 5px rgba(246,184,23,.12); animation:pulse 2s ease-in-out infinite;
+    }
+    h1 { margin:0 auto 18px; font-size:clamp(2.25rem,7vw,4.3rem); font-weight:800; letter-spacing:-.055em; line-height:1.04; }
+    h1 span { color:var(--gold); }
+    p { max-width:510px; margin:0 auto; color:var(--muted); font-size:clamp(1rem,2.5vw,1.12rem); }
+    hr { width:56px; height:3px; margin:32px auto; border:0; border-radius:999px; background:var(--gold); }
+    .thanks { color:#d9deea; font-size:.94rem; }
+    @keyframes pulse { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:.6; transform:scale(.8); } }
+    @media (prefers-reduced-motion:reduce) { .dot { animation:none; } }
+    @media (max-width:480px) { body { padding:16px; } main { border-radius:22px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <img class="logo" src="../assets/images/logo.png" alt="CoinRex">
+    <div class="status" role="status"><span class="dot" aria-hidden="true"></span>Scheduled maintenance</div>
+    <h1>We'll be back <span>soon.</span></h1>
+    <p>The CoinRex platform is currently undergoing scheduled maintenance while we make important improvements. We'll be back online shortly.</p>
+    <hr>
+    <p class="thanks">Thank you for your patience and understanding.</p>
+  </main>
+</body>
+</html>

@@ -19,9 +19,9 @@
             <div class="wallet-footer-col">
                 <h4>Platform</h4>
                 <ul>
-                    <li><a href="<?php echo htmlspecialchars(WALLET_MAIN_SITE_URL, ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer">CoinRex Home</a></li>
-                    <li><a href="<?php echo htmlspecialchars(WALLET_BASE_URL . '/index.php#how-it-works', ENT_QUOTES, 'UTF-8'); ?>">How it Works</a></li>
-                    <li><a href="<?php echo htmlspecialchars(WALLET_BASE_URL . '/index.php#faq', ENT_QUOTES, 'UTF-8'); ?>">FAQ</a></li>
+                    <li><a href="<?php echo htmlspecialchars(WALLET_MAIN_SITE_URL, ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer">CoinRex Web3 Trust Layer</a></li>
+                    <li><a href="<?php echo htmlspecialchars(WALLET_BASE_URL . '/#how-it-works', ENT_QUOTES, 'UTF-8'); ?>">How it Works</a></li>
+                    <li><a href="<?php echo htmlspecialchars(WALLET_BASE_URL . '/#faq', ENT_QUOTES, 'UTF-8'); ?>">FAQ</a></li>
                     <?php if (WALLET_DOWNLOADS_ENABLED): ?>
                         <li><a href="<?php echo htmlspecialchars(WALLET_BASE_URL . '/download.php', ENT_QUOTES, 'UTF-8'); ?>">Download APK</a></li>
                     <?php endif; ?>
@@ -42,8 +42,6 @@
                 <h4>Connect</h4>
                 <ul>
                     <li><a href="mailto:<?php echo htmlspecialchars(WALLET_SUPPORT_EMAIL, ENT_QUOTES, 'UTF-8'); ?>"><i class="fas fa-envelope"></i> <?php echo htmlspecialchars(WALLET_SUPPORT_EMAIL, ENT_QUOTES, 'UTF-8'); ?></a></li>
-                    <li><a href="https://x.com" target="_blank" rel="noopener noreferrer"><i class="fab fa-twitter"></i> Twitter / X</a></li>
-                    <li><a href="https://t.me" target="_blank" rel="noopener noreferrer"><i class="fab fa-telegram"></i> Telegram</a></li>
                 </ul>
             </div>
         </div>

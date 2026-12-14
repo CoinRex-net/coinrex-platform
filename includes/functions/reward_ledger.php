@@ -2,6 +2,9 @@
 /** Auto-split from legacy functions.php */
 
 function ensureRewardClaimSchema(PDO $db = null) {
+    // Restored schemas are managed separately from application requests.
+    if (strtolower((string) getenv('COINREX_AUTO_SCHEMA')) === 'false') { return true; }
+
     static $schema_ready = false;
 
     if ($schema_ready) {
@@ -1073,6 +1076,9 @@ function calculateRewardFromFinalScore($final_score, $project_max_reward, $walle
  * Ensure the early airdrop schema tables exist.
  */
 function ensureEarlyAirdropSchema(PDO $db = null) {
+    // Restored schemas are managed separately from application requests.
+    if (strtolower((string) getenv('COINREX_AUTO_SCHEMA')) === 'false') { return true; }
+
     static $schema_ready = false;
     if ($schema_ready) {
         return;

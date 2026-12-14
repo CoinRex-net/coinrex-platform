@@ -1,0 +1,10 @@
+{
+  "chainId": 10,
+  "name": "OP Mainnet",
+  "nativeSymbol": "ETH",
+  "nativeDecimals": 18,
+  "explorerUrl": "https://optimistic.etherscan.io",
+  "logoPath": "eip155/10/op-mainnet.png",
+  "sourceUrl": "https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/optimism/info/logo.png",
+  "updatedAt": "2026-12-05T08:59:09.848Z"
+}

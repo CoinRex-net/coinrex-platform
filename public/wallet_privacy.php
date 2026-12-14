@@ -1,4 +1,10 @@
 <?php
+// Legacy public wallet documents now have a single canonical home.
+if (in_array($_SERVER['REQUEST_METHOD'] ?? 'GET', ['GET', 'HEAD'], true)) {
+    header('Location: https://wallet.coinrex.xyz/privacy.php', true, 301);
+    exit;
+}
+
 /**
  * Wallet Platform - Privacy Policy Page
  * Location: /coinrex/public/wallet_privacy.php

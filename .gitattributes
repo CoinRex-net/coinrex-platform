@@ -59,3 +59,17 @@
 
 # Lock files
 composer.lock -diff
+
+# Defense in depth for git archive; runtime payloads are attached from shared/.
+.codex export-ignore
+.agents export-ignore
+.continue export-ignore
+.tmp export-ignore
+.env export-ignore
+.env.* export-ignore
+wallet/apk export-ignore
+*.apk export-ignore
+*.aab export-ignore
+*.[aA][pP][kK] export-ignore
+*.[aA][aA][bB] export-ignore
+.cpanel.yml export-ignore

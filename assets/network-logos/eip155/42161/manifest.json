@@ -1,0 +1,10 @@
+{
+  "chainId": 42161,
+  "name": "Arbitrum One",
+  "nativeSymbol": "ETH",
+  "nativeDecimals": 18,
+  "explorerUrl": "https://arbiscan.io",
+  "logoPath": "eip155/42161/arbitrum-one.png",
+  "sourceUrl": "https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/arbitrum/info/logo.png",
+  "updatedAt": "2026-12-05T08:59:09.061Z"
+}

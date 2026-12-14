@@ -7,6 +7,9 @@ function engagementSchemaAvailable(PDO $db=null,bool $refresh=false):bool {
  static $results=[];$db=$db?:getDBConnection();$key=spl_object_id($db);if(!$refresh&&array_key_exists($key,$results))return $results[$key];try{$q=$db->prepare("SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA=? AND TABLE_NAME IN ('social_gate_campaigns','social_gate_assignments','social_gate_evidence','engagement_announcements','engagement_announcement_events')");$q->execute([DB_NAME]);return $results[$key]=((int)$q->fetchColumn()===5);}catch(Throwable $e){return $results[$key]=false;}
 }
 function ensureEngagementSchema(PDO $db=null):bool {
+    // Restored schemas are managed separately from application requests.
+    if (strtolower((string) getenv('COINREX_AUTO_SCHEMA')) === 'false') { return true; }
+
  $db=$db?:getDBConnection();if(engagementSchemaAvailable($db))return true;$path=dirname(__DIR__,2).'/database/migrations/2026_08_27_social_engagement.sql';if(!is_file($path))return false;try{$sql=(string)file_get_contents($path);$sql=preg_replace('/^\s*USE\s+[^;]+;\s*/i','',$sql,1);foreach(preg_split('/;\s*(?:\r?\n|$)/',$sql)as$statement){$statement=trim($statement);if($statement!=='')$db->exec($statement);}}catch(Throwable $e){error_log('Engagement schema setup failed: '.$e->getMessage());}return engagementSchemaAvailable($db,true);
 }
 function engagementGetActiveCampaign(PDO $db=null):?array{$db=$db?:getDBConnection();if(!engagementSchemaAvailable($db))return null;$r=$db->query("SELECT * FROM social_gate_campaigns WHERE is_active=1 ORDER BY activated_at DESC,id DESC LIMIT 1")->fetch();return is_array($r)?$r:null;}

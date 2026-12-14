@@ -85,6 +85,9 @@ function establishAuthenticatedSession($user, $remember = false) {
 }
 
 function ensureRememberMeSchema(PDO $db = null) {
+    // Restored schemas are managed separately from application requests.
+    if (strtolower((string) getenv('COINREX_AUTO_SCHEMA')) === 'false') { return true; }
+
     static $schema_ready = false;
 
     if ($schema_ready) {

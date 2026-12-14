@@ -34,6 +34,7 @@ $footer_bottom_items = getManagedNavigationItems('footer', 'bottom', $footer_nav
                 <div class="footer-logo-wrapper">
                     <img src="<?php echo ASSETS_URL; ?>/images/footer-logo.png" alt="CoinRex" class="footer-logo-img">
                 </div>
+                <p><a href="https://wallet.coinrex.xyz/">RexLink Wallet</a> &mdash; the extension-free crypto wallet for CoinRex.</p>
                 <div class="footer-proof-card">
                     <p class="footer-proof-text"><?php echo te('footer.proof_text'); ?></p>
                     <div class="footer-proof-pills" aria-label="<?php echo te('footer.trust_highlights'); ?>">

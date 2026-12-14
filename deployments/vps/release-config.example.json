@@ -1,0 +1,16 @@
+{
+  "release_root": "/home/coinrex/releases",
+  "shared_root": "/home/coinrex/shared",
+  "live_link": "/home/coinrex/REPLACE_WITH_VERIFIED_PUBLIC_SELECTOR",
+  "state_root": "/root/coinrex-release-state",
+  "apk_policy": "preserve-existing",
+  "services": ["coinrex-realtime", "coinrex-rexlink"],
+  "nginx_files": ["/etc/nginx/sites-enabled/REPLACE_MAIN", "/etc/nginx/sites-enabled/REPLACE_WALLET"],
+  "nginx_dump": ["nginx", "-T"],
+  "nginx_test": ["nginx", "-t"],
+  "nginx_reload": ["systemctl", "reload", "nginx"],
+  "backup_command": ["python3", "/root/coinrex-migration/phase3/backup-production.py"],
+  "health_command": ["python3", "/usr/local/lib/coinrex-release/smoke.py", "/root/coinrex-release.json"],
+  "shared_bindings": {".env": "/home/coinrex/shared/REPLACE_EXISTING_PRODUCTION_ENV"},
+  "smoke_hosts": {"main": "https://coinrex.xyz", "wallet": "https://wallet.coinrex.xyz"}
+}

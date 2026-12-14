@@ -30,6 +30,9 @@ function reviewEligibilityEnv($key, $default = '') {
 }
 
 function ensureReviewEligibilitySchema(PDO $db = null) {
+    // Restored schemas are managed separately from application requests.
+    if (strtolower((string) getenv('COINREX_AUTO_SCHEMA')) === 'false') { return true; }
+
     static $ready = false;
     if ($ready) {
         return;

@@ -5,6 +5,9 @@ defined('PRO_WEEKLY_STREAK_BOX_MIN') || define('PRO_WEEKLY_STREAK_BOX_MIN', 10);
 defined('PRO_WEEKLY_STREAK_BOX_MAX') || define('PRO_WEEKLY_STREAK_BOX_MAX', 20);
 
 function ensureProWeeklyStreakSchema(PDO $db = null): void {
+    // Restored schemas are managed separately from application requests.
+    if (strtolower((string) getenv('COINREX_AUTO_SCHEMA')) === 'false') { return; }
+
     static $ready = false;
     if ($ready) return;
     $db = $db ?: getDBConnection();

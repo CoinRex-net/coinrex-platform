@@ -1,0 +1,10 @@
+{
+  "chainId": 8453,
+  "name": "Base",
+  "nativeSymbol": "ETH",
+  "nativeDecimals": 18,
+  "explorerUrl": "https://basescan.org",
+  "logoPath": "eip155/8453/base.png",
+  "sourceUrl": "https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/base/info/logo.png",
+  "updatedAt": "2026-12-05T08:59:08.270Z"
+}
