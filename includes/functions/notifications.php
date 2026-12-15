@@ -1,7 +1,7 @@
 <?php
 /** In-app notification helpers */
 
-function notificationsTableExists(PDO $db = null) {
+function notificationsTableExists(?PDO $db = null) {
     static $cached = null;
     if ($cached !== null) {
         return $cached;
@@ -97,7 +97,7 @@ function renderNotificationTemplateText($template, array $vars = []) {
     return trim($text);
 }
 
-function getNotificationTemplate($template_key, PDO $db = null) {
+function getNotificationTemplate($template_key, ?PDO $db = null) {
     $db = $db ?: getDBConnection();
     if (!notificationsTableExists($db)) {
         return null;
@@ -108,7 +108,7 @@ function getNotificationTemplate($template_key, PDO $db = null) {
     return $stmt->fetch() ?: null;
 }
 
-function createNotification($recipient_type, $recipient_id, array $payload, PDO $db = null) {
+function createNotification($recipient_type, $recipient_id, array $payload, ?PDO $db = null) {
     $db = $db ?: getDBConnection();
     if (!notificationsTableExists($db)) {
         return null;
@@ -144,7 +144,7 @@ function createNotification($recipient_type, $recipient_id, array $payload, PDO 
     return (int) $db->lastInsertId();
 }
 
-function createTemplatedNotification($template_key, $recipient_type, $recipient_id, array $vars = [], array $overrides = [], PDO $db = null) {
+function createTemplatedNotification($template_key, $recipient_type, $recipient_id, array $vars = [], array $overrides = [], ?PDO $db = null) {
     $db = $db ?: getDBConnection();
     $template = getNotificationTemplate($template_key, $db);
     if (!$template) {
@@ -166,7 +166,7 @@ function createTemplatedNotification($template_key, $recipient_type, $recipient_
     return createNotification($recipient_type, $recipient_id, $payload, $db);
 }
 
-function getUnreadNotificationCount($recipient_type, $recipient_id, PDO $db = null) {
+function getUnreadNotificationCount($recipient_type, $recipient_id, ?PDO $db = null) {
     $db = $db ?: getDBConnection();
     if (!notificationsTableExists($db)) {
         return 0;
@@ -176,7 +176,7 @@ function getUnreadNotificationCount($recipient_type, $recipient_id, PDO $db = nu
     return (int) ($stmt->fetch()['total'] ?? 0);
 }
 
-function getNotificationCounts($recipient_type, $recipient_id, PDO $db = null) {
+function getNotificationCounts($recipient_type, $recipient_id, ?PDO $db = null) {
     $db = $db ?: getDBConnection();
     if (!notificationsTableExists($db)) {
         return ['all' => 0, 'read' => 0, 'unread' => 0];
@@ -196,7 +196,7 @@ function getNotificationCounts($recipient_type, $recipient_id, PDO $db = null) {
     ];
 }
 
-function getNotifications($recipient_type, $recipient_id, $limit = 10, PDO $db = null) {
+function getNotifications($recipient_type, $recipient_id, $limit = 10, ?PDO $db = null) {
     $db = $db ?: getDBConnection();
     if (!notificationsTableExists($db)) {
         return [];
@@ -213,7 +213,7 @@ function getNotifications($recipient_type, $recipient_id, $limit = 10, PDO $db =
     return $rows;
 }
 
-function getNotificationsPaged($recipient_type, $recipient_id, $page = 1, $per_page = 20, $status = 'all', PDO $db = null) {
+function getNotificationsPaged($recipient_type, $recipient_id, $page = 1, $per_page = 20, $status = 'all', ?PDO $db = null) {
     $db = $db ?: getDBConnection();
     if (!notificationsTableExists($db)) {
         return ['items' => [], 'total' => 0, 'page' => 1, 'per_page' => 20];
@@ -257,7 +257,7 @@ function getNotificationsPaged($recipient_type, $recipient_id, $page = 1, $per_p
     ];
 }
 
-function markAllNotificationsAsRead($recipient_type, $recipient_id, PDO $db = null) {
+function markAllNotificationsAsRead($recipient_type, $recipient_id, ?PDO $db = null) {
     $db = $db ?: getDBConnection();
     if (!notificationsTableExists($db)) {
         return 0;
@@ -267,7 +267,7 @@ function markAllNotificationsAsRead($recipient_type, $recipient_id, PDO $db = nu
     return (int) $stmt->rowCount();
 }
 
-function markNotificationAsRead($notification_id, $recipient_type, $recipient_id, PDO $db = null) {
+function markNotificationAsRead($notification_id, $recipient_type, $recipient_id, ?PDO $db = null) {
     $db = $db ?: getDBConnection();
     if (!notificationsTableExists($db)) {
         return 0;
@@ -277,7 +277,7 @@ function markNotificationAsRead($notification_id, $recipient_type, $recipient_id
     return (int) $stmt->rowCount();
 }
 
-function sendBroadcastNotification($audience, $template_key, array $vars = [], array $filters = [], PDO $db = null) {
+function sendBroadcastNotification($audience, $template_key, array $vars = [], array $filters = [], ?PDO $db = null) {
     $db = $db ?: getDBConnection();
     if (!notificationsTableExists($db)) {
         return 0;

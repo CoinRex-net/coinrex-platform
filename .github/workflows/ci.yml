@@ -30,7 +30,9 @@ jobs:
         run: composer install --prefer-dist --no-progress
 
       - name: Run PHPCS
-        run: vendor/bin/phpcs --standard=phpcs.xml.dist
+        run: |
+          php tests/ci-baseline-validation.php
+          php tools/ci-baseline.php phpcs
 
   phpstan:
     name: PHP Static Analysis
@@ -48,7 +50,9 @@ jobs:
         run: composer install --prefer-dist --no-progress
 
       - name: Run PHPStan
-        run: vendor/bin/phpstan analyse --configuration=phpstan.neon.dist --no-progress
+        run: |
+          php tests/ci-baseline-validation.php
+          php tools/ci-baseline.php phpstan
 
   phpunit:
     name: PHPUnit Tests

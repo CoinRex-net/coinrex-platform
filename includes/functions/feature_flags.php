@@ -139,9 +139,11 @@ function getDefaultFeatureFlags(): array {
     ];
 }
 
-function ensureFeatureFlagsSchema(PDO $db = null): void {
+function ensureFeatureFlagsSchema(?PDO $db = null): void {
     // Restored schemas are managed separately from application requests.
-    if (strtolower((string) getenv('COINREX_AUTO_SCHEMA')) === 'false') { return; }
+    if (strtolower((string) getenv('COINREX_AUTO_SCHEMA')) === 'false') {
+        return;
+    }
 
     static $ensured = false;
     if ($ensured) {
@@ -176,7 +178,7 @@ function ensureFeatureFlagsSchema(PDO $db = null): void {
     $ensured = true;
 }
 
-function seedDefaultFeatureFlags(PDO $db = null, bool $resetMessages = false, bool $resetControls = true): void {
+function seedDefaultFeatureFlags(?PDO $db = null, bool $resetMessages = false, bool $resetControls = true): void {
     $db = $db ?: getDBConnection();
     $defaults = getDefaultFeatureFlags();
 

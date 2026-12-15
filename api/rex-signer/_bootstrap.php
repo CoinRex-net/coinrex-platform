@@ -440,7 +440,9 @@ function rexSignerReleaseApprovedClaimApprovalsForEndedSessions(PDO $db, $sessio
 }
 
 function rexSignerExpireOldRows(PDO $db, array $options = []) {
-    if (strtolower((string) getenv('COINREX_BACKGROUND_TASKS')) === 'false') { return; }
+    if (strtolower((string) getenv('COINREX_BACKGROUND_TASKS')) === 'false') {
+        return;
+    }
 
     $publish_session_expired_events = !empty($options['publish_session_expired_events']);
     $expired_sessions = [];
@@ -472,9 +474,11 @@ function rexSignerExpireOldRows(PDO $db, array $options = []) {
     }
 }
 
-function rexSignerEnsureSchema(PDO $db = null) {
+function rexSignerEnsureSchema(?PDO $db = null) {
     // Restored schemas are managed separately from application requests.
-    if (strtolower((string) getenv('COINREX_AUTO_SCHEMA')) === 'false') { return true; }
+    if (strtolower((string) getenv('COINREX_AUTO_SCHEMA')) === 'false') {
+        return true;
+    }
 
     static $ready = false;
     if ($ready) {
@@ -837,7 +841,7 @@ function rexSignerGetAnySessionByToken(PDO $db, $token) {
     return $session ?: null;
 }
 
-function rexSignerGetActor(PDO $db = null, array $options = []) {
+function rexSignerGetActor(?PDO $db = null, array $options = []) {
     $db = $db ?: getDBConnection();
     if (empty($options['skip_schema'])) {
         rexSignerEnsureSchema($db);
@@ -888,7 +892,7 @@ function rexSignerGetActor(PDO $db = null, array $options = []) {
     ];
 }
 
-function rexSignerRequireUserActor(PDO $db = null, array $options = []) {
+function rexSignerRequireUserActor(?PDO $db = null, array $options = []) {
     $actor = rexSignerGetActor($db, $options);
     if (!empty($actor['user_id'])) {
         return $actor;
@@ -928,7 +932,7 @@ function rexSignerReadJsonFile($relative_path) {
     return is_array($decoded) ? $decoded : [];
 }
 
-function rexSignerClaimNetworkConfig(PDO $db = null) {
+function rexSignerClaimNetworkConfig(?PDO $db = null) {
     static $resolved = null;
     if (is_array($resolved)) {
         return $resolved;

@@ -1,9 +1,11 @@
 <?php
 /** Auto-split from legacy functions.php */
 
-function ensureRewardClaimSchema(PDO $db = null) {
+function ensureRewardClaimSchema(?PDO $db = null) {
     // Restored schemas are managed separately from application requests.
-    if (strtolower((string) getenv('COINREX_AUTO_SCHEMA')) === 'false') { return true; }
+    if (strtolower((string) getenv('COINREX_AUTO_SCHEMA')) === 'false') {
+        return true;
+    }
 
     static $schema_ready = false;
 
@@ -375,7 +377,7 @@ function normalizeLedgerStatus($status) {
     return in_array($status, $allowed_statuses, true) ? $status : 'pending';
 }
 
-function getLedgerDisplayBalance($user_id, PDO $db = null) {
+function getLedgerDisplayBalance($user_id, ?PDO $db = null) {
     $db = $db ?: getDBConnection();
     ensureRewardClaimSchema($db);
 
@@ -389,7 +391,7 @@ function getLedgerDisplayBalance($user_id, PDO $db = null) {
     return round((float) ($stmt->fetch()['total'] ?? 0), 8);
 }
 
-function syncLegacyRewardCache($user_id, PDO $db = null) {
+function syncLegacyRewardCache($user_id, ?PDO $db = null) {
     $db = $db ?: getDBConnection();
     ensureRewardClaimSchema($db);
 
@@ -420,7 +422,7 @@ function syncLegacyRewardCache($user_id, PDO $db = null) {
     return true;
 }
 
-function addRewardLedgerEntry($user_id, $amount, $source, $action_type = 'credit', $status = 'available', $reference_id = null, PDO $db = null, $reward_phase = null, $user_level_at_time = null, $expires_at = null) {
+function addRewardLedgerEntry($user_id, $amount, $source, $action_type = 'credit', $status = 'available', $reference_id = null, ?PDO $db = null, $reward_phase = null, $user_level_at_time = null, $expires_at = null) {
     $db = $db ?: getDBConnection();
     ensureRewardClaimSchema($db);
 
@@ -509,7 +511,7 @@ function addRewardLedgerEntry($user_id, $amount, $source, $action_type = 'credit
     ];
 }
 
-function getRewardLedgerBalance($user_id, $status = 'available', PDO $db = null) {
+function getRewardLedgerBalance($user_id, $status = 'available', ?PDO $db = null) {
     $db = $db ?: getDBConnection();
     ensureRewardClaimSchema($db);
 
@@ -530,7 +532,7 @@ function getRewardLedgerBalance($user_id, $status = 'available', PDO $db = null)
     return round((float) ($stmt->fetch()['total'] ?? 0), 8);
 }
 
-function generateUniqueClaimNonce(PDO $db = null) {
+function generateUniqueClaimNonce(?PDO $db = null) {
     $db = $db ?: getDBConnection();
     ensureRewardClaimSchema($db);
 
@@ -544,7 +546,7 @@ function generateUniqueClaimNonce(PDO $db = null) {
     return $nonce;
 }
 
-function generateClaimSnapshotForUser($user_id, PDO $db = null, $claim_amount = null) {
+function generateClaimSnapshotForUser($user_id, ?PDO $db = null, $claim_amount = null) {
     $db = $db ?: getDBConnection();
     ensureRewardClaimSchema($db);
 
@@ -715,7 +717,7 @@ function generateClaimSnapshotForUser($user_id, PDO $db = null, $claim_amount = 
     }
 }
 
-function getClaimSnapshotStatus($snapshot_id, $user_id = null, PDO $db = null) {
+function getClaimSnapshotStatus($snapshot_id, $user_id = null, ?PDO $db = null) {
     $db = $db ?: getDBConnection();
     ensureRewardClaimSchema($db);
 
@@ -755,7 +757,7 @@ function getClaimSnapshotStatus($snapshot_id, $user_id = null, PDO $db = null) {
     ];
 }
 
-function markClaimSnapshotSubmitted($snapshot_id, $user_id, $tx_hash = '', PDO $db = null) {
+function markClaimSnapshotSubmitted($snapshot_id, $user_id, $tx_hash = '', ?PDO $db = null) {
     $db = $db ?: getDBConnection();
     ensureRewardClaimSchema($db);
 
@@ -835,7 +837,7 @@ function markClaimSnapshotSubmitted($snapshot_id, $user_id, $tx_hash = '', PDO $
     }
 }
 
-function expireClaimSnapshotForUser($snapshot_id, $user_id, PDO $db = null) {
+function expireClaimSnapshotForUser($snapshot_id, $user_id, ?PDO $db = null) {
     $db = $db ?: getDBConnection();
     ensureRewardClaimSchema($db);
 
@@ -908,7 +910,7 @@ function expireClaimSnapshotForUser($snapshot_id, $user_id, PDO $db = null) {
     }
 }
 
-function syncSubmittedClaimTransactionsForUser($user_id, PDO $db = null) {
+function syncSubmittedClaimTransactionsForUser($user_id, ?PDO $db = null) {
     $db = $db ?: getDBConnection();
     ensureRewardClaimSchema($db);
 
@@ -948,7 +950,7 @@ function syncSubmittedClaimTransactionsForUser($user_id, PDO $db = null) {
     return $synced;
 }
 
-function syncStaleClaimApprovalsForUser($user_id, PDO $db = null) {
+function syncStaleClaimApprovalsForUser($user_id, ?PDO $db = null) {
     $db = $db ?: getDBConnection();
     ensureRewardClaimSchema($db);
 
@@ -1011,7 +1013,7 @@ function syncStaleClaimApprovalsForUser($user_id, PDO $db = null) {
     return $released;
 }
 
-function getClaimEligibility($user_id, PDO $db = null) {
+function getClaimEligibility($user_id, ?PDO $db = null) {
     $db = $db ?: getDBConnection();
     ensureRewardClaimSchema($db);
 
@@ -1075,9 +1077,11 @@ function calculateRewardFromFinalScore($final_score, $project_max_reward, $walle
 /**
  * Ensure the early airdrop schema tables exist.
  */
-function ensureEarlyAirdropSchema(PDO $db = null) {
+function ensureEarlyAirdropSchema(?PDO $db = null) {
     // Restored schemas are managed separately from application requests.
-    if (strtolower((string) getenv('COINREX_AUTO_SCHEMA')) === 'false') { return true; }
+    if (strtolower((string) getenv('COINREX_AUTO_SCHEMA')) === 'false') {
+        return true;
+    }
 
     static $schema_ready = false;
     if ($schema_ready) {
@@ -1156,7 +1160,7 @@ function ensureEarlyAirdropSchema(PDO $db = null) {
 /**
  * Check if the early airdrop pool is still active and has enough funds.
  */
-function isEarlyAirdropActive(PDO $db = null): bool {
+function isEarlyAirdropActive(?PDO $db = null): bool {
     $db = $db ?: getDBConnection();
     ensureEarlyAirdropSchema($db);
 
@@ -1175,7 +1179,7 @@ function isEarlyAirdropActive(PDO $db = null): bool {
 /**
  * Get the remaining amount in the early airdrop pool.
  */
-function getEarlyAirdropPoolRemaining(PDO $db = null): float {
+function getEarlyAirdropPoolRemaining(?PDO $db = null): float {
     $db = $db ?: getDBConnection();
     ensureEarlyAirdropSchema($db);
 
@@ -1191,7 +1195,7 @@ function getEarlyAirdropPoolRemaining(PDO $db = null): float {
 /**
  * Get the current early airdrop pool state.
  */
-function getEarlyAirdropPoolState(PDO $db = null): array {
+function getEarlyAirdropPoolState(?PDO $db = null): array {
     $db = $db ?: getDBConnection();
     ensureEarlyAirdropSchema($db);
 
@@ -1221,7 +1225,7 @@ function getEarlyAirdropPoolState(PDO $db = null): array {
     }
 }
 
-function earlyAirdropClaimExists(?string $reference_id, PDO $db = null): bool {
+function earlyAirdropClaimExists(?string $reference_id, ?PDO $db = null): bool {
     $reference_id = $reference_id !== null ? trim($reference_id) : '';
     if ($reference_id === '') {
         return false;
@@ -1235,7 +1239,7 @@ function earlyAirdropClaimExists(?string $reference_id, PDO $db = null): bool {
     return (bool) $stmt->fetch();
 }
 
-function reverseEarlyAirdropReservation(int $ledger_id, PDO $db = null): bool {
+function reverseEarlyAirdropReservation(int $ledger_id, ?PDO $db = null): bool {
     $db = $db ?: getDBConnection();
     ensureEarlyAirdropSchema($db);
 
@@ -1334,7 +1338,7 @@ function reverseEarlyAirdropReservation(int $ledger_id, PDO $db = null): bool {
     }
 }
 
-function expireEarlyAirdropReservations(PDO $db = null, ?int $user_id = null): int {
+function expireEarlyAirdropReservations(?PDO $db = null, ?int $user_id = null): int {
     $db = $db ?: getDBConnection();
     ensureEarlyAirdropSchema($db);
 
@@ -1364,7 +1368,7 @@ function expireEarlyAirdropReservations(PDO $db = null, ?int $user_id = null): i
     return $expired;
 }
 
-function unlockPendingEarlyAirdropForUser(int $user_id, PDO $db = null): array {
+function unlockPendingEarlyAirdropForUser(int $user_id, ?PDO $db = null): array {
     $db = $db ?: getDBConnection();
     ensureRewardClaimSchema($db);
     expireEarlyAirdropReservations($db, $user_id);
@@ -1446,7 +1450,7 @@ function unlockPendingEarlyAirdropForUser(int $user_id, PDO $db = null): array {
  * Deduct from the early airdrop pool and log the claim.
  * Returns true if deduction succeeded, false if pool is insufficient.
  */
-function deductEarlyAirdropPool(int $user_id, string $claim_type, float $amount, PDO $db = null, ?string $reference_id = null): bool {
+function deductEarlyAirdropPool(int $user_id, string $claim_type, float $amount, ?PDO $db = null, ?string $reference_id = null): bool {
     $db = $db ?: getDBConnection();
     ensureEarlyAirdropSchema($db);
 
@@ -1558,7 +1562,7 @@ function deductEarlyAirdropPool(int $user_id, string $claim_type, float $amount,
 /**
  * Get the pending airdrop amount for a user (status = 'pending' in reward_ledger).
  */
-function getPendingAirdropAmount(int $user_id, PDO $db = null): float {
+function getPendingAirdropAmount(int $user_id, ?PDO $db = null): float {
     $db = $db ?: getDBConnection();
     try {
         $stmt = $db->prepare("
@@ -1575,7 +1579,7 @@ function getPendingAirdropAmount(int $user_id, PDO $db = null): float {
     }
 }
 
-function getPendingAirdropDetails(int $user_id, PDO $db = null): array {
+function getPendingAirdropDetails(int $user_id, ?PDO $db = null): array {
     $db = $db ?: getDBConnection();
     expireEarlyAirdropReservations($db, $user_id);
 
@@ -1611,7 +1615,7 @@ function getPendingAirdropDetails(int $user_id, PDO $db = null): array {
 /**
  * Get the user's TaskHub progress for airdrop unlock display.
  */
-function getAirdropProgress(int $user_id, PDO $db = null): array {
+function getAirdropProgress(int $user_id, ?PDO $db = null): array {
     $db = $db ?: getDBConnection();
     try {
         $stmt = $db->prepare("SELECT current_day, last_day_completed_at FROM users WHERE id = ?");

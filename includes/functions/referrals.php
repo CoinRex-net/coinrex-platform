@@ -19,7 +19,7 @@ function generateReferralCode($length = 8) {
     return $code;
 }
 
-function generateUniqueReferralCode(PDO $db = null, $max_attempts = 10) {
+function generateUniqueReferralCode(?PDO $db = null, $max_attempts = 10) {
     $db = $db ?: getDBConnection();
     $max_attempts = max(1, (int) $max_attempts);
 
@@ -103,7 +103,7 @@ function getReferralReviewStatusClass($status) {
     return 'status-pending';
 }
 
-function getCompletedTaskHubDaysCount($user_id, PDO $db = null) {
+function getCompletedTaskHubDaysCount($user_id, ?PDO $db = null) {
     $db = $db ?: getDBConnection();
     ensureRewardClaimSchema($db);
 
@@ -118,7 +118,7 @@ function getCompletedTaskHubDaysCount($user_id, PDO $db = null) {
     return $completed_days;
 }
 
-function canReferralBecomeValid($user_id, PDO $db = null) {
+function canReferralBecomeValid($user_id, ?PDO $db = null) {
     $db = $db ?: getDBConnection();
     return getCompletedTaskHubDaysCount((int) $user_id, $db) >= 4;
 }
@@ -134,7 +134,7 @@ function calculateReferralCommissionAmount($referrer_level, $reward_amount) {
     return round(($reward_amount * $rate) / 100, 2);
 }
 
-function evaluateReferralAbuseRisk($user_id, PDO $db = null) {
+function evaluateReferralAbuseRisk($user_id, ?PDO $db = null) {
     $db = $db ?: getDBConnection();
     ensureRewardClaimSchema($db);
 
@@ -231,7 +231,7 @@ function evaluateReferralAbuseRisk($user_id, PDO $db = null) {
     ];
 }
 
-function updateReferralReviewState($user_id, $status, $qualified_at = null, $flag_reason = null, $reviewed_by = null, PDO $db = null) {
+function updateReferralReviewState($user_id, $status, $qualified_at = null, $flag_reason = null, $reviewed_by = null, ?PDO $db = null) {
     $db = $db ?: getDBConnection();
     ensureLevelEngineSchema($db);
     ensureRewardClaimSchema($db);
@@ -264,7 +264,7 @@ function updateReferralReviewState($user_id, $status, $qualified_at = null, $fla
     return true;
 }
 
-function applyReferralDecision($user_id, $decision, $reviewed_by = null, $flag_reason = null, PDO $db = null) {
+function applyReferralDecision($user_id, $decision, $reviewed_by = null, $flag_reason = null, ?PDO $db = null) {
     $db = $db ?: getDBConnection();
     ensureLevelEngineSchema($db);
     ensureRewardClaimSchema($db);
@@ -332,7 +332,7 @@ function applyReferralDecision($user_id, $decision, $reviewed_by = null, $flag_r
     }
 }
 
-function maybeActivateReferralQualification($user_id, PDO $db = null) {
+function maybeActivateReferralQualification($user_id, ?PDO $db = null) {
     $db = $db ?: getDBConnection();
     ensureLevelEngineSchema($db);
     ensureRewardClaimSchema($db);
@@ -393,7 +393,7 @@ function maybeActivateReferralQualification($user_id, PDO $db = null) {
     return true;
 }
 
-function creditReferralCommission($referred_user_id, $reward_amount, $origin, PDO $db = null) {
+function creditReferralCommission($referred_user_id, $reward_amount, $origin, ?PDO $db = null) {
     $db = $db ?: getDBConnection();
     ensureLevelEngineSchema($db);
 
@@ -450,7 +450,7 @@ function creditReferralCommission($referred_user_id, $reward_amount, $origin, PD
     return $commission;
 }
 
-function reverseReferralCommission($referred_user_id, $reward_amount, $origin, PDO $db = null) {
+function reverseReferralCommission($referred_user_id, $reward_amount, $origin, ?PDO $db = null) {
     $db = $db ?: getDBConnection();
     ensureLevelEngineSchema($db);
 
@@ -500,15 +500,15 @@ function reverseReferralCommission($referred_user_id, $reward_amount, $origin, P
     return $commission;
 }
 
-function creditReferralCommissionForReview($review_user_id, $reward_amount, PDO $db = null) {
+function creditReferralCommissionForReview($review_user_id, $reward_amount, ?PDO $db = null) {
     return creditReferralCommission($review_user_id, $reward_amount, 'review', $db);
 }
 
-function reverseReferralCommissionForReview($review_user_id, $reward_amount, PDO $db = null) {
+function reverseReferralCommissionForReview($review_user_id, $reward_amount, ?PDO $db = null) {
     return reverseReferralCommission($review_user_id, $reward_amount, 'review', $db);
 }
 
-function getUserReferralList($referrer_id, PDO $db = null) {
+function getUserReferralList($referrer_id, ?PDO $db = null) {
     $db = $db ?: getDBConnection();
     $stmt = $db->prepare("
         SELECT

@@ -321,7 +321,7 @@ function coinrexWidgetEnforceRateLimit($bucket, $identifier, $limit, $window_sec
     }
 }
 
-function coinrexWidgetGetProjectRatingBySlug($slug, PDO $db = null) {
+function coinrexWidgetGetProjectRatingBySlug($slug, ?PDO $db = null) {
     $slug = coinrexWidgetNormalizeSlug($slug);
     if ($slug === '' || !tableHasColumn('projects', 'slug')) {
         return null;

@@ -1061,9 +1061,11 @@ function getDefaultNavigationControls(): array {
     ];
 }
 
-function ensureNavigationControlsSchema(PDO $db = null): void {
+function ensureNavigationControlsSchema(?PDO $db = null): void {
     // Restored schemas are managed separately from application requests.
-    if (strtolower((string) getenv('COINREX_AUTO_SCHEMA')) === 'false') { return; }
+    if (strtolower((string) getenv('COINREX_AUTO_SCHEMA')) === 'false') {
+        return;
+    }
 
     static $ensured = false;
     if ($ensured) {
@@ -1191,7 +1193,7 @@ function coinrexLevelSlotGroup(string $baseSlotGroup, string $level): string {
     return $baseSlotGroup . '_' . $level;
 }
 
-function seedDefaultNavigationControls(PDO $db = null, bool $resetPresentation = false, bool $resetEnabled = false): void {
+function seedDefaultNavigationControls(?PDO $db = null, bool $resetPresentation = false, bool $resetEnabled = false): void {
     $db = $db ?: getDBConnection();
     $defaults = getDefaultNavigationControls();
 

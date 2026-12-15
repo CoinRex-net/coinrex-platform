@@ -84,9 +84,11 @@ function establishAuthenticatedSession($user, $remember = false) {
     }
 }
 
-function ensureRememberMeSchema(PDO $db = null) {
+function ensureRememberMeSchema(?PDO $db = null) {
     // Restored schemas are managed separately from application requests.
-    if (strtolower((string) getenv('COINREX_AUTO_SCHEMA')) === 'false') { return true; }
+    if (strtolower((string) getenv('COINREX_AUTO_SCHEMA')) === 'false') {
+        return true;
+    }
 
     static $schema_ready = false;
 
@@ -120,7 +122,7 @@ function ensureRememberMeSchema(PDO $db = null) {
     $schema_ready = true;
 }
 
-function rememberMeColumnsExist(PDO $db = null, array $columns = ['remember_token_hash', 'remember_token_expires_at']) {
+function rememberMeColumnsExist(?PDO $db = null, array $columns = ['remember_token_hash', 'remember_token_expires_at']) {
     $db = $db ?: getDBConnection();
     $placeholders = implode(',', array_fill(0, count($columns), '?'));
 
@@ -169,7 +171,7 @@ function clearRememberMeCookie() {
     unset($_COOKIE[REMEMBER_ME_COOKIE_NAME]);
 }
 
-function clearRememberMeTokenForUser($user_id, PDO $db = null) {
+function clearRememberMeTokenForUser($user_id, ?PDO $db = null) {
     $user_id = (int) $user_id;
     if ($user_id <= 0) {
         clearRememberMeCookie();
@@ -192,7 +194,7 @@ function clearRememberMeTokenForUser($user_id, PDO $db = null) {
     clearRememberMeCookie();
 }
 
-function clearRememberMeTokenByCookie(PDO $db = null) {
+function clearRememberMeTokenByCookie(?PDO $db = null) {
     $raw_token = (string) ($_COOKIE[REMEMBER_ME_COOKIE_NAME] ?? '');
     if ($raw_token === '') {
         clearRememberMeCookie();
@@ -216,7 +218,7 @@ function clearRememberMeTokenByCookie(PDO $db = null) {
     clearRememberMeCookie();
 }
 
-function issueRememberMeToken($user_id, PDO $db = null) {
+function issueRememberMeToken($user_id, ?PDO $db = null) {
     $user_id = (int) $user_id;
     if ($user_id <= 0) {
         return false;
@@ -243,7 +245,7 @@ function issueRememberMeToken($user_id, PDO $db = null) {
     return true;
 }
 
-function refreshRememberMeTokenIfPresent($user_id, PDO $db = null) {
+function refreshRememberMeTokenIfPresent($user_id, ?PDO $db = null) {
     $user_id = (int) $user_id;
     $raw_token = (string) ($_COOKIE[REMEMBER_ME_COOKIE_NAME] ?? '');
 
@@ -274,7 +276,7 @@ function refreshRememberMeTokenIfPresent($user_id, PDO $db = null) {
     return false;
 }
 
-function touchAuthenticatedUserActivity($user_id, PDO $db = null) {
+function touchAuthenticatedUserActivity($user_id, ?PDO $db = null) {
     $user_id = (int) $user_id;
     if ($user_id <= 0) {
         return false;

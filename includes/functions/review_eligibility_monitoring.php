@@ -6,9 +6,11 @@
  * average balance or fiat conversion is used anywhere in this flow.
  */
 
-function reviewEligibilityMonitoringEnsureSchema(PDO $db = null) {
+function reviewEligibilityMonitoringEnsureSchema(?PDO $db = null) {
     // Restored schemas are managed separately from application requests.
-    if (strtolower((string) getenv('COINREX_AUTO_SCHEMA')) === 'false') { return true; }
+    if (strtolower((string) getenv('COINREX_AUTO_SCHEMA')) === 'false') {
+        return true;
+    }
 
     static $ready = false;
     if ($ready) return;

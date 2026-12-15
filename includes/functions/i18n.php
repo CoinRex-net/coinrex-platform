@@ -83,16 +83,18 @@ function coinrexLocaleCookieOptions($expires) {
     return ['expires' => (int) $expires, 'path' => '/', 'domain' => '', 'secure' => $secure, 'httponly' => true, 'samesite' => 'Lax'];
 }
 
-function coinrexUserLanguageColumnExists(PDO $db = null) {
+function coinrexUserLanguageColumnExists(?PDO $db = null) {
     $db = $db ?: getDBConnection();
     $stmt = $db->prepare("SELECT COUNT(*) AS total FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = ? AND TABLE_NAME = 'users' AND COLUMN_NAME = 'language'");
     $stmt->execute([DB_NAME]);
     return ((int) ($stmt->fetch()['total'] ?? 0)) > 0;
 }
 
-function ensureUserLanguageSchema(PDO $db = null) {
+function ensureUserLanguageSchema(?PDO $db = null) {
     // Restored schemas are managed separately from application requests.
-    if (strtolower((string) getenv('COINREX_AUTO_SCHEMA')) === 'false') { return true; }
+    if (strtolower((string) getenv('COINREX_AUTO_SCHEMA')) === 'false') {
+        return true;
+    }
 
     static $schema_ready = false;
     if ($schema_ready) {
@@ -111,7 +113,7 @@ function ensureUserLanguageSchema(PDO $db = null) {
     $schema_ready = true;
 }
 
-function coinrexUserPreferredLocale(PDO $db = null) {
+function coinrexUserPreferredLocale(?PDO $db = null) {
     if (empty($_SESSION['user_id'])) {
         return '';
     }
@@ -158,7 +160,7 @@ function coinrexCurrentLocale() {
     return $locale !== '' ? $locale : coinrexDefaultLocale();
 }
 
-function coinrexSetLocale($locale, $user_id = null, PDO $db = null) {
+function coinrexSetLocale($locale, $user_id = null, ?PDO $db = null) {
     $locale = coinrexNormalizeLocale($locale);
     if ($locale === '') return false;
 

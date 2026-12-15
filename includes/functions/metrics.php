@@ -37,9 +37,11 @@ function coinrexMetricsPercent(float $part, float $total): float {
     return $total > 0 ? round(($part / $total) * 100, 1) : 0.0;
 }
 
-function ensureInvestorMetricsSchema(PDO $db = null): void {
+function ensureInvestorMetricsSchema(?PDO $db = null): void {
     // Restored schemas are managed separately from application requests.
-    if (strtolower((string) getenv('COINREX_AUTO_SCHEMA')) === 'false') { return; }
+    if (strtolower((string) getenv('COINREX_AUTO_SCHEMA')) === 'false') {
+        return;
+    }
 
     static $ready = false;
     if ($ready) {
@@ -163,7 +165,7 @@ function coinrexHashInvestorMetricToken($token): string {
     return hash('sha256', (string) $token);
 }
 
-function createInvestorMetricShareToken(string $label, int $admin_id = 0, PDO $db = null): array {
+function createInvestorMetricShareToken(string $label, int $admin_id = 0, ?PDO $db = null): array {
     $db = $db ?: getDBConnection();
     ensureInvestorMetricsSchema($db);
 
@@ -197,7 +199,7 @@ function createInvestorMetricShareToken(string $label, int $admin_id = 0, PDO $d
     return ['success' => false, 'message' => 'Could not generate a unique token.'];
 }
 
-function validateInvestorMetricShareToken($token, PDO $db = null): ?array {
+function validateInvestorMetricShareToken($token, ?PDO $db = null): ?array {
     $token = coinrexNormalizeInvestorMetricToken($token);
     if ($token === '') {
         return null;
@@ -218,7 +220,7 @@ function validateInvestorMetricShareToken($token, PDO $db = null): ?array {
     return $row ?: null;
 }
 
-function touchInvestorMetricShareToken(int $token_id, PDO $db = null): void {
+function touchInvestorMetricShareToken(int $token_id, ?PDO $db = null): void {
     if ($token_id <= 0) {
         return;
     }
@@ -234,7 +236,7 @@ function touchInvestorMetricShareToken(int $token_id, PDO $db = null): void {
     $stmt->execute([$token_id]);
 }
 
-function revokeInvestorMetricShareToken(int $token_id, int $admin_id = 0, PDO $db = null): bool {
+function revokeInvestorMetricShareToken(int $token_id, int $admin_id = 0, ?PDO $db = null): bool {
     if ($token_id <= 0) {
         return false;
     }
@@ -253,7 +255,7 @@ function revokeInvestorMetricShareToken(int $token_id, int $admin_id = 0, PDO $d
     return $stmt->rowCount() > 0;
 }
 
-function deleteInvestorMetricShareToken(int $token_id, PDO $db = null): bool {
+function deleteInvestorMetricShareToken(int $token_id, ?PDO $db = null): bool {
     if ($token_id <= 0) {
         return false;
     }
@@ -264,7 +266,7 @@ function deleteInvestorMetricShareToken(int $token_id, PDO $db = null): bool {
     return $stmt->rowCount() > 0;
 }
 
-function getInvestorMetricShareTokens(PDO $db = null): array {
+function getInvestorMetricShareTokens(?PDO $db = null): array {
     $db = $db ?: getDBConnection();
     ensureInvestorMetricsSchema($db);
     return coinrexMetricsRows($db, "
@@ -282,7 +284,7 @@ function coinrexMetricsNormalizeSource($source): string {
     return $source !== '' ? substr($source, 0, 30) : 'web';
 }
 
-function recordUserActivity($user_id, $source = 'web', PDO $db = null): bool {
+function recordUserActivity($user_id, $source = 'web', ?PDO $db = null): bool {
     $user_id = (int) $user_id;
     if ($user_id <= 0) {
         return false;
@@ -309,7 +311,7 @@ function recordUserActivity($user_id, $source = 'web', PDO $db = null): bool {
     }
 }
 
-function recordUserSessionHeartbeat($user_id, $source = 'web', PDO $db = null): bool {
+function recordUserSessionHeartbeat($user_id, $source = 'web', ?PDO $db = null): bool {
     $user_id = (int) $user_id;
     if ($user_id <= 0 || session_status() !== PHP_SESSION_ACTIVE) {
         return false;
@@ -344,7 +346,7 @@ function recordUserSessionHeartbeat($user_id, $source = 'web', PDO $db = null): 
     }
 }
 
-function recordAuthenticatedUserMetrics($user_id, $source = 'web', PDO $db = null): bool {
+function recordAuthenticatedUserMetrics($user_id, $source = 'web', ?PDO $db = null): bool {
     $user_id = (int) $user_id;
     if ($user_id <= 0 || session_status() !== PHP_SESSION_ACTIVE) {
         return false;

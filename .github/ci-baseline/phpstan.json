@@ -1,0 +1,4485 @@
+{
+  "status": "ENFORCED_APPROVED_EXISTING_DEBT",
+  "baseCommit": "05f4e84ef8a128937a5b42e20ca656520ff1009d",
+  "prCommitBeforeLocalFixes": "55c70ec3e3a1a77059008cde6b00b251caf48539",
+  "tooling": {
+    "php": "8.4.6",
+    "phpcs": "3.13.6",
+    "phpstan": "1.12.33"
+  },
+  "policy": "Approved unchanged main formatting/type-documentation findings only. Exact path, line, code, severity, message, source SHA-256 and occurrence count. Reject all unlisted findings, count increases and stale entries; no security or behavioral ignores.",
+  "entries": [
+    {
+      "file": "includes/config.php",
+      "line": 18,
+      "mainLine": 9,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function coinrexLoadEnvFile() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "81d414117b0dd54b19385521b7f8cc4e0dfccfefa813eb45c3d3bc8131b72747"
+    },
+    {
+      "file": "includes/config.php",
+      "line": 18,
+      "mainLine": 9,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function coinrexLoadEnvFile() has parameter $path with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "81d414117b0dd54b19385521b7f8cc4e0dfccfefa813eb45c3d3bc8131b72747"
+    },
+    {
+      "file": "includes/config.php",
+      "line": 64,
+      "mainLine": 55,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function coinrexIsHttpsRequest() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "7fc1edd5824ede9b63a40753561433a5a52c26fb5b87f3bb1e916012c59b00ec"
+    },
+    {
+      "file": "includes/config.php",
+      "line": 152,
+      "mainLine": 143,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function coinrexPrepareSessionSavePath() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "6ccd7bc98a9b4ad4c0940bb32470e317601c365a8d1b37eed6ddc8a2f201e3a0"
+    },
+    {
+      "file": "includes/config.php",
+      "line": 152,
+      "mainLine": 143,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function coinrexPrepareSessionSavePath() has parameter $fallback_base with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "6ccd7bc98a9b4ad4c0940bb32470e317601c365a8d1b37eed6ddc8a2f201e3a0"
+    },
+    {
+      "file": "includes/config.php",
+      "line": 152,
+      "mainLine": 143,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function coinrexPrepareSessionSavePath() has parameter $preferred_path with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "6ccd7bc98a9b4ad4c0940bb32470e317601c365a8d1b37eed6ddc8a2f201e3a0"
+    },
+    {
+      "file": "includes/config.php",
+      "line": 185,
+      "mainLine": 176,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function coinrexSessionFileIsUsableNow() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "4a565a800162082cf03cb251749f57e799b7be1206aa976eeeaa5a73f81b8be6"
+    },
+    {
+      "file": "includes/config.php",
+      "line": 185,
+      "mainLine": 176,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function coinrexSessionFileIsUsableNow() has parameter $path with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "4a565a800162082cf03cb251749f57e799b7be1206aa976eeeaa5a73f81b8be6"
+    },
+    {
+      "file": "includes/config.php",
+      "line": 395,
+      "mainLine": 386,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function getDBConnection() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "d22a06c950a6174f54fc1087ba654aaef05bfc81ad07e6e9befa30d50eb02556"
+    },
+    {
+      "file": "includes/functions/auth.php",
+      "line": 4,
+      "mainLine": 4,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function validateReviewerRegistrationSubmission() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "0e90105d07606143a2eb331588b905a01276c08c635cbf5eba09f1aa1222d58b"
+    },
+    {
+      "file": "includes/functions/auth.php",
+      "line": 4,
+      "mainLine": 4,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function validateReviewerRegistrationSubmission() has parameter $confirm_password with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "0e90105d07606143a2eb331588b905a01276c08c635cbf5eba09f1aa1222d58b"
+    },
+    {
+      "file": "includes/functions/auth.php",
+      "line": 4,
+      "mainLine": 4,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function validateReviewerRegistrationSubmission() has parameter $email with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "0e90105d07606143a2eb331588b905a01276c08c635cbf5eba09f1aa1222d58b"
+    },
+    {
+      "file": "includes/functions/auth.php",
+      "line": 4,
+      "mainLine": 4,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function validateReviewerRegistrationSubmission() has parameter $full_name with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "0e90105d07606143a2eb331588b905a01276c08c635cbf5eba09f1aa1222d58b"
+    },
+    {
+      "file": "includes/functions/auth.php",
+      "line": 4,
+      "mainLine": 4,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function validateReviewerRegistrationSubmission() has parameter $password with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "0e90105d07606143a2eb331588b905a01276c08c635cbf5eba09f1aa1222d58b"
+    },
+    {
+      "file": "includes/functions/auth.php",
+      "line": 4,
+      "mainLine": 4,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function validateReviewerRegistrationSubmission() has parameter $referral_code with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "0e90105d07606143a2eb331588b905a01276c08c635cbf5eba09f1aa1222d58b"
+    },
+    {
+      "file": "includes/functions/auth.php",
+      "line": 4,
+      "mainLine": 4,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function validateReviewerRegistrationSubmission() has parameter $terms_accepted with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "0e90105d07606143a2eb331588b905a01276c08c635cbf5eba09f1aa1222d58b"
+    },
+    {
+      "file": "includes/functions/auth.php",
+      "line": 54,
+      "mainLine": 54,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function establishAuthenticatedSession() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "b94a7dbacb1a365ed93fac769247ca87589778ced5f395954be0e1ade2e738dd"
+    },
+    {
+      "file": "includes/functions/auth.php",
+      "line": 54,
+      "mainLine": 54,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function establishAuthenticatedSession() has parameter $remember with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "b94a7dbacb1a365ed93fac769247ca87589778ced5f395954be0e1ade2e738dd"
+    },
+    {
+      "file": "includes/functions/auth.php",
+      "line": 54,
+      "mainLine": 54,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function establishAuthenticatedSession() has parameter $user with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "b94a7dbacb1a365ed93fac769247ca87589778ced5f395954be0e1ade2e738dd"
+    },
+    {
+      "file": "includes/functions/auth.php",
+      "line": 144,
+      "mainLine": 139,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function setRememberMeCookie() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "4bb4d47ad6d80881f223a1995a084b90992acb668fbb83b0ace0762619f65d12"
+    },
+    {
+      "file": "includes/functions/auth.php",
+      "line": 144,
+      "mainLine": 139,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function setRememberMeCookie() has parameter $expires_at with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "4bb4d47ad6d80881f223a1995a084b90992acb668fbb83b0ace0762619f65d12"
+    },
+    {
+      "file": "includes/functions/auth.php",
+      "line": 144,
+      "mainLine": 139,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function setRememberMeCookie() has parameter $token with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "4bb4d47ad6d80881f223a1995a084b90992acb668fbb83b0ace0762619f65d12"
+    },
+    {
+      "file": "includes/functions/auth.php",
+      "line": 159,
+      "mainLine": 154,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function clearRememberMeCookie() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "7bb2afb7e0afbc3a4c627042427a3998ab41077421de82b24d2fa5f31d494443"
+    },
+    {
+      "file": "includes/functions/auth.php",
+      "line": 301,
+      "mainLine": 296,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function restoreRememberedSession() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "3c38aebbf738ba51dba98309b052645d25cabd994df420daebee5d81fceb1643"
+    },
+    {
+      "file": "includes/functions/auth.php",
+      "line": 337,
+      "mainLine": 332,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function userAuthIdentityVerified() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "34fa99ed8e946d8aedc204a2e6bb2c642bb1feeb761a9cfac837faebb8b5f6e8"
+    },
+    {
+      "file": "includes/functions/auth.php",
+      "line": 354,
+      "mainLine": 349,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function loginUser() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "dc8fcd535c5acbed58bac58947c80b83d9351e294cda4c6063539937c1404de2"
+    },
+    {
+      "file": "includes/functions/auth.php",
+      "line": 354,
+      "mainLine": 349,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function loginUser() has parameter $email with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "dc8fcd535c5acbed58bac58947c80b83d9351e294cda4c6063539937c1404de2"
+    },
+    {
+      "file": "includes/functions/auth.php",
+      "line": 354,
+      "mainLine": 349,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function loginUser() has parameter $password with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "dc8fcd535c5acbed58bac58947c80b83d9351e294cda4c6063539937c1404de2"
+    },
+    {
+      "file": "includes/functions/auth.php",
+      "line": 354,
+      "mainLine": 349,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function loginUser() has parameter $remember with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "dc8fcd535c5acbed58bac58947c80b83d9351e294cda4c6063539937c1404de2"
+    },
+    {
+      "file": "includes/functions/auth.php",
+      "line": 412,
+      "mainLine": 407,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function isLoggedIn() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "49035f2f3313e28b1a9f16fa44c6045d452e7b4bce1ac4619f57979dee04c445"
+    },
+    {
+      "file": "includes/functions/auth.php",
+      "line": 530,
+      "mainLine": 525,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function logoutUser() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "9dfd42f81b2a029f6dbeab4e75e19e8b242048c9e831ce9b29de2c0f943b96ed"
+    },
+    {
+      "file": "includes/functions/blog.php",
+      "line": 22,
+      "mainLine": 22,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function blogSlugify() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "856147d8cfaca0a0026e6ef3d7ea40e7b3d2c73554a126089ac6a8c912557408"
+    },
+    {
+      "file": "includes/functions/blog.php",
+      "line": 22,
+      "mainLine": 22,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function blogSlugify() has parameter $text with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "856147d8cfaca0a0026e6ef3d7ea40e7b3d2c73554a126089ac6a8c912557408"
+    },
+    {
+      "file": "includes/functions/blog.php",
+      "line": 29,
+      "mainLine": 29,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function blogUniqueSlug() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "f5b48e1a08d36e5280f6deb0f3c314227f290012763e07dbf467252c0468e45c"
+    },
+    {
+      "file": "includes/functions/blog.php",
+      "line": 29,
+      "mainLine": 29,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function blogUniqueSlug() has parameter $excludeId with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "f5b48e1a08d36e5280f6deb0f3c314227f290012763e07dbf467252c0468e45c"
+    },
+    {
+      "file": "includes/functions/blog.php",
+      "line": 29,
+      "mainLine": 29,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function blogUniqueSlug() has parameter $title with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "f5b48e1a08d36e5280f6deb0f3c314227f290012763e07dbf467252c0468e45c"
+    },
+    {
+      "file": "includes/functions/blog.php",
+      "line": 45,
+      "mainLine": 45,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function blogReadTime() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "fd0398bb7322dfa3b929d6d986fcaa635019e81023ac395eef1d7c50fc4bd4b0"
+    },
+    {
+      "file": "includes/functions/blog.php",
+      "line": 45,
+      "mainLine": 45,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function blogReadTime() has parameter $content with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "fd0398bb7322dfa3b929d6d986fcaa635019e81023ac395eef1d7c50fc4bd4b0"
+    },
+    {
+      "file": "includes/functions/blog.php",
+      "line": 50,
+      "mainLine": 50,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function blogFeaturedImageUrl() has parameter $path with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "37b97205de9c622ab5c6c29c519fa0286a65651366db828765ff1f9f3d3b4481"
+    },
+    {
+      "file": "includes/functions/blog.php",
+      "line": 158,
+      "mainLine": 158,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function blogGetLatest() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "c5f63cfe5cb073278b7884724f299c81c0673d09cdfe5ce85827b6a8c70d3ac7"
+    },
+    {
+      "file": "includes/functions/blog.php",
+      "line": 158,
+      "mainLine": 158,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function blogGetLatest() has parameter $limit with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "c5f63cfe5cb073278b7884724f299c81c0673d09cdfe5ce85827b6a8c70d3ac7"
+    },
+    {
+      "file": "includes/functions/core.php",
+      "line": 115,
+      "mainLine": 115,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function setFlashMessage() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "1863cdbef12350ca27fcd50c7a9003f66f20b5ca55775a303461ee43baa698a2"
+    },
+    {
+      "file": "includes/functions/core.php",
+      "line": 189,
+      "mainLine": 189,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function clearPendingPasswordReset() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "94677af1b62c560c44492eb71aa1b1a875da8cffdd0f7a42fa276cea3da4c64a"
+    },
+    {
+      "file": "includes/functions/email.php",
+      "line": 4,
+      "mainLine": 4,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function normalizeEmail() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "f458c45beb72d9caeade6226c886db2652180a1c5faa1ea0c1b85cf85c14ffea"
+    },
+    {
+      "file": "includes/functions/email.php",
+      "line": 4,
+      "mainLine": 4,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function normalizeEmail() has parameter $email with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "f458c45beb72d9caeade6226c886db2652180a1c5faa1ea0c1b85cf85c14ffea"
+    },
+    {
+      "file": "includes/functions/email.php",
+      "line": 8,
+      "mainLine": 8,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function getEmailDomain() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "a5dec4abb2505cdd86270d1d43ca52b370fe0a633b98e30951c5e577e2aaae77"
+    },
+    {
+      "file": "includes/functions/email.php",
+      "line": 8,
+      "mainLine": 8,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function getEmailDomain() has parameter $email with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "a5dec4abb2505cdd86270d1d43ca52b370fe0a633b98e30951c5e577e2aaae77"
+    },
+    {
+      "file": "includes/functions/email.php",
+      "line": 19,
+      "mainLine": 19,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function getDisposableEmailDomains() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "88467fb69695b80531eacfc18e7287ca54e40da5db45c24406dd8eed86b1f1ca"
+    },
+    {
+      "file": "includes/functions/email.php",
+      "line": 69,
+      "mainLine": 69,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function isDisposableEmail() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "8d1602421ed1b0b154a1c7e01afbd5655aed658f6478add1b7a71dc11bb75b72"
+    },
+    {
+      "file": "includes/functions/email.php",
+      "line": 69,
+      "mainLine": 69,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function isDisposableEmail() has parameter $email with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "8d1602421ed1b0b154a1c7e01afbd5655aed658f6478add1b7a71dc11bb75b72"
+    },
+    {
+      "file": "includes/functions/email.php",
+      "line": 85,
+      "mainLine": 85,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function getUserByEmail() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "f1c9eacf62e2aa14aa82963ce2243e11dbc354c3d857fd7f25577b6a5c25ce73"
+    },
+    {
+      "file": "includes/functions/email.php",
+      "line": 85,
+      "mainLine": 85,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function getUserByEmail() has parameter $email with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "f1c9eacf62e2aa14aa82963ce2243e11dbc354c3d857fd7f25577b6a5c25ce73"
+    },
+    {
+      "file": "includes/functions/email.php",
+      "line": 93,
+      "mainLine": 93,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function generateEmailVerificationOtp() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "3f82fe76f1464d0bed3dc0d6e6aa764e0b551210c37104d3a7b1ba47eab721e3"
+    },
+    {
+      "file": "includes/functions/email.php",
+      "line": 97,
+      "mainLine": 97,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function storeEmailVerificationOtp() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "eb21c12bf7eb5692bfcd560a2be3b6a7415cdd26a93a58a672f2465f7714a8ae"
+    },
+    {
+      "file": "includes/functions/email.php",
+      "line": 97,
+      "mainLine": 97,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function storeEmailVerificationOtp() has parameter $otp with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "eb21c12bf7eb5692bfcd560a2be3b6a7415cdd26a93a58a672f2465f7714a8ae"
+    },
+    {
+      "file": "includes/functions/email.php",
+      "line": 97,
+      "mainLine": 97,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function storeEmailVerificationOtp() has parameter $user_id with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "eb21c12bf7eb5692bfcd560a2be3b6a7415cdd26a93a58a672f2465f7714a8ae"
+    },
+    {
+      "file": "includes/functions/email.php",
+      "line": 109,
+      "mainLine": 109,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function isMailConfigured() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "758cf82effb4f404b2c7fe1f846703d82b9ba73d221c4a6583da07c525482d0a"
+    },
+    {
+      "file": "includes/functions/email.php",
+      "line": 115,
+      "mainLine": 115,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function sendSmtpEmail() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "3aa8592071d86e97ada397a75b4e1b8e9b50bed5949ad11548e70fabb20bcc9a"
+    },
+    {
+      "file": "includes/functions/email.php",
+      "line": 115,
+      "mainLine": 115,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function sendSmtpEmail() has parameter $html_body with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "3aa8592071d86e97ada397a75b4e1b8e9b50bed5949ad11548e70fabb20bcc9a"
+    },
+    {
+      "file": "includes/functions/email.php",
+      "line": 115,
+      "mainLine": 115,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function sendSmtpEmail() has parameter $subject with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "3aa8592071d86e97ada397a75b4e1b8e9b50bed5949ad11548e70fabb20bcc9a"
+    },
+    {
+      "file": "includes/functions/email.php",
+      "line": 115,
+      "mainLine": 115,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function sendSmtpEmail() has parameter $text_body with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "3aa8592071d86e97ada397a75b4e1b8e9b50bed5949ad11548e70fabb20bcc9a"
+    },
+    {
+      "file": "includes/functions/email.php",
+      "line": 115,
+      "mainLine": 115,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function sendSmtpEmail() has parameter $to_email with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "3aa8592071d86e97ada397a75b4e1b8e9b50bed5949ad11548e70fabb20bcc9a"
+    },
+    {
+      "file": "includes/functions/email.php",
+      "line": 115,
+      "mainLine": 115,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function sendSmtpEmail() has parameter $to_name with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "3aa8592071d86e97ada397a75b4e1b8e9b50bed5949ad11548e70fabb20bcc9a"
+    },
+    {
+      "file": "includes/functions/email.php",
+      "line": 161,
+      "mainLine": 158,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function sendEmailVerificationOtpMessage() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "adf31695ce1f74983091b5fe472aad8fc7648403388ec7e603dc88cae15a3631"
+    },
+    {
+      "file": "includes/functions/email.php",
+      "line": 161,
+      "mainLine": 158,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function sendEmailVerificationOtpMessage() has parameter $otp with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "adf31695ce1f74983091b5fe472aad8fc7648403388ec7e603dc88cae15a3631"
+    },
+    {
+      "file": "includes/functions/email.php",
+      "line": 161,
+      "mainLine": 158,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function sendEmailVerificationOtpMessage() has parameter $user with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "adf31695ce1f74983091b5fe472aad8fc7648403388ec7e603dc88cae15a3631"
+    },
+    {
+      "file": "includes/functions/email.php",
+      "line": 186,
+      "mainLine": 183,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function sendPasswordResetOtpMessage() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "a079459623634ea195d88e4b0a2651110e769b7815bb9daebbad3a22c1d9fdf5"
+    },
+    {
+      "file": "includes/functions/email.php",
+      "line": 186,
+      "mainLine": 183,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function sendPasswordResetOtpMessage() has parameter $otp with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "a079459623634ea195d88e4b0a2651110e769b7815bb9daebbad3a22c1d9fdf5"
+    },
+    {
+      "file": "includes/functions/email.php",
+      "line": 186,
+      "mainLine": 183,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function sendPasswordResetOtpMessage() has parameter $user with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "a079459623634ea195d88e4b0a2651110e769b7815bb9daebbad3a22c1d9fdf5"
+    },
+    {
+      "file": "includes/functions/email.php",
+      "line": 211,
+      "mainLine": 208,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function startPendingEmailVerification() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "7c60027671afcc65e17a0cbb607cb8a7d737dbe74f118f533425a7753ea1ab9b"
+    },
+    {
+      "file": "includes/functions/email.php",
+      "line": 211,
+      "mainLine": 208,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function startPendingEmailVerification() has parameter $user with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "7c60027671afcc65e17a0cbb607cb8a7d737dbe74f118f533425a7753ea1ab9b"
+    },
+    {
+      "file": "includes/functions/email.php",
+      "line": 250,
+      "mainLine": 247,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function clearPendingEmailVerification() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "b251cad6f689a23c1a619472ed434569fa8a993fa2ce5acca75872a10597d9ec"
+    },
+    {
+      "file": "includes/functions/email.php",
+      "line": 257,
+      "mainLine": 254,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function validatePasswordResetOtpSubmission() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "b1ce8fee50c6a0c9bb844ffc5a772e7b463c0ae61162401abc760ac5e0f2f4c5"
+    },
+    {
+      "file": "includes/functions/email.php",
+      "line": 257,
+      "mainLine": 254,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function validatePasswordResetOtpSubmission() has parameter $otp with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "b1ce8fee50c6a0c9bb844ffc5a772e7b463c0ae61162401abc760ac5e0f2f4c5"
+    },
+    {
+      "file": "includes/functions/email.php",
+      "line": 257,
+      "mainLine": 254,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function validatePasswordResetOtpSubmission() has parameter $user with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "b1ce8fee50c6a0c9bb844ffc5a772e7b463c0ae61162401abc760ac5e0f2f4c5"
+    },
+    {
+      "file": "includes/functions/email.php",
+      "line": 300,
+      "mainLine": 297,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function isPasswordResetOtpVerified() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "041d144346ca5c91a97e184e03e4f0b8e915e9369e0c57d6805497788867d665"
+    },
+    {
+      "file": "includes/functions/email.php",
+      "line": 304,
+      "mainLine": 301,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function getEmailVerificationResendRemainingSeconds() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "61ba16152eee15b69e1a3df6b2cb336c59b1839a23a825176e25e59d0dcfb856"
+    },
+    {
+      "file": "includes/functions/email.php",
+      "line": 314,
+      "mainLine": 311,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function validateEmailVerificationOtpSubmission() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "24448fae269214971b7a543ec8eabf38ba48da8d49c692cfe89e6f79d232de86"
+    },
+    {
+      "file": "includes/functions/email.php",
+      "line": 314,
+      "mainLine": 311,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function validateEmailVerificationOtpSubmission() has parameter $otp with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "24448fae269214971b7a543ec8eabf38ba48da8d49c692cfe89e6f79d232de86"
+    },
+    {
+      "file": "includes/functions/email.php",
+      "line": 314,
+      "mainLine": 311,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function validateEmailVerificationOtpSubmission() has parameter $user with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "24448fae269214971b7a543ec8eabf38ba48da8d49c692cfe89e6f79d232de86"
+    },
+    {
+      "file": "includes/functions/email.php",
+      "line": 359,
+      "mainLine": 356,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function markEmailAsVerified() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "446b9402363520a1af9da8d45aa7ebbc048acfda6b72bef6891d854bf91659f3"
+    },
+    {
+      "file": "includes/functions/email.php",
+      "line": 359,
+      "mainLine": 356,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function markEmailAsVerified() has parameter $user_id with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "446b9402363520a1af9da8d45aa7ebbc048acfda6b72bef6891d854bf91659f3"
+    },
+    {
+      "file": "includes/functions/helpers.php",
+      "line": 4,
+      "mainLine": 4,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function redirect() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "f3fbfb74c1c518e008cb41f73f89cc4c4bf096ed2c1416addfede73ee2322130"
+    },
+    {
+      "file": "includes/functions/helpers.php",
+      "line": 4,
+      "mainLine": 4,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function redirect() has parameter $url with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "f3fbfb74c1c518e008cb41f73f89cc4c4bf096ed2c1416addfede73ee2322130"
+    },
+    {
+      "file": "includes/functions/helpers.php",
+      "line": 9,
+      "mainLine": 9,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function coinrexNormalizeMediaUrl() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "2530a60c43aca13711bb4f7905d2b980a6f88dca38aaafa5b8c844bdd5f59688"
+    },
+    {
+      "file": "includes/functions/helpers.php",
+      "line": 9,
+      "mainLine": 9,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function coinrexNormalizeMediaUrl() has parameter $path with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "2530a60c43aca13711bb4f7905d2b980a6f88dca38aaafa5b8c844bdd5f59688"
+    },
+    {
+      "file": "includes/functions/i18n.php",
+      "line": 4,
+      "mainLine": 4,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function coinrexSupportedLocales() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "3997b9819e76a594559e82fe2dc94178d4c498240ebf4893b7a4b7ee4218b6be"
+    },
+    {
+      "file": "includes/functions/i18n.php",
+      "line": 9,
+      "mainLine": 9,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function coinrexDefaultLocale() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "9a92b64943a1e5c5ef0b1207bac0707990e51a7afd346da0d843f382849015a6"
+    },
+    {
+      "file": "includes/functions/i18n.php",
+      "line": 14,
+      "mainLine": 14,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function coinrexNormalizeLocale() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "763f8db80bb8659c9e0351151df324783c689106be381ba5d09f943c62fbdb6c"
+    },
+    {
+      "file": "includes/functions/i18n.php",
+      "line": 14,
+      "mainLine": 14,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function coinrexNormalizeLocale() has parameter $locale with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "763f8db80bb8659c9e0351151df324783c689106be381ba5d09f943c62fbdb6c"
+    },
+    {
+      "file": "includes/functions/i18n.php",
+      "line": 33,
+      "mainLine": 33,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function coinrexLocaleLabel() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "53658493448575f0f52ff868b92b7b9ed97860d641857c28e426796671b168a7"
+    },
+    {
+      "file": "includes/functions/i18n.php",
+      "line": 33,
+      "mainLine": 33,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function coinrexLocaleLabel() has parameter $locale with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "53658493448575f0f52ff868b92b7b9ed97860d641857c28e426796671b168a7"
+    },
+    {
+      "file": "includes/functions/i18n.php",
+      "line": 77,
+      "mainLine": 77,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function coinrexLocaleDirection() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "b1c9da23c3583defe8e503a85053494cb3410bb3d4c741a373a10a2567f95056"
+    },
+    {
+      "file": "includes/functions/i18n.php",
+      "line": 77,
+      "mainLine": 77,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function coinrexLocaleDirection() has parameter $locale with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "b1c9da23c3583defe8e503a85053494cb3410bb3d4c741a373a10a2567f95056"
+    },
+    {
+      "file": "includes/functions/i18n.php",
+      "line": 81,
+      "mainLine": 81,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function coinrexLocaleCookieOptions() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "afa7a781b489b281986b46fee0e99050f0fed7be4b3ebfcd1f199d36bc9fea08"
+    },
+    {
+      "file": "includes/functions/i18n.php",
+      "line": 81,
+      "mainLine": 81,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function coinrexLocaleCookieOptions() has parameter $expires with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "afa7a781b489b281986b46fee0e99050f0fed7be4b3ebfcd1f199d36bc9fea08"
+    },
+    {
+      "file": "includes/functions/i18n.php",
+      "line": 132,
+      "mainLine": 127,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function coinrexResolveLocale() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "4fd4c821aa8c63c3504c618282098eead9232b800b0e4cc2edd98239d9cce56b"
+    },
+    {
+      "file": "includes/functions/i18n.php",
+      "line": 154,
+      "mainLine": 149,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function coinrexInitializeLocale() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "8db5b732399327f04617cb8d202057148148925e04c995d248372b6eeb7e7a4a"
+    },
+    {
+      "file": "includes/functions/i18n.php",
+      "line": 158,
+      "mainLine": 153,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function coinrexCurrentLocale() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "b4ed33218408674aba2491113f11a0690cd4ca50acb44fc2c64af42a5c798597"
+    },
+    {
+      "file": "includes/functions/i18n.php",
+      "line": 188,
+      "mainLine": 183,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function coinrexLoadTranslationCatalog() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "50baf43f0e434542c07a99946ace406333eaa32f4f21e64bfaf01d319c115c46"
+    },
+    {
+      "file": "includes/functions/i18n.php",
+      "line": 188,
+      "mainLine": 183,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function coinrexLoadTranslationCatalog() has parameter $locale with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "50baf43f0e434542c07a99946ace406333eaa32f4f21e64bfaf01d319c115c46"
+    },
+    {
+      "file": "includes/functions/i18n.php",
+      "line": 199,
+      "mainLine": 194,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function coinrexTranslationValue() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "68c1c8991ed07b51de50abfc6e6aca8862e3f69ae2b0ace91f251c4772f0a71a"
+    },
+    {
+      "file": "includes/functions/i18n.php",
+      "line": 199,
+      "mainLine": 194,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function coinrexTranslationValue() has parameter $key with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "68c1c8991ed07b51de50abfc6e6aca8862e3f69ae2b0ace91f251c4772f0a71a"
+    },
+    {
+      "file": "includes/functions/i18n.php",
+      "line": 208,
+      "mainLine": 203,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function t() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "a6399b8e88302e115d4e1b4b36ddca436ebe65747c037f4c071b04007603cccb"
+    },
+    {
+      "file": "includes/functions/i18n.php",
+      "line": 208,
+      "mainLine": 203,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function t() has parameter $key with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "a6399b8e88302e115d4e1b4b36ddca436ebe65747c037f4c071b04007603cccb"
+    },
+    {
+      "file": "includes/functions/i18n.php",
+      "line": 208,
+      "mainLine": 203,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function t() has parameter $locale with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "a6399b8e88302e115d4e1b4b36ddca436ebe65747c037f4c071b04007603cccb"
+    },
+    {
+      "file": "includes/functions/i18n.php",
+      "line": 222,
+      "mainLine": 217,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function te() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "f2fd00b93b835c9a84b0318c30efcc52cbf19117cf8d320c92fb1b4e8e7b4a69"
+    },
+    {
+      "file": "includes/functions/i18n.php",
+      "line": 222,
+      "mainLine": 217,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function te() has parameter $key with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "f2fd00b93b835c9a84b0318c30efcc52cbf19117cf8d320c92fb1b4e8e7b4a69"
+    },
+    {
+      "file": "includes/functions/i18n.php",
+      "line": 222,
+      "mainLine": 217,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function te() has parameter $locale with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "f2fd00b93b835c9a84b0318c30efcc52cbf19117cf8d320c92fb1b4e8e7b4a69"
+    },
+    {
+      "file": "includes/functions/leaderboard.php",
+      "line": 47,
+      "mainLine": 47,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function normalizeLeaderboardMetric() has parameter $metric with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "af5f2bcb11a58b525b29d897abb3939cc7f63c3e4f1f94ac24465dca14bad59c"
+    },
+    {
+      "file": "includes/functions/leaderboard.php",
+      "line": 53,
+      "mainLine": 53,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function normalizeLeaderboardPeriod() has parameter $period with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "8fbea184ee439c405fbba9ba30932f521cf9d8b2f7f1755d899ae9091685c049"
+    },
+    {
+      "file": "includes/functions/leaderboard.php",
+      "line": 89,
+      "mainLine": 89,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function formatLeaderboardScore() has parameter $score with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "2517a094e69c8a6766108f39d1bd8e7ce6075c2301b7760b1a185d9b47b91d9b"
+    },
+    {
+      "file": "includes/functions/levels.php",
+      "line": 4,
+      "mainLine": 4,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function userCanAccessProjectReviewArea() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "567946ad66406381ca9a6c733f7789ac8cc9731d9c7d9f36e0179b3f4d29dc87"
+    },
+    {
+      "file": "includes/functions/levels.php",
+      "line": 4,
+      "mainLine": 4,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function userCanAccessProjectReviewArea() has parameter $user_or_level_state with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "567946ad66406381ca9a6c733f7789ac8cc9731d9c7d9f36e0179b3f4d29dc87"
+    },
+    {
+      "file": "includes/functions/levels.php",
+      "line": 12,
+      "mainLine": 12,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function requireProjectReviewAccess() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "2b6913dc9875c06ceafafcc8af1cecf2e930bd3e49eaa08378e72b116a7f295e"
+    },
+    {
+      "file": "includes/functions/levels.php",
+      "line": 12,
+      "mainLine": 12,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function requireProjectReviewAccess() has parameter $redirect_path with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "2b6913dc9875c06ceafafcc8af1cecf2e930bd3e49eaa08378e72b116a7f295e"
+    },
+    {
+      "file": "includes/functions/levels.php",
+      "line": 348,
+      "mainLine": 328,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function getRexRankSlotCosts() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "fac2601b35a68e3bcce657807535e6bd7910e6675f854cef4019171cc0b2b0fe"
+    },
+    {
+      "file": "includes/functions/levels.php",
+      "line": 714,
+      "mainLine": 694,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function projectMeetsFeatureCriteria() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "c0bed283f9ec5f48b23d3dba3bec8d4fdb6ae8d7f79306c4d26d413640473720"
+    },
+    {
+      "file": "includes/functions/levels.php",
+      "line": 721,
+      "mainLine": 701,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function getProjectPromotionState() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "08808a2d715213d05e438587dbbeeea5330fdfb173b5ec6e8e684297c24a0c59"
+    },
+    {
+      "file": "includes/functions/levels.php",
+      "line": 862,
+      "mainLine": 842,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function normalizeUserLevel() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "9cf15f94dac24e85cf5ce010359ca65debce7c3010f07c4c099cb3f15a472a41"
+    },
+    {
+      "file": "includes/functions/levels.php",
+      "line": 862,
+      "mainLine": 842,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function normalizeUserLevel() has parameter $level with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "9cf15f94dac24e85cf5ce010359ca65debce7c3010f07c4c099cb3f15a472a41"
+    },
+    {
+      "file": "includes/functions/levels.php",
+      "line": 876,
+      "mainLine": 856,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function levelDisplayName() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "2ace9456b65649c8cb10ab5eee9b1e56d39612665f70143e45769ad8eb7f3730"
+    },
+    {
+      "file": "includes/functions/levels.php",
+      "line": 876,
+      "mainLine": 856,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function levelDisplayName() has parameter $level with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "2ace9456b65649c8cb10ab5eee9b1e56d39612665f70143e45769ad8eb7f3730"
+    },
+    {
+      "file": "includes/functions/levels.php",
+      "line": 880,
+      "mainLine": 860,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function getLevelSystemDefinitions() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "5fadf087582f1248f6e92e5480de155f225f7a3fb2cdff1678f310556da74109"
+    },
+    {
+      "file": "includes/functions/levels.php",
+      "line": 939,
+      "mainLine": 919,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function getLevelPolicy() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "afbef2ae922a8358e90aaa22611c5212bd0b8ce7fed20cee90e533357e716d16"
+    },
+    {
+      "file": "includes/functions/levels.php",
+      "line": 939,
+      "mainLine": 919,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function getLevelPolicy() has parameter $level with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "afbef2ae922a8358e90aaa22611c5212bd0b8ce7fed20cee90e533357e716d16"
+    },
+    {
+      "file": "includes/functions/levels.php",
+      "line": 946,
+      "mainLine": 926,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function levelPromotionCriteriaMet() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "1551913eb1264307b6f311eceaef9d4bf139bbca80d2f2c4b2eb94aa7f2445d5"
+    },
+    {
+      "file": "includes/functions/levels.php",
+      "line": 946,
+      "mainLine": 926,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function levelPromotionCriteriaMet() has parameter $target_level with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "1551913eb1264307b6f311eceaef9d4bf139bbca80d2f2c4b2eb94aa7f2445d5"
+    },
+    {
+      "file": "includes/functions/levels.php",
+      "line": 981,
+      "mainLine": 961,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function getLevelPromotionBlockers() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "f6ba8d42772d1d3fdb0a2315f2fa73d5622a8e8b1860756c419dac1a4324979b"
+    },
+    {
+      "file": "includes/functions/levels.php",
+      "line": 981,
+      "mainLine": 961,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function getLevelPromotionBlockers() has parameter $target_level with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "f6ba8d42772d1d3fdb0a2315f2fa73d5622a8e8b1860756c419dac1a4324979b"
+    },
+    {
+      "file": "includes/functions/levels.php",
+      "line": 1029,
+      "mainLine": 1009,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function resolveStoredUserLevel() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "ccf4f25af10aeecfcb0c4cf0f58f6c26dcd9a6d0ff1948210dbaf01ad01dd540"
+    },
+    {
+      "file": "includes/functions/levels.php",
+      "line": 1029,
+      "mainLine": 1009,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function resolveStoredUserLevel() has parameter $current_level with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "ccf4f25af10aeecfcb0c4cf0f58f6c26dcd9a6d0ff1948210dbaf01ad01dd540"
+    },
+    {
+      "file": "includes/functions/levels.php",
+      "line": 1051,
+      "mainLine": 1031,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function isLevelBonusActive() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "851f7d2204bcd3d6c4f63e4807e0b4bd7ef7e1fb4c04c27a3d8fe778504f4b28"
+    },
+    {
+      "file": "includes/functions/levels.php",
+      "line": 1051,
+      "mainLine": 1031,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function isLevelBonusActive() has parameter $level with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "851f7d2204bcd3d6c4f63e4807e0b4bd7ef7e1fb4c04c27a3d8fe778504f4b28"
+    },
+    {
+      "file": "includes/functions/levels.php",
+      "line": 1140,
+      "mainLine": 1120,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function calculateReviewFinalScore() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "060d84c1d6c01419c309ddd94a0ace74ef0653a0c6386ac5c9720d771b952ac2"
+    },
+    {
+      "file": "includes/functions/levels.php",
+      "line": 1140,
+      "mainLine": 1120,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function calculateReviewFinalScore() has parameter $base_score with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "060d84c1d6c01419c309ddd94a0ace74ef0653a0c6386ac5c9720d771b952ac2"
+    },
+    {
+      "file": "includes/functions/levels.php",
+      "line": 1140,
+      "mainLine": 1120,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function calculateReviewFinalScore() has parameter $user_level_state with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "060d84c1d6c01419c309ddd94a0ace74ef0653a0c6386ac5c9720d771b952ac2"
+    },
+    {
+      "file": "includes/functions/levels.php",
+      "line": 1167,
+      "mainLine": 1147,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function shouldAutoApproveReview() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "193408eac3c296b57006ace2a0f9c3560ff5960c7bb612d041f99d8dcec6d4fa"
+    },
+    {
+      "file": "includes/functions/levels.php",
+      "line": 1167,
+      "mainLine": 1147,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function shouldAutoApproveReview() has parameter $user_or_level_state with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "193408eac3c296b57006ace2a0f9c3560ff5960c7bb612d041f99d8dcec6d4fa"
+    },
+    {
+      "file": "includes/functions/levels.php",
+      "line": 1173,
+      "mainLine": 1153,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function userCanAccessClaimCenter() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "dfcad11f44c71a6e53fec36fe45eaf6630de220235fb84a211d45e7679945297"
+    },
+    {
+      "file": "includes/functions/levels.php",
+      "line": 1173,
+      "mainLine": 1153,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function userCanAccessClaimCenter() has parameter $user_or_level_state with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "dfcad11f44c71a6e53fec36fe45eaf6630de220235fb84a211d45e7679945297"
+    },
+    {
+      "file": "includes/functions/levels.php",
+      "line": 1309,
+      "mainLine": 1289,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function userCanAccessExpertTools() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "e2899aeecc294b99f84e6c4198b2386022c104ce0929bcff2c7ce50a593e9f6a"
+    },
+    {
+      "file": "includes/functions/levels.php",
+      "line": 1309,
+      "mainLine": 1289,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function userCanAccessExpertTools() has parameter $user_or_level_state with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "e2899aeecc294b99f84e6c4198b2386022c104ce0929bcff2c7ce50a593e9f6a"
+    },
+    {
+      "file": "includes/functions/metrics.php",
+      "line": 12,
+      "mainLine": 12,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function coinrexMetricsScalar() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "5d37bd2f9d53637218d9a181680d6c26e2cd3bc15a7d83ae816e9359c3af983f"
+    },
+    {
+      "file": "includes/functions/metrics.php",
+      "line": 12,
+      "mainLine": 12,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function coinrexMetricsScalar() has parameter $default with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "5d37bd2f9d53637218d9a181680d6c26e2cd3bc15a7d83ae816e9359c3af983f"
+    },
+    {
+      "file": "includes/functions/metrics.php",
+      "line": 159,
+      "mainLine": 154,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function coinrexNormalizeInvestorMetricToken() has parameter $token with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "d65406695c9ec8a4d867c9bd2947871f2018bfb79b3a4359f75ea33f2246bab2"
+    },
+    {
+      "file": "includes/functions/metrics.php",
+      "line": 164,
+      "mainLine": 159,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function coinrexHashInvestorMetricToken() has parameter $token with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "d05fe060516ff574b985409ca4623752d36c35aa43ee85435945345dbd65e3b5"
+    },
+    {
+      "file": "includes/functions/metrics.php",
+      "line": 281,
+      "mainLine": 276,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function coinrexMetricsNormalizeSource() has parameter $source with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "c9f21ddb72b7dc9121f0662f25ed94a8fb0c04738401ea284caeaec87ed0241a"
+    },
+    {
+      "file": "includes/functions/notifications.php",
+      "line": 15,
+      "mainLine": 15,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function notificationNormalizeRecipientType() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "8380aa2e0fc7ba5d9e03e17eb6fc4ee296dd4c81ecd107e6be8a5891cc3c9ca4"
+    },
+    {
+      "file": "includes/functions/notifications.php",
+      "line": 15,
+      "mainLine": 15,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function notificationNormalizeRecipientType() has parameter $recipient_type with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "8380aa2e0fc7ba5d9e03e17eb6fc4ee296dd4c81ecd107e6be8a5891cc3c9ca4"
+    },
+    {
+      "file": "includes/functions/notifications.php",
+      "line": 20,
+      "mainLine": 20,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function notificationNormalizePriority() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "6a63ff8e3a7c5a4387108692d99424cddb86fdebaa807ba6e6146de98fdf0dbd"
+    },
+    {
+      "file": "includes/functions/notifications.php",
+      "line": 20,
+      "mainLine": 20,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function notificationNormalizePriority() has parameter $priority with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "6a63ff8e3a7c5a4387108692d99424cddb86fdebaa807ba6e6146de98fdf0dbd"
+    },
+    {
+      "file": "includes/functions/notifications.php",
+      "line": 25,
+      "mainLine": 25,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function notificationNormalizeStatusFilter() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "44f3a83e959edddc2f5caee4d6ac3f3fe36bd7b31f3d72b7fce60b96f03405cd"
+    },
+    {
+      "file": "includes/functions/notifications.php",
+      "line": 25,
+      "mainLine": 25,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function notificationNormalizeStatusFilter() has parameter $status with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "44f3a83e959edddc2f5caee4d6ac3f3fe36bd7b31f3d72b7fce60b96f03405cd"
+    },
+    {
+      "file": "includes/functions/notifications.php",
+      "line": 30,
+      "mainLine": 30,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function notificationResolveActionUrl() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "5d47e15cbbf335c0ada968f73b0ee70f930b7b741256fc1391be838fb6cfc565"
+    },
+    {
+      "file": "includes/functions/notifications.php",
+      "line": 30,
+      "mainLine": 30,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function notificationResolveActionUrl() has parameter $url with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "5d47e15cbbf335c0ada968f73b0ee70f930b7b741256fc1391be838fb6cfc565"
+    },
+    {
+      "file": "includes/functions/notifications.php",
+      "line": 52,
+      "mainLine": 52,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function notificationTimeAgo() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "0b6dea2c872cd934b8482801b54a0cfcc7a96643244c26ac018a9eda762177ff"
+    },
+    {
+      "file": "includes/functions/notifications.php",
+      "line": 52,
+      "mainLine": 52,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function notificationTimeAgo() has parameter $age_seconds with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "0b6dea2c872cd934b8482801b54a0cfcc7a96643244c26ac018a9eda762177ff"
+    },
+    {
+      "file": "includes/functions/notifications.php",
+      "line": 52,
+      "mainLine": 52,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function notificationTimeAgo() has parameter $datetime with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "0b6dea2c872cd934b8482801b54a0cfcc7a96643244c26ac018a9eda762177ff"
+    },
+    {
+      "file": "includes/functions/notifications.php",
+      "line": 92,
+      "mainLine": 92,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function renderNotificationTemplateText() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "47ba7ffc494b9400bf99d900a5fb7f0ad2ee217901f19b6d6c1ecb88f8027300"
+    },
+    {
+      "file": "includes/functions/notifications.php",
+      "line": 92,
+      "mainLine": 92,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function renderNotificationTemplateText() has parameter $template with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "47ba7ffc494b9400bf99d900a5fb7f0ad2ee217901f19b6d6c1ecb88f8027300"
+    },
+    {
+      "file": "includes/functions/rating.php",
+      "line": 6,
+      "mainLine": 6,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function normalizeRatingProvider() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "95b804051b22dd5496da109d6f64c67ac9c70b31a9b083883f57eea9cb589475"
+    },
+    {
+      "file": "includes/functions/rating.php",
+      "line": 6,
+      "mainLine": 6,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function normalizeRatingProvider() has parameter $provider with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "95b804051b22dd5496da109d6f64c67ac9c70b31a9b083883f57eea9cb589475"
+    },
+    {
+      "file": "includes/functions/rating.php",
+      "line": 12,
+      "mainLine": 12,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function normalizeRatingSize() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "01757f1b830eb6f9ce7064cbe492c070f797d14962eabee7eadc4de5a2266102"
+    },
+    {
+      "file": "includes/functions/rating.php",
+      "line": 12,
+      "mainLine": 12,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function normalizeRatingSize() has parameter $size with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "01757f1b830eb6f9ce7064cbe492c070f797d14962eabee7eadc4de5a2266102"
+    },
+    {
+      "file": "includes/functions/rating.php",
+      "line": 18,
+      "mainLine": 18,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function normalizeRatingVariant() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "48c263fe046448ba66365d0697b5d3a7cfbf11b0c5b75f308ecb550ef3320f2c"
+    },
+    {
+      "file": "includes/functions/rating.php",
+      "line": 18,
+      "mainLine": 18,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function normalizeRatingVariant() has parameter $variant with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "48c263fe046448ba66365d0697b5d3a7cfbf11b0c5b75f308ecb550ef3320f2c"
+    },
+    {
+      "file": "includes/functions/rating.php",
+      "line": 29,
+      "mainLine": 29,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function getRatingProviderMeta() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "267bb60438ef4236ace73a665d483163bfce00691a5a33544c485f83cad22a02"
+    },
+    {
+      "file": "includes/functions/rating.php",
+      "line": 29,
+      "mainLine": 29,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function getRatingProviderMeta() has parameter $provider with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "267bb60438ef4236ace73a665d483163bfce00691a5a33544c485f83cad22a02"
+    },
+    {
+      "file": "includes/functions/rating.php",
+      "line": 53,
+      "mainLine": 53,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function buildRatingScoreLabel() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "7c9348fd15c62d5c1d726f04d35e5b62ea4679fdf8135d39e774ab157025be53"
+    },
+    {
+      "file": "includes/functions/rating.php",
+      "line": 53,
+      "mainLine": 53,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function buildRatingScoreLabel() has parameter $scale with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "7c9348fd15c62d5c1d726f04d35e5b62ea4679fdf8135d39e774ab157025be53"
+    },
+    {
+      "file": "includes/functions/rating.php",
+      "line": 53,
+      "mainLine": 53,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function buildRatingScoreLabel() has parameter $value with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "7c9348fd15c62d5c1d726f04d35e5b62ea4679fdf8135d39e774ab157025be53"
+    },
+    {
+      "file": "includes/functions/rating.php",
+      "line": 57,
+      "mainLine": 57,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function renderCoinrexBrandLabel() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "521e993143da3dc834aab9b19462f1629cc8a346cf36598ba5bf65f1eefd6213"
+    },
+    {
+      "file": "includes/functions/rating.php",
+      "line": 57,
+      "mainLine": 57,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function renderCoinrexBrandLabel() has parameter $prefix with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "521e993143da3dc834aab9b19462f1629cc8a346cf36598ba5bf65f1eefd6213"
+    },
+    {
+      "file": "includes/functions/rating.php",
+      "line": 57,
+      "mainLine": 57,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function renderCoinrexBrandLabel() has parameter $suffix with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "521e993143da3dc834aab9b19462f1629cc8a346cf36598ba5bf65f1eefd6213"
+    },
+    {
+      "file": "includes/functions/rating.php",
+      "line": 82,
+      "mainLine": 82,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function renderUniversalRating() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "b333775cd47e81a4a956cc26f74f63af1615289f521ba75b956ccc6663bac9c0"
+    },
+    {
+      "file": "includes/functions/realtime.php",
+      "line": 3,
+      "mainLine": 3,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function coinrexRealtimeBase64UrlEncode() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "2ab3dbcbce17758e4088dbec7601acb8bfb7fdd729ef2fa9e066676fbcf29c3d"
+    },
+    {
+      "file": "includes/functions/realtime.php",
+      "line": 3,
+      "mainLine": 3,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function coinrexRealtimeBase64UrlEncode() has parameter $value with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "2ab3dbcbce17758e4088dbec7601acb8bfb7fdd729ef2fa9e066676fbcf29c3d"
+    },
+    {
+      "file": "includes/functions/realtime.php",
+      "line": 7,
+      "mainLine": 7,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function coinrexRealtimeJson() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "97c3004b1e3f331d7d397fc812ec98ff9e8fec373cee5828619f15b235a6975d"
+    },
+    {
+      "file": "includes/functions/realtime.php",
+      "line": 11,
+      "mainLine": 11,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function coinrexRealtimeSecret() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "d64fadaaf5df09479ee2d39d464d8cbb855e5417e7cf1589c96e395dbaa12ec0"
+    },
+    {
+      "file": "includes/functions/realtime.php",
+      "line": 30,
+      "mainLine": 30,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function coinrexRealtimeWsUrl() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "79b3d722d9ad97f41edb5bf7cb001baa508f4e9cd2eaeca36c233205281f217a"
+    },
+    {
+      "file": "includes/functions/realtime.php",
+      "line": 46,
+      "mainLine": 46,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function coinrexRealtimeEventUrl() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "9225b74005ccd9b049b5093f285ae558ef917ec7e5b9affa093cc130f9798527"
+    },
+    {
+      "file": "includes/functions/realtime.php",
+      "line": 56,
+      "mainLine": 56,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function coinrexRealtimeDebugEnabled() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "6aafce1ed31790f334e752630e0fd73cc80ddd6a5b8abed3fc20869e39585615"
+    },
+    {
+      "file": "includes/functions/realtime.php",
+      "line": 60,
+      "mainLine": 60,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function coinrexRealtimeDebugLog() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "00fbe0f57fa0f17f495ff9b49108d2984a2bb3540a7f887f2db008b94c035fd3"
+    },
+    {
+      "file": "includes/functions/realtime.php",
+      "line": 60,
+      "mainLine": 60,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function coinrexRealtimeDebugLog() has parameter $message with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "00fbe0f57fa0f17f495ff9b49108d2984a2bb3540a7f887f2db008b94c035fd3"
+    },
+    {
+      "file": "includes/functions/realtime.php",
+      "line": 68,
+      "mainLine": 68,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function coinrexRealtimeClientToken() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "aa0e21607fda4368301e314a2c11c94d386916c0b715938915dbb51d66b2ae56"
+    },
+    {
+      "file": "includes/functions/realtime.php",
+      "line": 68,
+      "mainLine": 68,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function coinrexRealtimeClientToken() has parameter $ttl_seconds with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "aa0e21607fda4368301e314a2c11c94d386916c0b715938915dbb51d66b2ae56"
+    },
+    {
+      "file": "includes/functions/realtime.php",
+      "line": 101,
+      "mainLine": 101,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function coinrexRealtimePublish() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "510d8c2e417dfeebd4c5d4e6b877981190290d3da75e8579163325dbe9c1675c"
+    },
+    {
+      "file": "includes/functions/realtime.php",
+      "line": 101,
+      "mainLine": 101,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function coinrexRealtimePublish() has parameter $type with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "510d8c2e417dfeebd4c5d4e6b877981190290d3da75e8579163325dbe9c1675c"
+    },
+    {
+      "file": "includes/functions/referrals.php",
+      "line": 4,
+      "mainLine": 4,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function normalizeReferralCode() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "125c80de9c18e65abcc75c69b076f491d1d98958def2795bcc22c6cf1e663ad1"
+    },
+    {
+      "file": "includes/functions/referrals.php",
+      "line": 4,
+      "mainLine": 4,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function normalizeReferralCode() has parameter $code with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "125c80de9c18e65abcc75c69b076f491d1d98958def2795bcc22c6cf1e663ad1"
+    },
+    {
+      "file": "includes/functions/referrals.php",
+      "line": 8,
+      "mainLine": 8,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function buildReferralLink() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "34a3f5c3965de044cb5ea4fdc2711257fd6e8438d1a415a38f4ed6560ea98291"
+    },
+    {
+      "file": "includes/functions/referrals.php",
+      "line": 8,
+      "mainLine": 8,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function buildReferralLink() has parameter $referral_code with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "34a3f5c3965de044cb5ea4fdc2711257fd6e8438d1a415a38f4ed6560ea98291"
+    },
+    {
+      "file": "includes/functions/referrals.php",
+      "line": 13,
+      "mainLine": 13,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function generateReferralCode() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "e4ffb953adeaf9384e566e88ce04467900356fc202f51d6b6aa344c9ca914601"
+    },
+    {
+      "file": "includes/functions/referrals.php",
+      "line": 13,
+      "mainLine": 13,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function generateReferralCode() has parameter $length with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "e4ffb953adeaf9384e566e88ce04467900356fc202f51d6b6aa344c9ca914601"
+    },
+    {
+      "file": "includes/functions/referrals.php",
+      "line": 39,
+      "mainLine": 39,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function validateReferralCode() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "9580d64c5de51c28b110cbc172003232fedbd36f5b711c703360239a12b3a8b8"
+    },
+    {
+      "file": "includes/functions/referrals.php",
+      "line": 39,
+      "mainLine": 39,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function validateReferralCode() has parameter $code with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "9580d64c5de51c28b110cbc172003232fedbd36f5b711c703360239a12b3a8b8"
+    },
+    {
+      "file": "includes/functions/referrals.php",
+      "line": 80,
+      "mainLine": 80,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function getReferralReviewStatusLabel() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "18d66011969ad5427612d745c74ee66a13208d8902462ec6338c5ac5b58309f0"
+    },
+    {
+      "file": "includes/functions/referrals.php",
+      "line": 80,
+      "mainLine": 80,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function getReferralReviewStatusLabel() has parameter $status with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "18d66011969ad5427612d745c74ee66a13208d8902462ec6338c5ac5b58309f0"
+    },
+    {
+      "file": "includes/functions/referrals.php",
+      "line": 92,
+      "mainLine": 92,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function getReferralReviewStatusClass() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "0f8429836f96c05e7442b450246c93681282c773469a3ce89f31e3f41ae64377"
+    },
+    {
+      "file": "includes/functions/referrals.php",
+      "line": 92,
+      "mainLine": 92,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function getReferralReviewStatusClass() has parameter $status with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "0f8429836f96c05e7442b450246c93681282c773469a3ce89f31e3f41ae64377"
+    },
+    {
+      "file": "includes/functions/referrals.php",
+      "line": 126,
+      "mainLine": 126,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function calculateReferralCommissionAmount() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "7c869cf15ba167cd024a32e782e07b0a5006604c6f6d76536aa8818264d45c38"
+    },
+    {
+      "file": "includes/functions/referrals.php",
+      "line": 126,
+      "mainLine": 126,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function calculateReferralCommissionAmount() has parameter $referrer_level with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "7c869cf15ba167cd024a32e782e07b0a5006604c6f6d76536aa8818264d45c38"
+    },
+    {
+      "file": "includes/functions/referrals.php",
+      "line": 126,
+      "mainLine": 126,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function calculateReferralCommissionAmount() has parameter $reward_amount with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "7c869cf15ba167cd024a32e782e07b0a5006604c6f6d76536aa8818264d45c38"
+    },
+    {
+      "file": "includes/functions/review_eligibility.php",
+      "line": 6,
+      "mainLine": 6,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityEnv() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "f4980fcbc179a48d7016aa142beb17f26d9347d508e1364935fcbd478cad69a1"
+    },
+    {
+      "file": "includes/functions/review_eligibility.php",
+      "line": 6,
+      "mainLine": 6,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityEnv() has parameter $default with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "f4980fcbc179a48d7016aa142beb17f26d9347d508e1364935fcbd478cad69a1"
+    },
+    {
+      "file": "includes/functions/review_eligibility.php",
+      "line": 6,
+      "mainLine": 6,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityEnv() has parameter $key with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "f4980fcbc179a48d7016aa142beb17f26d9347d508e1364935fcbd478cad69a1"
+    },
+    {
+      "file": "includes/functions/review_eligibility.php",
+      "line": 153,
+      "mainLine": 148,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityFindWalletReviewUsage() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "0a220de30dc515b89db56bf834a3c145df742497a9065eb5e62d68d172370829"
+    },
+    {
+      "file": "includes/functions/review_eligibility.php",
+      "line": 153,
+      "mainLine": 148,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityFindWalletReviewUsage() has parameter $exclude_review_id with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "0a220de30dc515b89db56bf834a3c145df742497a9065eb5e62d68d172370829"
+    },
+    {
+      "file": "includes/functions/review_eligibility.php",
+      "line": 153,
+      "mainLine": 148,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityFindWalletReviewUsage() has parameter $project_id with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "0a220de30dc515b89db56bf834a3c145df742497a9065eb5e62d68d172370829"
+    },
+    {
+      "file": "includes/functions/review_eligibility.php",
+      "line": 153,
+      "mainLine": 148,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityFindWalletReviewUsage() has parameter $wallet_address with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "0a220de30dc515b89db56bf834a3c145df742497a9065eb5e62d68d172370829"
+    },
+    {
+      "file": "includes/functions/review_eligibility.php",
+      "line": 200,
+      "mainLine": 195,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityNormalizeNetworkSlug() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "1d6d4ac6cd433e49aaa630af402d244174e40b20fc02574108d93704fb834c3a"
+    },
+    {
+      "file": "includes/functions/review_eligibility.php",
+      "line": 200,
+      "mainLine": 195,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityNormalizeNetworkSlug() has parameter $name with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "1d6d4ac6cd433e49aaa630af402d244174e40b20fc02574108d93704fb834c3a"
+    },
+    {
+      "file": "includes/functions/review_eligibility.php",
+      "line": 206,
+      "mainLine": 201,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityKnownNetworks() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "b94e94090fa5e6725790732efcfcd9ec07e71c661da5d35bdb0bca55e1dfc90d"
+    },
+    {
+      "file": "includes/functions/review_eligibility.php",
+      "line": 218,
+      "mainLine": 213,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityNormalizeContractRows() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "3704dd81bf373434ba7777f1d1f52a662afbee50a6711e34d1f1ee5a274560fc"
+    },
+    {
+      "file": "includes/functions/review_eligibility.php",
+      "line": 335,
+      "mainLine": 330,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityParseBulkRows() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "fd86418c0a0ba80116f48085358337589086b44fcf5949cdf5ec5cfc205e5aa6"
+    },
+    {
+      "file": "includes/functions/review_eligibility.php",
+      "line": 335,
+      "mainLine": 330,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityParseBulkRows() has parameter $bulk_text with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "fd86418c0a0ba80116f48085358337589086b44fcf5949cdf5ec5cfc205e5aa6"
+    },
+    {
+      "file": "includes/functions/review_eligibility.php",
+      "line": 365,
+      "mainLine": 360,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function reviewEligibilitySaveProjectContracts() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "b0bfd499ae328244671bb3d8f49b3a9d3b6f1a03527438804335f4037cbdfe71"
+    },
+    {
+      "file": "includes/functions/review_eligibility.php",
+      "line": 365,
+      "mainLine": 360,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilitySaveProjectContracts() has parameter $project_id with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "b0bfd499ae328244671bb3d8f49b3a9d3b6f1a03527438804335f4037cbdfe71"
+    },
+    {
+      "file": "includes/functions/review_eligibility.php",
+      "line": 397,
+      "mainLine": 392,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityGetProjectContracts() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "9dfef8b17fe232d80c1c37a1e8aa789731f58fd4ba6d492840b01bbe63a82f99"
+    },
+    {
+      "file": "includes/functions/review_eligibility.php",
+      "line": 397,
+      "mainLine": 392,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityGetProjectContracts() has parameter $active_only with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "9dfef8b17fe232d80c1c37a1e8aa789731f58fd4ba6d492840b01bbe63a82f99"
+    },
+    {
+      "file": "includes/functions/review_eligibility.php",
+      "line": 397,
+      "mainLine": 392,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityGetProjectContracts() has parameter $project_id with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "9dfef8b17fe232d80c1c37a1e8aa789731f58fd4ba6d492840b01bbe63a82f99"
+    },
+    {
+      "file": "includes/functions/review_eligibility.php",
+      "line": 409,
+      "mainLine": 404,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityGetFreshCheck() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "1a929bed66c23ce2221a5fdf0d3a75e0971300fd36b33756c8c03ef9df60a6e9"
+    },
+    {
+      "file": "includes/functions/review_eligibility.php",
+      "line": 409,
+      "mainLine": 404,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityGetFreshCheck() has parameter $project_id with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "1a929bed66c23ce2221a5fdf0d3a75e0971300fd36b33756c8c03ef9df60a6e9"
+    },
+    {
+      "file": "includes/functions/review_eligibility.php",
+      "line": 409,
+      "mainLine": 404,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityGetFreshCheck() has parameter $required_status with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "1a929bed66c23ce2221a5fdf0d3a75e0971300fd36b33756c8c03ef9df60a6e9"
+    },
+    {
+      "file": "includes/functions/review_eligibility.php",
+      "line": 409,
+      "mainLine": 404,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityGetFreshCheck() has parameter $user_id with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "1a929bed66c23ce2221a5fdf0d3a75e0971300fd36b33756c8c03ef9df60a6e9"
+    },
+    {
+      "file": "includes/functions/review_eligibility.php",
+      "line": 409,
+      "mainLine": 404,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityGetFreshCheck() has parameter $wallet_address with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "1a929bed66c23ce2221a5fdf0d3a75e0971300fd36b33756c8c03ef9df60a6e9"
+    },
+    {
+      "file": "includes/functions/review_eligibility.php",
+      "line": 433,
+      "mainLine": 428,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityExplorerRequest() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "afb40a2cecedacb79fedf40731377b49e8f6440ac696206f0fd8784764c02cde"
+    },
+    {
+      "file": "includes/functions/review_eligibility.php",
+      "line": 433,
+      "mainLine": 428,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityExplorerRequest() has parameter $base_url with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "afb40a2cecedacb79fedf40731377b49e8f6440ac696206f0fd8784764c02cde"
+    },
+    {
+      "file": "includes/functions/review_eligibility.php",
+      "line": 459,
+      "mainLine": 454,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityTokenSymbol() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "7527f26cf0ae2fae089082e9c8be11c423a10054c456c78d4f09061f472cf28c"
+    },
+    {
+      "file": "includes/functions/review_eligibility.php",
+      "line": 471,
+      "mainLine": 466,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityDecimalToFloat() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "0aa2f2502f9760beffcc2faee3ead2265d59070acd9946755de459bd4b6970aa"
+    },
+    {
+      "file": "includes/functions/review_eligibility.php",
+      "line": 471,
+      "mainLine": 466,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityDecimalToFloat() has parameter $decimals with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "0aa2f2502f9760beffcc2faee3ead2265d59070acd9946755de459bd4b6970aa"
+    },
+    {
+      "file": "includes/functions/review_eligibility.php",
+      "line": 471,
+      "mainLine": 466,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityDecimalToFloat() has parameter $value with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "0aa2f2502f9760beffcc2faee3ead2265d59070acd9946755de459bd4b6970aa"
+    },
+    {
+      "file": "includes/functions/review_eligibility.php",
+      "line": 490,
+      "mainLine": 485,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityNativePriceUsd() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "a35a3444934f873f448c1c4f6cc4fd090d387efb058bc84fb5c684d917bd99f9"
+    },
+    {
+      "file": "includes/functions/review_eligibility.php",
+      "line": 490,
+      "mainLine": 485,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityNativePriceUsd() has parameter $symbol with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "a35a3444934f873f448c1c4f6cc4fd090d387efb058bc84fb5c684d917bd99f9"
+    },
+    {
+      "file": "includes/functions/review_eligibility.php",
+      "line": 524,
+      "mainLine": 519,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityAnalyzeNativeTransactions() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "02dcc2e1b3bfea902e716e425827c879adb7613df9e01e8a17be0698eb8a5872"
+    },
+    {
+      "file": "includes/functions/review_eligibility.php",
+      "line": 524,
+      "mainLine": 519,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityAnalyzeNativeTransactions() has parameter $current_balance_raw with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "02dcc2e1b3bfea902e716e425827c879adb7613df9e01e8a17be0698eb8a5872"
+    },
+    {
+      "file": "includes/functions/review_eligibility.php",
+      "line": 524,
+      "mainLine": 519,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityAnalyzeNativeTransactions() has parameter $wallet_address with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "02dcc2e1b3bfea902e716e425827c879adb7613df9e01e8a17be0698eb8a5872"
+    },
+    {
+      "file": "includes/functions/review_eligibility.php",
+      "line": 524,
+      "mainLine": 519,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityAnalyzeNativeTransactions() has parameter $window_days with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "02dcc2e1b3bfea902e716e425827c879adb7613df9e01e8a17be0698eb8a5872"
+    },
+    {
+      "file": "includes/functions/review_eligibility.php",
+      "line": 604,
+      "mainLine": 599,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityCheckNativeToken() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "f2aee8e743eb8e75686ff87707718f1fc79d3ea18bea504e24ab196ec3e0d722"
+    },
+    {
+      "file": "includes/functions/review_eligibility.php",
+      "line": 604,
+      "mainLine": 599,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityCheckNativeToken() has parameter $api_base with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "f2aee8e743eb8e75686ff87707718f1fc79d3ea18bea504e24ab196ec3e0d722"
+    },
+    {
+      "file": "includes/functions/review_eligibility.php",
+      "line": 604,
+      "mainLine": 599,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityCheckNativeToken() has parameter $api_key with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "f2aee8e743eb8e75686ff87707718f1fc79d3ea18bea504e24ab196ec3e0d722"
+    },
+    {
+      "file": "includes/functions/review_eligibility.php",
+      "line": 604,
+      "mainLine": 599,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityCheckNativeToken() has parameter $wallet_address with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "f2aee8e743eb8e75686ff87707718f1fc79d3ea18bea504e24ab196ec3e0d722"
+    },
+    {
+      "file": "includes/functions/review_eligibility.php",
+      "line": 721,
+      "mainLine": 716,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityCheckProject() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "7542f0d706162b232ba9578d5539c8215cbb174f1a45e08eaaea2439080133d1"
+    },
+    {
+      "file": "includes/functions/review_eligibility.php",
+      "line": 721,
+      "mainLine": 716,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityCheckProject() has parameter $project_id with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "7542f0d706162b232ba9578d5539c8215cbb174f1a45e08eaaea2439080133d1"
+    },
+    {
+      "file": "includes/functions/review_eligibility.php",
+      "line": 721,
+      "mainLine": 716,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityCheckProject() has parameter $user_id with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "7542f0d706162b232ba9578d5539c8215cbb174f1a45e08eaaea2439080133d1"
+    },
+    {
+      "file": "includes/functions/review_eligibility.php",
+      "line": 721,
+      "mainLine": 716,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityCheckProject() has parameter $wallet_address with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "7542f0d706162b232ba9578d5539c8215cbb174f1a45e08eaaea2439080133d1"
+    },
+    {
+      "file": "includes/functions/review_eligibility.php",
+      "line": 832,
+      "mainLine": 827,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityHexGreaterThanZero() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "1c0281b4d6ec14e1dfaf0a6f7a8114ea1a753f977a18227ed21ac15565edfc4d"
+    },
+    {
+      "file": "includes/functions/review_eligibility.php",
+      "line": 832,
+      "mainLine": 827,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityHexGreaterThanZero() has parameter $hex with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "1c0281b4d6ec14e1dfaf0a6f7a8114ea1a753f977a18227ed21ac15565edfc4d"
+    },
+    {
+      "file": "includes/functions/review_eligibility.php",
+      "line": 841,
+      "mainLine": 836,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityStoreCheck() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "c1a3a0102bee38fa7120c13809f4455e06d770c31f67594825554a29f6238e58"
+    },
+    {
+      "file": "includes/functions/review_eligibility.php",
+      "line": 841,
+      "mainLine": 836,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityStoreCheck() has parameter $project_id with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "c1a3a0102bee38fa7120c13809f4455e06d770c31f67594825554a29f6238e58"
+    },
+    {
+      "file": "includes/functions/review_eligibility.php",
+      "line": 841,
+      "mainLine": 836,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityStoreCheck() has parameter $user_id with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "c1a3a0102bee38fa7120c13809f4455e06d770c31f67594825554a29f6238e58"
+    },
+    {
+      "file": "includes/functions/review_eligibility.php",
+      "line": 841,
+      "mainLine": 836,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityStoreCheck() has parameter $wallet_address with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "c1a3a0102bee38fa7120c13809f4455e06d770c31f67594825554a29f6238e58"
+    },
+    {
+      "file": "includes/functions/review_eligibility.php",
+      "line": 875,
+      "mainLine": 870,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityInstantCheck() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "f44f3367f05410f52f1a60c682a5ccb448b42cdd1bbfe6c05cae429395329ca6"
+    },
+    {
+      "file": "includes/functions/review_eligibility.php",
+      "line": 875,
+      "mainLine": 870,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityInstantCheck() has parameter $project_id with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "f44f3367f05410f52f1a60c682a5ccb448b42cdd1bbfe6c05cae429395329ca6"
+    },
+    {
+      "file": "includes/functions/review_eligibility.php",
+      "line": 875,
+      "mainLine": 870,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityInstantCheck() has parameter $user_id with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "f44f3367f05410f52f1a60c682a5ccb448b42cdd1bbfe6c05cae429395329ca6"
+    },
+    {
+      "file": "includes/functions/review_eligibility.php",
+      "line": 875,
+      "mainLine": 870,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityInstantCheck() has parameter $wallet_address with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "f44f3367f05410f52f1a60c682a5ccb448b42cdd1bbfe6c05cae429395329ca6"
+    },
+    {
+      "file": "includes/functions/review_eligibility.php",
+      "line": 1032,
+      "mainLine": 1027,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityInstantAnalyzeTransactions() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "8e94a3ada8c1cba10192e64a5e7988a538af583e3fdbdc7faae773013c6baf4a"
+    },
+    {
+      "file": "includes/functions/review_eligibility.php",
+      "line": 1032,
+      "mainLine": 1027,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityInstantAnalyzeTransactions() has parameter $decimals with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "8e94a3ada8c1cba10192e64a5e7988a538af583e3fdbdc7faae773013c6baf4a"
+    },
+    {
+      "file": "includes/functions/review_eligibility.php",
+      "line": 1032,
+      "mainLine": 1027,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityInstantAnalyzeTransactions() has parameter $required_amount with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "8e94a3ada8c1cba10192e64a5e7988a538af583e3fdbdc7faae773013c6baf4a"
+    },
+    {
+      "file": "includes/functions/review_eligibility.php",
+      "line": 1032,
+      "mainLine": 1027,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityInstantAnalyzeTransactions() has parameter $required_days with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "8e94a3ada8c1cba10192e64a5e7988a538af583e3fdbdc7faae773013c6baf4a"
+    },
+    {
+      "file": "includes/functions/review_eligibility.php",
+      "line": 1032,
+      "mainLine": 1027,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityInstantAnalyzeTransactions() has parameter $token_type with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "8e94a3ada8c1cba10192e64a5e7988a538af583e3fdbdc7faae773013c6baf4a"
+    },
+    {
+      "file": "includes/functions/review_eligibility.php",
+      "line": 1032,
+      "mainLine": 1027,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityInstantAnalyzeTransactions() has parameter $wallet_address with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "8e94a3ada8c1cba10192e64a5e7988a538af583e3fdbdc7faae773013c6baf4a"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 76,
+      "mainLine": 71,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringDigits() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "32d4d56cbdd3ecdb8edccd70193f91491c6ef2d88a199bcf3583b54d0b815c3e"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 76,
+      "mainLine": 71,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringDigits() has parameter $value with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "32d4d56cbdd3ecdb8edccd70193f91491c6ef2d88a199bcf3583b54d0b815c3e"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 81,
+      "mainLine": 76,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringCompare() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "195d015313f63a59347908814072d75ec32dd364d692bdad3d4c14583584f420"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 81,
+      "mainLine": 76,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringCompare() has parameter $left with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "195d015313f63a59347908814072d75ec32dd364d692bdad3d4c14583584f420"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 81,
+      "mainLine": 76,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringCompare() has parameter $right with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "195d015313f63a59347908814072d75ec32dd364d692bdad3d4c14583584f420"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 88,
+      "mainLine": 83,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringAdd() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "35c096d27296499fed12b0b7b244f912ee0f95ea5c3debbc27120230003d6f75"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 88,
+      "mainLine": 83,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringAdd() has parameter $left with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "35c096d27296499fed12b0b7b244f912ee0f95ea5c3debbc27120230003d6f75"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 88,
+      "mainLine": 83,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringAdd() has parameter $right with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "35c096d27296499fed12b0b7b244f912ee0f95ea5c3debbc27120230003d6f75"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 103,
+      "mainLine": 98,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringSubtract() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "694409805b46681884ab4dd7e53319291ca337fba0c8db94a6e58a9d55a29c93"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 103,
+      "mainLine": 98,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringSubtract() has parameter $left with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "694409805b46681884ab4dd7e53319291ca337fba0c8db94a6e58a9d55a29c93"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 103,
+      "mainLine": 98,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringSubtract() has parameter $right with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "694409805b46681884ab4dd7e53319291ca337fba0c8db94a6e58a9d55a29c93"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 119,
+      "mainLine": 114,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringMultiply() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "8943145a0d34c8b4ffe59eb9625db4a925add1d892e3153cce599bcdb76ddf30"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 119,
+      "mainLine": 114,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringMultiply() has parameter $left with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "8943145a0d34c8b4ffe59eb9625db4a925add1d892e3153cce599bcdb76ddf30"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 119,
+      "mainLine": 114,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringMultiply() has parameter $right with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "8943145a0d34c8b4ffe59eb9625db4a925add1d892e3153cce599bcdb76ddf30"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 135,
+      "mainLine": 130,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringDecimalToRaw() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "37ed86ca0cd321d3c92a67abd007198b0ce544148688ca893435c851dd9daa1a"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 135,
+      "mainLine": 130,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringDecimalToRaw() has parameter $amount with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "37ed86ca0cd321d3c92a67abd007198b0ce544148688ca893435c851dd9daa1a"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 135,
+      "mainLine": 130,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringDecimalToRaw() has parameter $decimals with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "37ed86ca0cd321d3c92a67abd007198b0ce544148688ca893435c851dd9daa1a"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 144,
+      "mainLine": 139,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringRawToDecimal() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "30a1d6c57acd60f3ee35ff8218cd8f01d66180504563c898e5a524a0ae9e2296"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 144,
+      "mainLine": 139,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringRawToDecimal() has parameter $decimals with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "30a1d6c57acd60f3ee35ff8218cd8f01d66180504563c898e5a524a0ae9e2296"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 144,
+      "mainLine": 139,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringRawToDecimal() has parameter $precision with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "30a1d6c57acd60f3ee35ff8218cd8f01d66180504563c898e5a524a0ae9e2296"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 144,
+      "mainLine": 139,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringRawToDecimal() has parameter $raw with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "30a1d6c57acd60f3ee35ff8218cd8f01d66180504563c898e5a524a0ae9e2296"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 155,
+      "mainLine": 150,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringNativeSymbol() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "dd1002aa50f9a97732a234fe6db63016881b1bcf15efcde112fa779dc397b077"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 161,
+      "mainLine": 156,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringRule() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "6c76a952f0cc462e034e0cd6e675f9f57f666f31d73744c2c7fad9e619923d60"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 161,
+      "mainLine": 156,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringRule() has parameter $contract_id with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "6c76a952f0cc462e034e0cd6e675f9f57f666f31d73744c2c7fad9e619923d60"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 161,
+      "mainLine": 156,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringRule() has parameter $project_id with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "6c76a952f0cc462e034e0cd6e675f9f57f666f31d73744c2c7fad9e619923d60"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 190,
+      "mainLine": 185,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringExplorer() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "7caf81ce544a65cad914ec69cc756ba4f5e70898a4e4c3911509cb691d00a81b"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 198,
+      "mainLine": 193,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringLatestBlock() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "d414515a44387f4600e741d482937e9571e28ce80e87ce135705a22689343be2"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 205,
+      "mainLine": 200,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringBalance() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "5fea18da207b10639632a166582606a04db04290a9224def043ee6794e2fb79f"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 205,
+      "mainLine": 200,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringBalance() has parameter $wallet with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "5fea18da207b10639632a166582606a04db04290a9224def043ee6794e2fb79f"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 221,
+      "mainLine": 216,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringTransactions() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "fc8056219732ce9312c54a6199bc2568438d42a73999e7e86d67cbf55c7584c3"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 221,
+      "mainLine": 216,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringTransactions() has parameter $end_block with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "fc8056219732ce9312c54a6199bc2568438d42a73999e7e86d67cbf55c7584c3"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 221,
+      "mainLine": 216,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringTransactions() has parameter $sort with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "fc8056219732ce9312c54a6199bc2568438d42a73999e7e86d67cbf55c7584c3"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 221,
+      "mainLine": 216,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringTransactions() has parameter $start_block with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "fc8056219732ce9312c54a6199bc2568438d42a73999e7e86d67cbf55c7584c3"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 221,
+      "mainLine": 216,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringTransactions() has parameter $wallet with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "fc8056219732ce9312c54a6199bc2568438d42a73999e7e86d67cbf55c7584c3"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 241,
+      "mainLine": 236,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringQueue() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "4171c9af97d1201e98f0597e20dc945a3de3f8794c821bdc468fcb369555ba19"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 241,
+      "mainLine": 236,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringQueue() has parameter $action_url with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "4171c9af97d1201e98f0597e20dc945a3de3f8794c821bdc468fcb369555ba19"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 241,
+      "mainLine": 236,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringQueue() has parameter $event_key with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "4171c9af97d1201e98f0597e20dc945a3de3f8794c821bdc468fcb369555ba19"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 241,
+      "mainLine": 236,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringQueue() has parameter $message with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "4171c9af97d1201e98f0597e20dc945a3de3f8794c821bdc468fcb369555ba19"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 241,
+      "mainLine": 236,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringQueue() has parameter $session_id with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "4171c9af97d1201e98f0597e20dc945a3de3f8794c821bdc468fcb369555ba19"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 241,
+      "mainLine": 236,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringQueue() has parameter $title with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "4171c9af97d1201e98f0597e20dc945a3de3f8794c821bdc468fcb369555ba19"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 248,
+      "mainLine": 243,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringFindIncoming() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "0e0959d9fffd1d303cf1b26030ff64420b5e3a32970372a3b00df1b9e5ebeb38"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 248,
+      "mainLine": 243,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringFindIncoming() has parameter $verified_at with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "0e0959d9fffd1d303cf1b26030ff64420b5e3a32970372a3b00df1b9e5ebeb38"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 248,
+      "mainLine": 243,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringFindIncoming() has parameter $wallet with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "0e0959d9fffd1d303cf1b26030ff64420b5e3a32970372a3b00df1b9e5ebeb38"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 260,
+      "mainLine": 255,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringGetLatest() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "3b71f4650581124439f04b44097c7697a3d8713d3dd704c6e5a349ca9e4b5f35"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 260,
+      "mainLine": 255,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringGetLatest() has parameter $project_id with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "3b71f4650581124439f04b44097c7697a3d8713d3dd704c6e5a349ca9e4b5f35"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 260,
+      "mainLine": 255,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringGetLatest() has parameter $user_id with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "3b71f4650581124439f04b44097c7697a3d8713d3dd704c6e5a349ca9e4b5f35"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 260,
+      "mainLine": 255,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringGetLatest() has parameter $wallet with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "3b71f4650581124439f04b44097c7697a3d8713d3dd704c6e5a349ca9e4b5f35"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 275,
+      "mainLine": 270,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringStart() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "d4f988cc78ea8b95988f41b58a95d9492e56b9c9677199ca3f85573cf93280f0"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 275,
+      "mainLine": 270,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringStart() has parameter $ownership_verified_at with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "d4f988cc78ea8b95988f41b58a95d9492e56b9c9677199ca3f85573cf93280f0"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 275,
+      "mainLine": 270,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringStart() has parameter $project_id with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "d4f988cc78ea8b95988f41b58a95d9492e56b9c9677199ca3f85573cf93280f0"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 275,
+      "mainLine": 270,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringStart() has parameter $user_id with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "d4f988cc78ea8b95988f41b58a95d9492e56b9c9677199ca3f85573cf93280f0"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 275,
+      "mainLine": 270,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringStart() has parameter $wallet with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "d4f988cc78ea8b95988f41b58a95d9492e56b9c9677199ca3f85573cf93280f0"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 342,
+      "mainLine": 337,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringFormatDuration() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "3beff30bb479947c71159d298aeb2ac9b77b1035c43013fe243ead07d743557d"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 342,
+      "mainLine": 337,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringFormatDuration() has parameter $minutes with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "3beff30bb479947c71159d298aeb2ac9b77b1035c43013fe243ead07d743557d"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 350,
+      "mainLine": 345,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringPayload() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "3fd427273bd87d7f6cb2838e26a5adbf07b060260c0b312331e0dd025ba28cb6"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 377,
+      "mainLine": 372,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringProcess() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "99c2f19bec499d0a65e66eb67dca65d00d748923c9e8470365d2e7b9ef9a0627"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 377,
+      "mainLine": 372,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringProcess() has parameter $session_id with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "99c2f19bec499d0a65e66eb67dca65d00d748923c9e8470365d2e7b9ef9a0627"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 450,
+      "mainLine": 445,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringDelay() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "65b9e37e86a788bb541ecaeaedcd2eb6aaaa11b784a44c93f8ad3729b3540780"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 450,
+      "mainLine": 445,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringDelay() has parameter $reason with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "65b9e37e86a788bb541ecaeaedcd2eb6aaaa11b784a44c93f8ad3729b3540780"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 457,
+      "mainLine": 452,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringDisqualify() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "a02dde3715770873e9c4bd4d197bd9d5fbf51b885e0a28220b2d4a4355561b94"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 457,
+      "mainLine": 452,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringDisqualify() has parameter $balance_raw with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "a02dde3715770873e9c4bd4d197bd9d5fbf51b885e0a28220b2d4a4355561b94"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 457,
+      "mainLine": 452,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringDisqualify() has parameter $event_ts with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "a02dde3715770873e9c4bd4d197bd9d5fbf51b885e0a28220b2d4a4355561b94"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 457,
+      "mainLine": 452,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringDisqualify() has parameter $tx_hash with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "a02dde3715770873e9c4bd4d197bd9d5fbf51b885e0a28220b2d4a4355561b94"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 466,
+      "mainLine": 461,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringValidateForSubmission() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "ba2c5510781802a32633c5593503aaf18f37d9061f0474a17f7ade160461bbb7"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 466,
+      "mainLine": 461,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringValidateForSubmission() has parameter $project_id with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "ba2c5510781802a32633c5593503aaf18f37d9061f0474a17f7ade160461bbb7"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 466,
+      "mainLine": 461,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringValidateForSubmission() has parameter $user_id with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "ba2c5510781802a32633c5593503aaf18f37d9061f0474a17f7ade160461bbb7"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 466,
+      "mainLine": 461,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringValidateForSubmission() has parameter $wallet with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "ba2c5510781802a32633c5593503aaf18f37d9061f0474a17f7ade160461bbb7"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 483,
+      "mainLine": 478,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringProcessEligibleBalance() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "75808e44d86b9520077c0c75b3607f816c8aa2652757e1e316534b9cc4bc0cd0"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 494,
+      "mainLine": 489,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringConsume() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "e74e8cacdd7a65dbf8921289d19942cf660712a0b123918b268ede5aae9a6b46"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 494,
+      "mainLine": 489,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringConsume() has parameter $review_id with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "e74e8cacdd7a65dbf8921289d19942cf660712a0b123918b268ede5aae9a6b46"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 494,
+      "mainLine": 489,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringConsume() has parameter $session_id with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "e74e8cacdd7a65dbf8921289d19942cf660712a0b123918b268ede5aae9a6b46"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 500,
+      "mainLine": 495,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringDeliverOutbox() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "eb297981e8664b5bc276004d4b0cf5b8a0ceac807ee9e07ce1c2c71cc0d0d451"
+    },
+    {
+      "file": "includes/functions/review_eligibility_monitoring.php",
+      "line": 500,
+      "mainLine": 495,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function reviewEligibilityMonitoringDeliverOutbox() has parameter $limit with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "eb297981e8664b5bc276004d4b0cf5b8a0ceac807ee9e07ce1c2c71cc0d0d451"
+    },
+    {
+      "file": "includes/functions/review_submission.php",
+      "line": 10,
+      "mainLine": 10,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function coinrexReviewRatingIsValid() has parameter $value with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "b2bd1f211a39e35f2c0e87f47ccc8ab0526f11c98d78892f23fa34b389e6c4b3"
+    },
+    {
+      "file": "includes/functions/reward_ledger.php",
+      "line": 348,
+      "mainLine": 343,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function normalizeLedgerText() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "c3f0b683f226c0076bc1d469b1d6b1e60cd32aac04c6d7cc0391d4dcd6e0f328"
+    },
+    {
+      "file": "includes/functions/reward_ledger.php",
+      "line": 348,
+      "mainLine": 343,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function normalizeLedgerText() has parameter $max_length with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "c3f0b683f226c0076bc1d469b1d6b1e60cd32aac04c6d7cc0391d4dcd6e0f328"
+    },
+    {
+      "file": "includes/functions/reward_ledger.php",
+      "line": 348,
+      "mainLine": 343,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function normalizeLedgerText() has parameter $value with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "c3f0b683f226c0076bc1d469b1d6b1e60cd32aac04c6d7cc0391d4dcd6e0f328"
+    },
+    {
+      "file": "includes/functions/reward_ledger.php",
+      "line": 352,
+      "mainLine": 347,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function normalizeRewardLedgerSource() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "b15631184e9d8e585dd4258421a65877a455e9753d8ca8cfd31fb969dbebd13b"
+    },
+    {
+      "file": "includes/functions/reward_ledger.php",
+      "line": 352,
+      "mainLine": 347,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function normalizeRewardLedgerSource() has parameter $source with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "b15631184e9d8e585dd4258421a65877a455e9753d8ca8cfd31fb969dbebd13b"
+    },
+    {
+      "file": "includes/functions/reward_ledger.php",
+      "line": 358,
+      "mainLine": 353,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function normalizeRewardPhase() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "ffa6b1729ea6b6ba3cf321f7e66496f72a7870a21cb8c415e911250b360dfbf5"
+    },
+    {
+      "file": "includes/functions/reward_ledger.php",
+      "line": 358,
+      "mainLine": 353,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function normalizeRewardPhase() has parameter $phase with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "ffa6b1729ea6b6ba3cf321f7e66496f72a7870a21cb8c415e911250b360dfbf5"
+    },
+    {
+      "file": "includes/functions/reward_ledger.php",
+      "line": 363,
+      "mainLine": 358,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function resolveRewardPhase() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "3e8d9a123abdd9f887fa00ff4cedcc5cacd382cbd861a90046699d049b2702fa"
+    },
+    {
+      "file": "includes/functions/reward_ledger.php",
+      "line": 363,
+      "mainLine": 358,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function resolveRewardPhase() has parameter $source with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "3e8d9a123abdd9f887fa00ff4cedcc5cacd382cbd861a90046699d049b2702fa"
+    },
+    {
+      "file": "includes/functions/reward_ledger.php",
+      "line": 363,
+      "mainLine": 358,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function resolveRewardPhase() has parameter $user_level with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "3e8d9a123abdd9f887fa00ff4cedcc5cacd382cbd861a90046699d049b2702fa"
+    },
+    {
+      "file": "includes/functions/reward_ledger.php",
+      "line": 374,
+      "mainLine": 369,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function normalizeLedgerStatus() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "35217da0c1b33a8003be30278ce39d0106d19d13f089118be5d0d7924ca4666c"
+    },
+    {
+      "file": "includes/functions/reward_ledger.php",
+      "line": 374,
+      "mainLine": 369,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function normalizeLedgerStatus() has parameter $status with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "35217da0c1b33a8003be30278ce39d0106d19d13f089118be5d0d7924ca4666c"
+    },
+    {
+      "file": "includes/functions/reward_ledger.php",
+      "line": 1056,
+      "mainLine": 1051,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function calculateRewardFromFinalScore() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "154396c88c2c830ce926fade9f4bc9fccbd18d8197fae659efca24afdf7bab0e"
+    },
+    {
+      "file": "includes/functions/reward_ledger.php",
+      "line": 1056,
+      "mainLine": 1051,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function calculateRewardFromFinalScore() has parameter $final_score with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "154396c88c2c830ce926fade9f4bc9fccbd18d8197fae659efca24afdf7bab0e"
+    },
+    {
+      "file": "includes/functions/reward_ledger.php",
+      "line": 1056,
+      "mainLine": 1051,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function calculateRewardFromFinalScore() has parameter $project_max_reward with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "154396c88c2c830ce926fade9f4bc9fccbd18d8197fae659efca24afdf7bab0e"
+    },
+    {
+      "file": "includes/functions/reward_ledger.php",
+      "line": 1056,
+      "mainLine": 1051,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function calculateRewardFromFinalScore() has parameter $wallet_type with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "154396c88c2c830ce926fade9f4bc9fccbd18d8197fae659efca24afdf7bab0e"
+    },
+    {
+      "file": "includes/functions/roadmap.php",
+      "line": 99,
+      "mainLine": 99,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function normalizeRoadmapTone() has parameter $tone with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "b82dbcf85ac5837310ca14421d1db3e63e8ccb8cfbfd364e0b187eafdfb9d9a2"
+    },
+    {
+      "file": "includes/functions/roadmap.php",
+      "line": 104,
+      "mainLine": 104,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function normalizeRoadmapBadge() has parameter $badge with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "5a63c4f12df7efba75bd39a308fb764e97f319bd9ed0c9277cc4c3fd37bfac48"
+    },
+    {
+      "file": "includes/functions/roadmap.php",
+      "line": 109,
+      "mainLine": 109,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function sanitizeRoadmapIcon() has parameter $icon with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "d45ce8c16a2e90c47a130a972d2a0f5cb30b16f08294ffd2d0d9c3ffacc0dac0"
+    },
+    {
+      "file": "includes/functions/roadmap.php",
+      "line": 121,
+      "mainLine": 121,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function normalizeRoadmapEntryType() has parameter $type with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "a1628eda5a61457996dd01a928d95b66ab5bb4ec7a3dbaedf70d4514e835a8c0"
+    },
+    {
+      "file": "includes/functions/security.php",
+      "line": 4,
+      "mainLine": 4,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function sanitize() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "d3432794eca8a5bf8598b48ac12288c790da4a3139bb2061a38d3a3f1a1a852a"
+    },
+    {
+      "file": "includes/functions/security.php",
+      "line": 4,
+      "mainLine": 4,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function sanitize() has parameter $input with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "d3432794eca8a5bf8598b48ac12288c790da4a3139bb2061a38d3a3f1a1a852a"
+    },
+    {
+      "file": "includes/functions/security.php",
+      "line": 8,
+      "mainLine": 8,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function validatePasswordPolicy() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "320087c3ff306f3088dd7ea6a74a10b551f907ee7072921f89f8f331297ee3d0"
+    },
+    {
+      "file": "includes/functions/security.php",
+      "line": 8,
+      "mainLine": 8,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function validatePasswordPolicy() has parameter $password with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "320087c3ff306f3088dd7ea6a74a10b551f907ee7072921f89f8f331297ee3d0"
+    },
+    {
+      "file": "includes/functions/security.php",
+      "line": 22,
+      "mainLine": 22,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function appCsrfToken() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "1ec19f5680ccce20a7253b0399b4494c52f8c958e23f54770dc6030076d157f9"
+    },
+    {
+      "file": "includes/functions/security.php",
+      "line": 30,
+      "mainLine": 30,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function validateAppCsrfToken() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "8b23cf1270e464677533cc94062b6918caba8eaba8ce456bfc3e357714971168"
+    },
+    {
+      "file": "includes/functions/security.php",
+      "line": 30,
+      "mainLine": 30,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function validateAppCsrfToken() has parameter $token with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "8b23cf1270e464677533cc94062b6918caba8eaba8ce456bfc3e357714971168"
+    },
+    {
+      "file": "includes/functions/security.php",
+      "line": 39,
+      "mainLine": 39,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function requireAppCsrf() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "a2a114b1c956c36898e467ad860e3335414f7439f24d1e03550ff609b9515222"
+    },
+    {
+      "file": "includes/functions/security.php",
+      "line": 39,
+      "mainLine": 39,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function requireAppCsrf() has parameter $token with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "a2a114b1c956c36898e467ad860e3335414f7439f24d1e03550ff609b9515222"
+    },
+    {
+      "file": "includes/functions/security.php",
+      "line": 46,
+      "mainLine": 46,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function getClientIpAddress() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "98a242e3122312380da927294ed86037a55d56bb05cded10a0c159d2f19bf329"
+    },
+    {
+      "file": "includes/functions/taskhub.php",
+      "line": 8,
+      "mainLine": 8,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function taskHubNormalizeQuizAnswerIndexes() has parameter $answer with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "5eba44f7cb33382095c5fe21d35797edce08da63c6694c48df406eb78154afd7"
+    },
+    {
+      "file": "includes/functions/taskhub.php",
+      "line": 30,
+      "mainLine": 30,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function taskHubNormalizeQuizAnswerIndex() has parameter $answer with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "db5b40c03ec6a849493eac00bcba0ab3ca9e036b128ebffde634b1eeb332e9e9"
+    },
+    {
+      "file": "includes/functions/taskhub.php",
+      "line": 127,
+      "mainLine": 127,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function getTaskHubResetTimestamp() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "ed63387beabf2a55a3fb5ac3163753a0c12ae5e14b049f6661cc7d58975384d9"
+    },
+    {
+      "file": "includes/functions/taskhub.php",
+      "line": 127,
+      "mainLine": 127,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function getTaskHubResetTimestamp() has parameter $timestamp with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "ed63387beabf2a55a3fb5ac3163753a0c12ae5e14b049f6661cc7d58975384d9"
+    },
+    {
+      "file": "includes/functions/taskhub.php",
+      "line": 132,
+      "mainLine": 132,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function getTaskHubNextResetTimestamp() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "249ba4d6fe557c31b2389ce1a6c7ba6f0fabdb48f3fae7b799458c14a7dc2a25"
+    },
+    {
+      "file": "includes/functions/taskhub.php",
+      "line": 132,
+      "mainLine": 132,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function getTaskHubNextResetTimestamp() has parameter $timestamp with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "249ba4d6fe557c31b2389ce1a6c7ba6f0fabdb48f3fae7b799458c14a7dc2a25"
+    },
+    {
+      "file": "includes/functions/taskhub.php",
+      "line": 155,
+      "mainLine": 155,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function taskHubFormatDuration() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "e96395ca13d7a44f99f0737eb411d0918664df2bd2a2b7df3795dd38f7613122"
+    },
+    {
+      "file": "includes/functions/taskhub.php",
+      "line": 155,
+      "mainLine": 155,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function taskHubFormatDuration() has parameter $seconds with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "e96395ca13d7a44f99f0737eb411d0918664df2bd2a2b7df3795dd38f7613122"
+    },
+    {
+      "file": "includes/functions/taskhub.php",
+      "line": 874,
+      "mainLine": 874,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function taskHubDayHasScheduledUnlocks() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "3cf36e8bb762ec06dcca161d2153009917ab9c20b35251b69d74c080741b2087"
+    },
+    {
+      "file": "includes/functions/taskhub.php",
+      "line": 2011,
+      "mainLine": 2001,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function taskHubGetBoostRequirementByDay() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "b52f405701cdf75c561723b3680bb83cfc8f9a8593aa161559a7f1c4118317b6"
+    },
+    {
+      "file": "includes/functions/taskhub.php",
+      "line": 2011,
+      "mainLine": 2001,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function taskHubGetBoostRequirementByDay() has parameter $mission_day with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "b52f405701cdf75c561723b3680bb83cfc8f9a8593aa161559a7f1c4118317b6"
+    },
+    {
+      "file": "includes/functions/taskhub.php",
+      "line": 2015,
+      "mainLine": 2005,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function taskHubGetBoostGatewayTask() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "e16630bb8932a2a61a9b97f588ff87b31d7bf76fb77e0812dfe41f89a92c9c15"
+    },
+    {
+      "file": "includes/functions/taskhub.php",
+      "line": 2015,
+      "mainLine": 2005,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function taskHubGetBoostGatewayTask() has parameter $mission_day with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "e16630bb8932a2a61a9b97f588ff87b31d7bf76fb77e0812dfe41f89a92c9c15"
+    },
+    {
+      "file": "includes/functions/user.php",
+      "line": 4,
+      "mainLine": 4,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function generateUsername() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "0d9a77b217d8e7493de5f4a4f84b1c7b3b7df1f4b61150866721d0c06ce4bbb7"
+    },
+    {
+      "file": "includes/functions/user.php",
+      "line": 4,
+      "mainLine": 4,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function generateUsername() has parameter $email with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "0d9a77b217d8e7493de5f4a4f84b1c7b3b7df1f4b61150866721d0c06ce4bbb7"
+    },
+    {
+      "file": "includes/functions/user.php",
+      "line": 4,
+      "mainLine": 4,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function generateUsername() has parameter $fullname with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "0d9a77b217d8e7493de5f4a4f84b1c7b3b7df1f4b61150866721d0c06ce4bbb7"
+    },
+    {
+      "file": "includes/functions/user.php",
+      "line": 28,
+      "mainLine": 28,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function getUserById() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "e86ae7ef2d0a16d9a9a786d0a0653385cda18998ead104f63abde71679c556ca"
+    },
+    {
+      "file": "includes/functions/user.php",
+      "line": 28,
+      "mainLine": 28,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function getUserById() has parameter $user_id with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "e86ae7ef2d0a16d9a9a786d0a0653385cda18998ead104f63abde71679c556ca"
+    },
+    {
+      "file": "includes/functions/user.php",
+      "line": 35,
+      "mainLine": 35,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function getUserByUsername() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "a3907285c52490a19d5e145d9ea0a2983ee4374b57de827de7ce531cea3689fc"
+    },
+    {
+      "file": "includes/functions/user.php",
+      "line": 35,
+      "mainLine": 35,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function getUserByUsername() has parameter $username with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "a3907285c52490a19d5e145d9ea0a2983ee4374b57de827de7ce531cea3689fc"
+    },
+    {
+      "file": "includes/functions/user.php",
+      "line": 42,
+      "mainLine": 42,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function getUserByIdentifier() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "1aaa394bbf79f88c73c64bc3162a70df0a7606ec59df5af2000826269855c84f"
+    },
+    {
+      "file": "includes/functions/user.php",
+      "line": 42,
+      "mainLine": 42,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function getUserByIdentifier() has parameter $identifier with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "1aaa394bbf79f88c73c64bc3162a70df0a7606ec59df5af2000826269855c84f"
+    },
+    {
+      "file": "includes/functions/user.php",
+      "line": 55,
+      "mainLine": 55,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function getUserByReferralCode() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "8403df08f502e2113b039305c84acef43876a272699beb9b5b803d5e859972f2"
+    },
+    {
+      "file": "includes/functions/user.php",
+      "line": 55,
+      "mainLine": 55,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function getUserByReferralCode() has parameter $code with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "8403df08f502e2113b039305c84acef43876a272699beb9b5b803d5e859972f2"
+    },
+    {
+      "file": "includes/functions/user.php",
+      "line": 63,
+      "mainLine": 63,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function getCurrentUserId() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "6d8621a787dd1581675b59dd01355a88e8791bb8aa87e8732d692fa50038d0a7"
+    },
+    {
+      "file": "includes/functions/user.php",
+      "line": 67,
+      "mainLine": 67,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function getSecuritySignalSalt() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "18f56ff9c79831e735c1f4559831165fa01f74015cd93f4b52359ff5097ac2f0"
+    },
+    {
+      "file": "includes/functions/user.php",
+      "line": 71,
+      "mainLine": 71,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function normalizeClientIpAddress() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "2f7904283b58cc26a5e53e076bec7db6df22936f2dffed3b8ad75ddb884e200b"
+    },
+    {
+      "file": "includes/functions/user.php",
+      "line": 71,
+      "mainLine": 71,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function normalizeClientIpAddress() has parameter $ip with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "2f7904283b58cc26a5e53e076bec7db6df22936f2dffed3b8ad75ddb884e200b"
+    },
+    {
+      "file": "includes/functions/user.php",
+      "line": 85,
+      "mainLine": 85,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function resolveClientIpAddress() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "971869090a70c2c9b67ce45cd8d4be622e652eee5d7f74bfe618a19607b0042d"
+    },
+    {
+      "file": "includes/functions/user.php",
+      "line": 102,
+      "mainLine": 102,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function hashSecuritySignal() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "0e59eefa14ba4d1a1c8e8a303c9d753eff9a22cceb55e95d3de9a4ac2fa422e5"
+    },
+    {
+      "file": "includes/functions/user.php",
+      "line": 102,
+      "mainLine": 102,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function hashSecuritySignal() has parameter $value with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "0e59eefa14ba4d1a1c8e8a303c9d753eff9a22cceb55e95d3de9a4ac2fa422e5"
+    },
+    {
+      "file": "includes/functions/user.php",
+      "line": 244,
+      "mainLine": 244,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function enforceUserModuleAccess() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "5e41246821f62cc0b928c221785378fa49916f8be91ec93559ca967c52aeded6"
+    },
+    {
+      "file": "includes/functions/user.php",
+      "line": 244,
+      "mainLine": 244,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function enforceUserModuleAccess() has parameter $module with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "5e41246821f62cc0b928c221785378fa49916f8be91ec93559ca967c52aeded6"
+    },
+    {
+      "file": "includes/functions/user.php",
+      "line": 244,
+      "mainLine": 244,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function enforceUserModuleAccess() has parameter $user with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "5e41246821f62cc0b928c221785378fa49916f8be91ec93559ca967c52aeded6"
+    },
+    {
+      "file": "includes/functions/user.php",
+      "line": 269,
+      "mainLine": 269,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function registerUser() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "d68962a3ecb9abbc5b1352e6357036070e79158bd41bd9a38ade14a920ab7aab"
+    },
+    {
+      "file": "includes/functions/user.php",
+      "line": 269,
+      "mainLine": 269,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function registerUser() has parameter $email with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "d68962a3ecb9abbc5b1352e6357036070e79158bd41bd9a38ade14a920ab7aab"
+    },
+    {
+      "file": "includes/functions/user.php",
+      "line": 269,
+      "mainLine": 269,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function registerUser() has parameter $full_name with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "d68962a3ecb9abbc5b1352e6357036070e79158bd41bd9a38ade14a920ab7aab"
+    },
+    {
+      "file": "includes/functions/user.php",
+      "line": 269,
+      "mainLine": 269,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function registerUser() has parameter $password with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "d68962a3ecb9abbc5b1352e6357036070e79158bd41bd9a38ade14a920ab7aab"
+    },
+    {
+      "file": "includes/functions/user.php",
+      "line": 269,
+      "mainLine": 269,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function registerUser() has parameter $referral_code with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "d68962a3ecb9abbc5b1352e6357036070e79158bd41bd9a38ade14a920ab7aab"
+    },
+    {
+      "file": "includes/functions/user.php",
+      "line": 549,
+      "mainLine": 549,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function isUserProfileComplete() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "f4fb8e616c4f53c2f697e65ca9e1a700baca3ffb494e07b1e30b11763a53b142"
+    },
+    {
+      "file": "includes/functions/user.php",
+      "line": 557,
+      "mainLine": 557,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function uploadProfileAvatar() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "538fcf29373796b392ac1489545ecd8780612cbb06f26b702a89790ee2ab146a"
+    },
+    {
+      "file": "includes/functions/user.php",
+      "line": 557,
+      "mainLine": 557,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function uploadProfileAvatar() has parameter $user_id with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "538fcf29373796b392ac1489545ecd8780612cbb06f26b702a89790ee2ab146a"
+    },
+    {
+      "file": "includes/functions/user.php",
+      "line": 876,
+      "mainLine": 876,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function getCurrentUser() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "b138d5e2be6c18e7bba3bc86c4175cfde0c04799e3564f7f94e3abfce615fe20"
+    },
+    {
+      "file": "includes/functions/widget.php",
+      "line": 6,
+      "mainLine": 6,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function coinrexWidgetBase64UrlEncode() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "1ece1b9ca7824a73370b0148f9a52963fba5f11dfbdde35cbb2e38b1cf00dbf3"
+    },
+    {
+      "file": "includes/functions/widget.php",
+      "line": 6,
+      "mainLine": 6,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function coinrexWidgetBase64UrlEncode() has parameter $value with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "1ece1b9ca7824a73370b0148f9a52963fba5f11dfbdde35cbb2e38b1cf00dbf3"
+    },
+    {
+      "file": "includes/functions/widget.php",
+      "line": 10,
+      "mainLine": 10,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function coinrexWidgetBase64UrlDecode() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "e0f2677ad27384d3e52182a4f956bd5ade7a3b4d74b201e2570b8f0dce0c58ac"
+    },
+    {
+      "file": "includes/functions/widget.php",
+      "line": 10,
+      "mainLine": 10,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function coinrexWidgetBase64UrlDecode() has parameter $value with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "e0f2677ad27384d3e52182a4f956bd5ade7a3b4d74b201e2570b8f0dce0c58ac"
+    },
+    {
+      "file": "includes/functions/widget.php",
+      "line": 21,
+      "mainLine": 21,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function coinrexWidgetNormalizeSlug() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "34d50c05e97d6d560af28992fa83885dbf7158fbc881122165fd12802791d6c4"
+    },
+    {
+      "file": "includes/functions/widget.php",
+      "line": 21,
+      "mainLine": 21,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function coinrexWidgetNormalizeSlug() has parameter $slug with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "34d50c05e97d6d560af28992fa83885dbf7158fbc881122165fd12802791d6c4"
+    },
+    {
+      "file": "includes/functions/widget.php",
+      "line": 28,
+      "mainLine": 28,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function coinrexWidgetNormalizeDomain() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "bfa8cbc50610fe563f33755d916fe0ab9c568645f04ed9b588fd43edc74110e0"
+    },
+    {
+      "file": "includes/functions/widget.php",
+      "line": 28,
+      "mainLine": 28,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function coinrexWidgetNormalizeDomain() has parameter $domain with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "bfa8cbc50610fe563f33755d916fe0ab9c568645f04ed9b588fd43edc74110e0"
+    },
+    {
+      "file": "includes/functions/widget.php",
+      "line": 51,
+      "mainLine": 51,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function coinrexWidgetNormalizeDomainsInput() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "837f316e564e81723cf4fd875f4992b8f46ee7a51f6f8a41dd5dc4e43e69eead"
+    },
+    {
+      "file": "includes/functions/widget.php",
+      "line": 51,
+      "mainLine": 51,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function coinrexWidgetNormalizeDomainsInput() has parameter $input with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "837f316e564e81723cf4fd875f4992b8f46ee7a51f6f8a41dd5dc4e43e69eead"
+    },
+    {
+      "file": "includes/functions/widget.php",
+      "line": 69,
+      "mainLine": 69,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function coinrexWidgetGetRequestOrigin() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "35a965d1406910a0ea2072b8f2798560df20f33bf2949f48d2d2fe545214f05d"
+    },
+    {
+      "file": "includes/functions/widget.php",
+      "line": 88,
+      "mainLine": 88,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function coinrexWidgetGetOriginHost() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "7b6fadec7a974fe63fd2db911fe0295bf6a5b522df4d5622977397e713a7f4e5"
+    },
+    {
+      "file": "includes/functions/widget.php",
+      "line": 88,
+      "mainLine": 88,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function coinrexWidgetGetOriginHost() has parameter $origin with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "7b6fadec7a974fe63fd2db911fe0295bf6a5b522df4d5622977397e713a7f4e5"
+    },
+    {
+      "file": "includes/functions/widget.php",
+      "line": 102,
+      "mainLine": 102,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function coinrexWidgetOriginIsAllowed() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "974a6e5e75a7eeef5a633f2214021561935ca070e8877c06e60b0596834b6e9c"
+    },
+    {
+      "file": "includes/functions/widget.php",
+      "line": 102,
+      "mainLine": 102,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function coinrexWidgetOriginIsAllowed() has parameter $origin with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "974a6e5e75a7eeef5a633f2214021561935ca070e8877c06e60b0596834b6e9c"
+    },
+    {
+      "file": "includes/functions/widget.php",
+      "line": 122,
+      "mainLine": 122,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function coinrexWidgetIsoTimestamp() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "16b9f3aa53e73f6dcd359fdcf2396438bc26ad861055e039591cb2f2230579ef"
+    },
+    {
+      "file": "includes/functions/widget.php",
+      "line": 122,
+      "mainLine": 122,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function coinrexWidgetIsoTimestamp() has parameter $value with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "16b9f3aa53e73f6dcd359fdcf2396438bc26ad861055e039591cb2f2230579ef"
+    },
+    {
+      "file": "includes/functions/widget.php",
+      "line": 131,
+      "mainLine": 131,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function coinrexWidgetBuildThemeContract() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "b361d0c8f63e5a81dbc24c150127786c0daffeb201012e0991fd33286d246960"
+    },
+    {
+      "file": "includes/functions/widget.php",
+      "line": 153,
+      "mainLine": 153,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function coinrexWidgetGetSecret() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "fecefbb0d0d7c10e6e53d13d23b1c6b2438aa5d42b689c8faa80c1185b7d3203"
+    },
+    {
+      "file": "includes/functions/widget.php",
+      "line": 167,
+      "mainLine": 167,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function coinrexGenerateWidgetToken() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "78a3c7827bc8c0232e610261c694d194620cc23a1d4816b7c9a8c63cff4e5bef"
+    },
+    {
+      "file": "includes/functions/widget.php",
+      "line": 167,
+      "mainLine": 167,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function coinrexGenerateWidgetToken() has parameter $slug with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "78a3c7827bc8c0232e610261c694d194620cc23a1d4816b7c9a8c63cff4e5bef"
+    },
+    {
+      "file": "includes/functions/widget.php",
+      "line": 167,
+      "mainLine": 167,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function coinrexGenerateWidgetToken() has parameter $ttl_seconds with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "78a3c7827bc8c0232e610261c694d194620cc23a1d4816b7c9a8c63cff4e5bef"
+    },
+    {
+      "file": "includes/functions/widget.php",
+      "line": 195,
+      "mainLine": 195,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function coinrexValidateWidgetToken() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "198a7ed3020d0455cf32ed05d62ed86329f203fe15d0a8d09e6fee4c487a5be9"
+    },
+    {
+      "file": "includes/functions/widget.php",
+      "line": 195,
+      "mainLine": 195,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function coinrexValidateWidgetToken() has parameter $token with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "198a7ed3020d0455cf32ed05d62ed86329f203fe15d0a8d09e6fee4c487a5be9"
+    },
+    {
+      "file": "includes/functions/widget.php",
+      "line": 238,
+      "mainLine": 238,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function coinrexWidgetSendSecurityHeaders() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "9ea0ae12d69237e676373a23bee64d12a2c98908ef9e3a28ae88fb7bf4857419"
+    },
+    {
+      "file": "includes/functions/widget.php",
+      "line": 245,
+      "mainLine": 245,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function coinrexWidgetSendCorsHeaders() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "2b05ff2be2b3c8f914a139b7198a6cee339c565e66ea22fdb077f634e278868b"
+    },
+    {
+      "file": "includes/functions/widget.php",
+      "line": 245,
+      "mainLine": 245,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function coinrexWidgetSendCorsHeaders() has parameter $origin with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "2b05ff2be2b3c8f914a139b7198a6cee339c565e66ea22fdb077f634e278868b"
+    },
+    {
+      "file": "includes/functions/widget.php",
+      "line": 258,
+      "mainLine": 258,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function coinrexWidgetClientFingerprint() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "7f81cde5c4e73ce01f28647cd7adf8110ec98820da9b69558f4f75485d436855"
+    },
+    {
+      "file": "includes/functions/widget.php",
+      "line": 258,
+      "mainLine": 258,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function coinrexWidgetClientFingerprint() has parameter $scope with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "7f81cde5c4e73ce01f28647cd7adf8110ec98820da9b69558f4f75485d436855"
+    },
+    {
+      "file": "includes/functions/widget.php",
+      "line": 266,
+      "mainLine": 266,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function coinrexWidgetEnforceRateLimit() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "ea2093bd8cfc31f79b7a0a000539177d66b3c732457c9312d6ebe90d8636623d"
+    },
+    {
+      "file": "includes/functions/widget.php",
+      "line": 266,
+      "mainLine": 266,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function coinrexWidgetEnforceRateLimit() has parameter $bucket with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "ea2093bd8cfc31f79b7a0a000539177d66b3c732457c9312d6ebe90d8636623d"
+    },
+    {
+      "file": "includes/functions/widget.php",
+      "line": 266,
+      "mainLine": 266,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function coinrexWidgetEnforceRateLimit() has parameter $identifier with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "ea2093bd8cfc31f79b7a0a000539177d66b3c732457c9312d6ebe90d8636623d"
+    },
+    {
+      "file": "includes/functions/widget.php",
+      "line": 266,
+      "mainLine": 266,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function coinrexWidgetEnforceRateLimit() has parameter $limit with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "ea2093bd8cfc31f79b7a0a000539177d66b3c732457c9312d6ebe90d8636623d"
+    },
+    {
+      "file": "includes/functions/widget.php",
+      "line": 266,
+      "mainLine": 266,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function coinrexWidgetEnforceRateLimit() has parameter $window_seconds with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "ea2093bd8cfc31f79b7a0a000539177d66b3c732457c9312d6ebe90d8636623d"
+    },
+    {
+      "file": "includes/functions/widget.php",
+      "line": 375,
+      "mainLine": 375,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function coinrexWidgetBuildWidgetPayload() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "3fc9d0509eed21dc1c4ea95bbf4747a72547e6295d45a1af2242e395b57954a8"
+    },
+    {
+      "file": "includes/wallet_header.php",
+      "line": 13,
+      "mainLine": 13,
+      "code": "missingType.return",
+      "type": "ERROR",
+      "message": "Function coinrexSeoUrl() has no return type specified.",
+      "count": 1,
+      "sourceLineSha256": "ca3d0f7946826ac65d8877992e8d00b4cc641b510bd68a5ebe52d737c81c63a8"
+    },
+    {
+      "file": "includes/wallet_header.php",
+      "line": 13,
+      "mainLine": 13,
+      "code": "missingType.parameter",
+      "type": "ERROR",
+      "message": "Function coinrexSeoUrl() has parameter $path with no type specified.",
+      "count": 1,
+      "sourceLineSha256": "ca3d0f7946826ac65d8877992e8d00b4cc641b510bd68a5ebe52d737c81c63a8"
+    }
+  ],
+  "configurationSha256": "24eefbf21079863835f2c8d649643bd943d63f9d55422486b4f6705f1eeba86a",
+  "lockSha256": "8eecce91d0b0063c60821b9d6bf0d52277042f2dc9a9bedeb49b207931fdbc3d"
+}

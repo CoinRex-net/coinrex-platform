@@ -140,7 +140,7 @@ define('LOCAL_TEST_MODE', TESTING_MODE);
 
 // Error Reporting
 if ($is_production) {
-    error_reporting(E_ALL & ~E_NOTICE & ~E_DEPRECATED & ~E_STRICT);
+    error_reporting(E_ALL & ~E_NOTICE & ~E_DEPRECATED & ~(PHP_VERSION_ID < 80400 ? E_STRICT : 0));
     ini_set('display_errors', '0');
     ini_set('log_errors', '1');
 } else {

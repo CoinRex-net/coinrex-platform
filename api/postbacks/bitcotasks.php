@@ -22,7 +22,9 @@ function bitcoTasksRespond(int $status, string $body): void {
 
 function bitcoTasksEnsureSchema(PDO $db): void {
     // Restored schemas are managed separately from application requests.
-    if (strtolower((string) getenv('COINREX_AUTO_SCHEMA')) === 'false') { return; }
+    if (strtolower((string) getenv('COINREX_AUTO_SCHEMA')) === 'false') {
+        return;
+    }
 
     ensureRewardClaimSchema($db);
     $db->exec(<<<'SQL'

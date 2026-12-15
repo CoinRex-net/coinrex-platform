@@ -14,7 +14,7 @@ function boostHubBuildTaskFingerprint(array $task_row): string {
     return 'fallback:' . md5($title . '|' . $category . '|' . $task_link);
 }
 
-function boostHubGetTaskCycleState($user_id, PDO $db = null): array {
+function boostHubGetTaskCycleState($user_id, ?PDO $db = null): array {
     $db = $db ?: getDBConnection();
 
     $stmt = $db->prepare("
@@ -65,7 +65,7 @@ function boostHubGetTaskCycleState($user_id, PDO $db = null): array {
     ];
 }
 
-function boostHubGetAssignableTasks($user_id, PDO $db = null, int $current_task_id = 0): array {
+function boostHubGetAssignableTasks($user_id, ?PDO $db = null, int $current_task_id = 0): array {
     $db = $db ?: getDBConnection();
     $cycle_state = boostHubGetTaskCycleState((int) $user_id, $db);
     $campaigns = boostHubCampaignMapForUser((int) $user_id, $db);
@@ -107,7 +107,7 @@ function boostHubGetAssignableTasks($user_id, PDO $db = null, int $current_task_
     return $tasks;
 }
 
-function boostHubSelectAssignableTask($user_id, PDO $db = null, int $current_task_id = 0): ?array {
+function boostHubSelectAssignableTask($user_id, ?PDO $db = null, int $current_task_id = 0): ?array {
     $tasks = boostHubGetAssignableTasks((int) $user_id, $db, $current_task_id);
     if (empty($tasks)) {
         return null;
@@ -130,7 +130,7 @@ function boostHubSelectAssignableTask($user_id, PDO $db = null, int $current_tas
     return $tasks[0] ?? null;
 }
 
-function skipBoostHubTask($user_id, $task_id, PDO $db = null): array {
+function skipBoostHubTask($user_id, $task_id, ?PDO $db = null): array {
     $db = $db ?: getDBConnection();
     $user_id = (int) $user_id;
     $task_id = (int) $task_id;
@@ -200,7 +200,7 @@ function skipBoostHubTask($user_id, $task_id, PDO $db = null): array {
  * so users can always get new tasks according to timing.
  */
 /** Return the 24-hour BoostHub cooldown, including evidence returned for correction. */
-function boostHubGetCooldownState(int $user_id, PDO $db = null): array {
+function boostHubGetCooldownState(int $user_id, ?PDO $db = null): array {
     $db = $db ?: getDBConnection();
     if (defined('TESTING_MODE') && TESTING_MODE) {
         return ['unlock_at' => null, 'countdown_seconds' => 0, 'anchor_at' => null];
@@ -236,7 +236,7 @@ function boostHubCooldownFromActivities(array $activities, ?int $now = null): ar
     return ['unlock_at' => null, 'countdown_seconds' => 0, 'anchor_at' => null];
 }
 
-function getBoostHubStateForUser($user_id, PDO $db = null) {
+function getBoostHubStateForUser($user_id, ?PDO $db = null) {
     $db = $db ?: getDBConnection();
     ensureRewardClaimSchema($db);
 
@@ -444,7 +444,7 @@ function getBoostHubStateForUser($user_id, PDO $db = null) {
  * Check if the user has already submitted the same evidence text
  * for the same task category (anti-abuse filter).
  */
-function boostHubCheckDuplicateEvidence($user_id, $task_category, $evidence_text, PDO $db = null) {
+function boostHubCheckDuplicateEvidence($user_id, $task_category, $evidence_text, ?PDO $db = null) {
     $db = $db ?: getDBConnection();
 
     // Normalize the evidence text for comparison

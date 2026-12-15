@@ -336,7 +336,7 @@ function getDevHubDB() {
  * @param PDO  $db      Optional database connection.
  * @return array List of tasks with availability metadata.
  */
-function getMiniTasksForUser($user_id, PDO $db = null) {
+function getMiniTasksForUser($user_id, ?PDO $db = null) {
     $db = $db ?: getDBConnection();
     ensureRewardClaimSchema($db);
 
@@ -416,7 +416,7 @@ function getMiniTasksForUser($user_id, PDO $db = null) {
  * @param string $status  'completed' or 'blocked'.
  * @param PDO    $db      Optional database connection.
  */
-function logMiniTaskAction($user_id, $task_id, $status, PDO $db = null) {
+function logMiniTaskAction($user_id, $task_id, $status, ?PDO $db = null) {
     $db = $db ?: getDBConnection();
     $stmt = $db->prepare("
         INSERT INTO user_task_logs (user_id, task_id, status)
@@ -435,7 +435,7 @@ function logMiniTaskAction($user_id, $task_id, $status, PDO $db = null) {
  * @return array Result with 'entry' or 'submitted' key.
  * @throws RuntimeException On validation failure.
  */
-function completeMiniTask($user_id, $task_id, array $payload = [], PDO $db = null) {
+function completeMiniTask($user_id, $task_id, array $payload = [], ?PDO $db = null) {
     $db = $db ?: getDBConnection();
     ensureRewardClaimSchema($db);
 
@@ -692,7 +692,7 @@ function getApprovalLaneLabel($user_or_level_state) {
  * @param PDO    $db          Optional database connection.
  * @return array Result with 'success' bool and 'message' string.
  */
-function submitContentFlag($user_id, $target_type, $target_id, $reason = '', PDO $db = null) {
+function submitContentFlag($user_id, $target_type, $target_id, $reason = '', ?PDO $db = null) {
     $db = $db ?: getDBConnection();
     ensureLevelEngineSchema($db);
 

@@ -146,7 +146,9 @@ $mobile_more_items = getManagedNavigationSlotItems('mobile_more', 'mobile_more',
     <?php
     $coinrexSeoPath = coinrexSeoPublicPath();
     $coinrexSeoData = coinrexSeoPages()[$coinrexSeoPath] ?? null;
-    if ($coinrexSeoData !== null) { [$page_title, $meta_description] = $coinrexSeoData; }
+    if ($coinrexSeoData !== null) {
+        [$page_title, $meta_description] = $coinrexSeoData;
+    }
     $coinrex_page_title = trim((string) ($page_title ?? ''));
     $coinrex_meta_description = trim((string) ($meta_description ?? ''));
     $coinrex_meta_keywords = trim((string) ($meta_keywords ?? ''));
@@ -189,7 +191,11 @@ $mobile_more_items = getManagedNavigationSlotItems('mobile_more', 'mobile_more',
     <!-- Canonical URL -->
     <link rel="canonical" href="<?php echo htmlspecialchars($coinrex_canonical_url, ENT_QUOTES, 'UTF-8'); ?>">
     
-    <?php if (coinrexSeoIndexable()): echo coinrexSeoGraph(coinrexSeoUrl('/'), $coinrex_canonical_url, $coinrex_page_title); endif; ?>
+    <?php
+    if (coinrexSeoIndexable()) {
+        echo coinrexSeoGraph(coinrexSeoUrl('/'), $coinrex_canonical_url, $coinrex_page_title);
+    }
+    ?>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <!-- Favicon -->

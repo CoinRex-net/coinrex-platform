@@ -29,9 +29,11 @@ function reviewEligibilityEnv($key, $default = '') {
     return is_string($file_value) && trim($file_value) !== '' ? trim($file_value) : $default;
 }
 
-function ensureReviewEligibilitySchema(PDO $db = null) {
+function ensureReviewEligibilitySchema(?PDO $db = null) {
     // Restored schemas are managed separately from application requests.
-    if (strtolower((string) getenv('COINREX_AUTO_SCHEMA')) === 'false') { return true; }
+    if (strtolower((string) getenv('COINREX_AUTO_SCHEMA')) === 'false') {
+        return true;
+    }
 
     static $ready = false;
     if ($ready) {

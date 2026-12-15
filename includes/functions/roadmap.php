@@ -122,9 +122,11 @@ function normalizeRoadmapEntryType($type): string {
     return strtolower(trim((string) $type)) === 'goal' ? 'goal' : 'item';
 }
 
-function ensureRoadmapSchema(PDO $db = null): void {
+function ensureRoadmapSchema(?PDO $db = null): void {
     // Restored schemas are managed separately from application requests.
-    if (strtolower((string) getenv('COINREX_AUTO_SCHEMA')) === 'false') { return; }
+    if (strtolower((string) getenv('COINREX_AUTO_SCHEMA')) === 'false') {
+        return;
+    }
 
     static $ensured = false;
     if ($ensured) {
@@ -210,7 +212,7 @@ function ensureRoadmapSchema(PDO $db = null): void {
     $ensured = true;
 }
 
-function ensureRoadmapAdminPermission(PDO $db = null): void {
+function ensureRoadmapAdminPermission(?PDO $db = null): void {
     $db = $db ?: getDBConnection();
     if (!(function_exists('tableExists') && tableExists('permissions') && tableExists('roles') && tableExists('role_permissions'))) {
         return;
@@ -329,7 +331,7 @@ function roadmapReplaceVersion(PDO $db, string $version, array $data, ?int $admi
     }
 }
 
-function seedDefaultRoadmap(PDO $db = null, ?int $adminId = null, bool $force = false): void {
+function seedDefaultRoadmap(?PDO $db = null, ?int $adminId = null, bool $force = false): void {
     $db = $db ?: getDBConnection();
     $data = getDefaultRoadmapData();
     if (!$force) {
@@ -352,7 +354,7 @@ function seedDefaultRoadmap(PDO $db = null, ?int $adminId = null, bool $force = 
     }
 }
 
-function getRoadmapVersion(string $version, bool $visibleOnly = false, PDO $db = null): array {
+function getRoadmapVersion(string $version, bool $visibleOnly = false, ?PDO $db = null): array {
     $version = $version === 'published' ? 'published' : 'draft';
     $db = $db ?: getDBConnection();
     ensureRoadmapSchema($db);
@@ -428,7 +430,7 @@ function getRoadmapVersion(string $version, bool $visibleOnly = false, PDO $db =
     ];
 }
 
-function getPublishedRoadmap(PDO $db = null): array {
+function getPublishedRoadmap(?PDO $db = null): array {
     try {
         return getRoadmapVersion('published', true, $db);
     } catch (Throwable $e) {
@@ -436,11 +438,11 @@ function getPublishedRoadmap(PDO $db = null): array {
     }
 }
 
-function getAdminRoadmapDraft(PDO $db = null): array {
+function getAdminRoadmapDraft(?PDO $db = null): array {
     return getRoadmapVersion('draft', false, $db);
 }
 
-function publishRoadmapDraft(?int $adminId = null, PDO $db = null): void {
+function publishRoadmapDraft(?int $adminId = null, ?PDO $db = null): void {
     $db = $db ?: getDBConnection();
     ensureRoadmapSchema($db);
     $draft = getRoadmapVersion('draft', false, $db);

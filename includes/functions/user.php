@@ -108,7 +108,7 @@ function hashSecuritySignal($value) {
     return hash('sha256', getSecuritySignalSalt() . '|' . $value);
 }
 
-function logFraudEvent($event_type, $severity = 'warning', array $payload = [], PDO $db = null) {
+function logFraudEvent($event_type, $severity = 'warning', array $payload = [], ?PDO $db = null) {
     $db = $db ?: getDBConnection();
     if (!tableExists('fraud_events')) {
         return;
@@ -126,7 +126,7 @@ function logFraudEvent($event_type, $severity = 'warning', array $payload = [], 
     ]);
 }
 
-function logUserSecuritySignal($user_id, $signal_type, array $payload = [], PDO $db = null) {
+function logUserSecuritySignal($user_id, $signal_type, array $payload = [], ?PDO $db = null) {
     $db = $db ?: getDBConnection();
     if (!tableExists('user_security_signals')) {
         return;
@@ -148,7 +148,7 @@ function logUserSecuritySignal($user_id, $signal_type, array $payload = [], PDO 
     ]);
 }
 
-function evaluateRegistrationSecurityRisk($email, $device_fingerprint = null, PDO $db = null) {
+function evaluateRegistrationSecurityRisk($email, $device_fingerprint = null, ?PDO $db = null) {
     $db = $db ?: getDBConnection();
     $email = normalizeEmail($email);
     $raw_ip = resolveClientIpAddress();
@@ -201,7 +201,7 @@ function evaluateRegistrationSecurityRisk($email, $device_fingerprint = null, PD
     ];
 }
 
-function applySecurityActionToUser($user_id, $action, array $options = [], PDO $db = null) {
+function applySecurityActionToUser($user_id, $action, array $options = [], ?PDO $db = null) {
     $db = $db ?: getDBConnection();
     $user_id = (int) $user_id;
     if ($user_id <= 0) {
@@ -437,7 +437,7 @@ function registerUser($full_name, $email, $password, $referral_code = null) {
     }
 }
 
-function getUserMiniTaskStats($user_id, PDO $db = null) {
+function getUserMiniTaskStats($user_id, ?PDO $db = null) {
     $db = $db ?: getDBConnection();
     ensureRewardClaimSchema($db);
 
@@ -461,7 +461,7 @@ function getUserMiniTaskStats($user_id, PDO $db = null) {
     ];
 }
 
-function getUserSecuritySignals($user_id, PDO $db = null) {
+function getUserSecuritySignals($user_id, ?PDO $db = null) {
     // TESTING_MODE: Bypass all security checks for local development
     if (defined('TESTING_MODE') && TESTING_MODE) {
         return [
@@ -595,7 +595,7 @@ function uploadProfileAvatar($user_id, array $file) {
     return '/uploads/avatar/' . $safe_file_name;
 }
 
-function updateUserProfileBasics($user_id, array $data, array $files = [], PDO $db = null) {
+function updateUserProfileBasics($user_id, array $data, array $files = [], ?PDO $db = null) {
     $db = $db ?: getDBConnection();
     ensureRewardClaimSchema($db);
 
@@ -654,7 +654,7 @@ function updateUserProfileBasics($user_id, array $data, array $files = [], PDO $
     return $user;
 }
 
-function getUserReviewPerformanceStats($user_id, PDO $db = null) {
+function getUserReviewPerformanceStats($user_id, ?PDO $db = null) {
     $db = $db ?: getDBConnection();
     ensureLevelEngineSchema($db);
 
@@ -740,7 +740,7 @@ function getUserReviewPerformanceStats($user_id, PDO $db = null) {
     ];
 }
 
-function getUserLevelState($user_or_id, PDO $db = null, array $stats_override = []) {
+function getUserLevelState($user_or_id, ?PDO $db = null, array $stats_override = []) {
     $db = $db ?: getDBConnection();
     ensureLevelEngineSchema($db);
 
@@ -812,7 +812,7 @@ function getUserLevelState($user_or_id, PDO $db = null, array $stats_override = 
     ];
 }
 
-function getUserLevelProgressData($user_or_id, PDO $db = null) {
+function getUserLevelProgressData($user_or_id, ?PDO $db = null) {
     $level_state = is_array($user_or_id) && isset($user_or_id['stats'])
         ? $user_or_id
         : getUserLevelState($user_or_id, $db);

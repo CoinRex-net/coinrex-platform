@@ -51,9 +51,11 @@ function getUserReviewedProjectIds($user_id, PDO $db)
     return array_map('intval', $ids ?: []);
 }
 
-function ensureLevelEngineSchema(PDO $db = null) {
+function ensureLevelEngineSchema(?PDO $db = null) {
     // Restored schemas are managed separately from application requests.
-    if (strtolower((string) getenv('COINREX_AUTO_SCHEMA')) === 'false') { return true; }
+    if (strtolower((string) getenv('COINREX_AUTO_SCHEMA')) === 'false') {
+        return true;
+    }
 
     static $schema_ready = false;
 
@@ -146,9 +148,11 @@ function ensureLevelEngineSchema(PDO $db = null) {
     $schema_ready = true;
 }
 
-function ensureReviewCorrectionSchema(PDO $db = null) {
+function ensureReviewCorrectionSchema(?PDO $db = null) {
     // Restored schemas are managed separately from application requests.
-    if (strtolower((string) getenv('COINREX_AUTO_SCHEMA')) === 'false') { return true; }
+    if (strtolower((string) getenv('COINREX_AUTO_SCHEMA')) === 'false') {
+        return true;
+    }
 
     static $schema_ready = false;
 
@@ -175,9 +179,11 @@ function ensureReviewCorrectionSchema(PDO $db = null) {
     $schema_ready = true;
 }
 
-function ensureRexRankSchema(PDO $db = null) {
+function ensureRexRankSchema(?PDO $db = null) {
     // Restored schemas are managed separately from application requests.
-    if (strtolower((string) getenv('COINREX_AUTO_SCHEMA')) === 'false') { return true; }
+    if (strtolower((string) getenv('COINREX_AUTO_SCHEMA')) === 'false') {
+        return true;
+    }
 
     static $schema_ready = false;
 
@@ -270,9 +276,11 @@ function ensureRexRankSchema(PDO $db = null) {
     $schema_ready = true;
 }
 
-function ensureReviewInsightSchema(PDO $db = null) {
+function ensureReviewInsightSchema(?PDO $db = null) {
     // Restored schemas are managed separately from application requests.
-    if (strtolower((string) getenv('COINREX_AUTO_SCHEMA')) === 'false') { return true; }
+    if (strtolower((string) getenv('COINREX_AUTO_SCHEMA')) === 'false') {
+        return true;
+    }
 
     static $schema_ready = false;
 
@@ -298,7 +306,7 @@ function ensureReviewInsightSchema(PDO $db = null) {
     $schema_ready = true;
 }
 
-function recordReviewInsightEvent($review_ids, $event_type, PDO $db = null) {
+function recordReviewInsightEvent($review_ids, $event_type, ?PDO $db = null) {
     $db = $db ?: getDBConnection();
     ensureReviewInsightSchema($db);
 
@@ -346,7 +354,7 @@ function getRexRankSlotCosts() {
     ];
 }
 
-function getUserRexRankStats($user_id, PDO $db = null) {
+function getUserRexRankStats($user_id, ?PDO $db = null) {
     $db = $db ?: getDBConnection();
     ensureRexRankSchema($db);
 
@@ -377,7 +385,7 @@ function getUserRexRankStats($user_id, PDO $db = null) {
     ];
 }
 
-function addRexRankLedgerEntry($user_id, $amount, $action_type, $reference_type = null, $reference_id = null, $note = null, PDO $db = null) {
+function addRexRankLedgerEntry($user_id, $amount, $action_type, $reference_type = null, $reference_id = null, $note = null, ?PDO $db = null) {
     $db = $db ?: getDBConnection();
     ensureRexRankSchema($db);
 
@@ -419,7 +427,7 @@ function addRexRankLedgerEntry($user_id, $amount, $action_type, $reference_type 
     return $new_balance;
 }
 
-function castRexRankExperienceVote($review_id, $voter_user_id, $vote_type, PDO $db = null) {
+function castRexRankExperienceVote($review_id, $voter_user_id, $vote_type, ?PDO $db = null) {
     $db = $db ?: getDBConnection();
     ensureRexRankSchema($db);
     ensureRewardClaimSchema($db);
@@ -502,7 +510,7 @@ function castRexRankExperienceVote($review_id, $voter_user_id, $vote_type, PDO $
     }
 }
 
-function castReviewUpReward($review_id, $user_id, PDO $db = null) {
+function castReviewUpReward($review_id, $user_id, ?PDO $db = null) {
     $db = $db ?: getDBConnection();
     ensureRexRankSchema($db);
 
@@ -543,7 +551,7 @@ function castReviewUpReward($review_id, $user_id, PDO $db = null) {
     }
 }
 
-function submitReviewComment($review_id, $user_id, $comment_text, PDO $db = null) {
+function submitReviewComment($review_id, $user_id, $comment_text, ?PDO $db = null) {
     $db = $db ?: getDBConnection();
     ensureRexRankSchema($db);
 
@@ -579,7 +587,7 @@ function submitReviewComment($review_id, $user_id, $comment_text, PDO $db = null
     }
 }
 
-function likeReviewCommentByReviewer($comment_id, $reviewer_user_id, PDO $db = null) {
+function likeReviewCommentByReviewer($comment_id, $reviewer_user_id, ?PDO $db = null) {
     $db = $db ?: getDBConnection();
     ensureRexRankSchema($db);
 
@@ -630,7 +638,7 @@ function likeReviewCommentByReviewer($comment_id, $reviewer_user_id, PDO $db = n
     }
 }
 
-function convertRexRankToRex($user_id, $amount_rr, PDO $db = null) {
+function convertRexRankToRex($user_id, $amount_rr, ?PDO $db = null) {
     $db = $db ?: getDBConnection();
     ensureRexRankSchema($db);
     ensureRewardClaimSchema($db);
@@ -662,7 +670,7 @@ function convertRexRankToRex($user_id, $amount_rr, PDO $db = null) {
     }
 }
 
-function purchaseReviewPrioritySlot($review_id, $user_id, $slot_group, PDO $db = null) {
+function purchaseReviewPrioritySlot($review_id, $user_id, $slot_group, ?PDO $db = null) {
     $db = $db ?: getDBConnection();
     ensureRexRankSchema($db);
 
@@ -735,7 +743,7 @@ function getProjectPromotionState(array $project_row) {
     ];
 }
 
-function requestProjectPromotion($project_id, $owner_user_id, $request_type, PDO $db = null) {
+function requestProjectPromotion($project_id, $owner_user_id, $request_type, ?PDO $db = null) {
     $db = $db ?: getDBConnection();
     ensureLevelEngineSchema($db);
 
@@ -795,7 +803,7 @@ function requestProjectPromotion($project_id, $owner_user_id, $request_type, PDO
     throw new InvalidArgumentException('Unknown promotion request type.');
 }
 
-function adminHandleProjectPromotionAction($project_id, $action, $admin_id = 0, PDO $db = null) {
+function adminHandleProjectPromotionAction($project_id, $action, $admin_id = 0, ?PDO $db = null) {
     $db = $db ?: getDBConnection();
     ensureLevelEngineSchema($db);
 
@@ -1052,7 +1060,7 @@ function isLevelBonusActive($level, array $stats) {
     return (float) ($stats['accuracy'] ?? 0) >= $required_accuracy;
 }
 
-function syncUserReviewCounters($user_id, PDO $db = null) {
+function syncUserReviewCounters($user_id, ?PDO $db = null) {
     $db = $db ?: getDBConnection();
     $user_id = (int) $user_id;
 
@@ -1073,7 +1081,7 @@ function syncUserReviewCounters($user_id, PDO $db = null) {
     return $stats;
 }
 
-function syncUserLevelStatus($user_id, PDO $db = null) {
+function syncUserLevelStatus($user_id, ?PDO $db = null) {
     $db = $db ?: getDBConnection();
     ensureLevelEngineSchema($db);
     ensureEarlyAirdropSchema($db);
@@ -1171,7 +1179,7 @@ function userCanAccessClaimCenter($user_or_level_state) {
     return in_array(normalizeUserLevel($level_state['level'] ?? 'beginner'), ['pro', 'expert'], true);
 }
 
-function syncProjectAggregateMetrics($project_id, PDO $db = null) {
+function syncProjectAggregateMetrics($project_id, ?PDO $db = null) {
     $db = $db ?: getDBConnection();
     $project_id = (int) $project_id;
 
@@ -1303,7 +1311,7 @@ function userCanAccessExpertTools($user_or_level_state) {
     return normalizeUserLevel($level_state['level'] ?? 'beginner') === 'expert';
 }
 
-function toggleReviewLike($review_id, $user_id, PDO $db = null) {
+function toggleReviewLike($review_id, $user_id, ?PDO $db = null) {
     $db = $db ?: getDBConnection();
     ensureLevelEngineSchema($db);
 

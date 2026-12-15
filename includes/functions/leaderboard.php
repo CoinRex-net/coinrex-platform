@@ -97,7 +97,7 @@ function formatLeaderboardScore(string $metric, $score): string {
     return number_format((int) round($score));
 }
 
-function getLeaderboardEntries($metric = 'valid_referrals', $period = 'today', $limit = 10, PDO $db = null): array {
+function getLeaderboardEntries($metric = 'valid_referrals', $period = 'today', $limit = 10, ?PDO $db = null): array {
     $db = $db ?: getDBConnection();
     ensureRewardClaimSchema($db);
     ensureLevelEngineSchema($db);

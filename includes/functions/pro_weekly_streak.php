@@ -4,9 +4,11 @@ defined('PRO_WEEKLY_STREAK_DAYS') || define('PRO_WEEKLY_STREAK_DAYS', 7);
 defined('PRO_WEEKLY_STREAK_BOX_MIN') || define('PRO_WEEKLY_STREAK_BOX_MIN', 10);
 defined('PRO_WEEKLY_STREAK_BOX_MAX') || define('PRO_WEEKLY_STREAK_BOX_MAX', 20);
 
-function ensureProWeeklyStreakSchema(PDO $db = null): void {
+function ensureProWeeklyStreakSchema(?PDO $db = null): void {
     // Restored schemas are managed separately from application requests.
-    if (strtolower((string) getenv('COINREX_AUTO_SCHEMA')) === 'false') { return; }
+    if (strtolower((string) getenv('COINREX_AUTO_SCHEMA')) === 'false') {
+        return;
+    }
 
     static $ready = false;
     if ($ready) return;
@@ -98,7 +100,7 @@ function proWeeklyStreakBaseState(bool $eligible, int $now): array {
         'message'=>$eligible?($test_mode?'Test mode: reset wait is bypassed.':'Start your seven-day streak.'):'PRO or Expert access is required.'];
 }
 
-function proWeeklyStreakGetState(int $uid, PDO $db=null, ?int $now=null): array {
+function proWeeklyStreakGetState(int $uid, ?PDO $db=null, ?int $now=null): array {
     $db=$db?:getDBConnection(); ensureProWeeklyStreakSchema($db); $now=$now??time();
     $user=getUserById($uid); $eligible=$user && proWeeklyStreakUserIsEligible($user);
     $state=proWeeklyStreakBaseState((bool)$eligible,$now);
@@ -150,7 +152,7 @@ function proWeeklyStreakRequireEligibleUser(int $uid, PDO $db): array {
     return $user;
 }
 
-function proWeeklyStreakCheckIn(int $uid, PDO $db=null, ?int $now=null): array {
+function proWeeklyStreakCheckIn(int $uid, ?PDO $db=null, ?int $now=null): array {
     $db=$db?:getDBConnection(); ensureProWeeklyStreakSchema($db); $now=$now??time();
     $stamp=date('Y-m-d H:i:s',$now); $today=date('Y-m-d',$now); $db->beginTransaction();
     try {
@@ -194,7 +196,7 @@ function proWeeklyStreakCheckIn(int $uid, PDO $db=null, ?int $now=null): array {
     }
 }
 
-function proWeeklyStreakClaimBox(int $uid, PDO $db=null, ?int $now=null): array {
+function proWeeklyStreakClaimBox(int $uid, ?PDO $db=null, ?int $now=null): array {
     $db=$db?:getDBConnection(); ensureProWeeklyStreakSchema($db); $now=$now??time();
     $stamp=date('Y-m-d H:i:s',$now); $db->beginTransaction();
     try {
