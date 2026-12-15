@@ -87,6 +87,9 @@ function establishAuthenticatedSession($user, $remember = false)
     }
 }
 
+/**
+ * @return bool|null
+ */
 function ensureRememberMeSchema(?PDO $db = null)
 {
     // Restored schemas are managed separately from application requests.
@@ -97,7 +100,7 @@ function ensureRememberMeSchema(?PDO $db = null)
     static $schema_ready = false;
 
     if ($schema_ready) {
-        return;
+        return null;
     }
 
     $db = $db ?: getDBConnection();
@@ -112,7 +115,7 @@ function ensureRememberMeSchema(?PDO $db = null)
     $users_table_exists = ((int) ($table_stmt->fetch()['total'] ?? 0)) > 0;
 
     if (!$users_table_exists) {
-        return;
+        return null;
     }
 
     if (!rememberMeColumnsExist($db, ['remember_token_hash'])) {
@@ -124,8 +127,12 @@ function ensureRememberMeSchema(?PDO $db = null)
     }
 
     $schema_ready = true;
+    return null;
 }
 
+/**
+ * @return bool
+ */
 function rememberMeColumnsExist(?PDO $db = null, array $columns = ['remember_token_hash', 'remember_token_expires_at'])
 {
     $db = $db ?: getDBConnection();
@@ -178,7 +185,10 @@ function clearRememberMeCookie()
     unset($_COOKIE[REMEMBER_ME_COOKIE_NAME]);
 }
 
-/** @return void */
+/**
+ * @return void
+ * @param int|float|string|bool|null $user_id
+ */
 function clearRememberMeTokenForUser($user_id, ?PDO $db = null)
 {
     $user_id = (int) $user_id;
@@ -229,7 +239,10 @@ function clearRememberMeTokenByCookie(?PDO $db = null)
     clearRememberMeCookie();
 }
 
-/** @return bool */
+/**
+ * @return bool
+ * @param int|float|string|bool|null $user_id
+ */
 function issueRememberMeToken($user_id, ?PDO $db = null)
 {
     $user_id = (int) $user_id;
@@ -258,7 +271,10 @@ function issueRememberMeToken($user_id, ?PDO $db = null)
     return true;
 }
 
-/** @return bool */
+/**
+ * @return bool
+ * @param int|float|string|bool|null $user_id
+ */
 function refreshRememberMeTokenIfPresent($user_id, ?PDO $db = null)
 {
     $user_id = (int) $user_id;
@@ -291,7 +307,10 @@ function refreshRememberMeTokenIfPresent($user_id, ?PDO $db = null)
     return false;
 }
 
-/** @return bool */
+/**
+ * @return bool
+ * @param int|float|string|bool|null $user_id
+ */
 function touchAuthenticatedUserActivity($user_id, ?PDO $db = null)
 {
     $user_id = (int) $user_id;
@@ -514,7 +533,8 @@ function revokeRexSignerSessionsForLogout(PDO $db, int $user_id, int $preferred_
     $revoked_count = (int) $update->rowCount();
 
     $cancelled_count = 0;
-    if (function_exists('tableExists') && tableExists('rex_signer_approval_requests')) {
+    // The initial guard above already requires tableExists() and the sessions table.
+    if (tableExists('rex_signer_approval_requests')) {
         $cancel = $db->prepare("
             UPDATE rex_signer_approval_requests
             SET status = 'cancelled',

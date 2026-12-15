@@ -5,7 +5,7 @@
 function coinrexSupportedLocales()
 {
     $locales = defined('SUPPORTED_LOCALES') ? SUPPORTED_LOCALES : ['en'];
-    return is_array($locales) && !empty($locales) ? array_values($locales) : ['en'];
+    return array_values($locales);
 }
 
 function coinrexDefaultLocale()
@@ -90,6 +90,9 @@ function coinrexLocaleCookieOptions($expires)
     return ['expires' => (int) $expires, 'path' => '/', 'domain' => '', 'secure' => $secure, 'httponly' => true, 'samesite' => 'Lax'];
 }
 
+/**
+ * @return bool
+ */
 function coinrexUserLanguageColumnExists(?PDO $db = null)
 {
     $db = $db ?: getDBConnection();
@@ -98,6 +101,9 @@ function coinrexUserLanguageColumnExists(?PDO $db = null)
     return ((int) ($stmt->fetch()['total'] ?? 0)) > 0;
 }
 
+/**
+ * @return bool|null
+ */
 function ensureUserLanguageSchema(?PDO $db = null)
 {
     // Restored schemas are managed separately from application requests.
@@ -107,12 +113,12 @@ function ensureUserLanguageSchema(?PDO $db = null)
 
     static $schema_ready = false;
     if ($schema_ready) {
-        return;
+        return null;
     }
 
     $db = $db ?: getDBConnection();
     if (!function_exists('tableExists') || !tableExists('users')) {
-        return;
+        return null;
     }
 
     if (!coinrexUserLanguageColumnExists($db)) {
@@ -120,8 +126,12 @@ function ensureUserLanguageSchema(?PDO $db = null)
     }
 
     $schema_ready = true;
+    return null;
 }
 
+/**
+ * @return string
+ */
 function coinrexUserPreferredLocale(?PDO $db = null)
 {
     if (empty($_SESSION['user_id'])) {
@@ -179,7 +189,11 @@ function coinrexCurrentLocale()
     return $locale !== '' ? $locale : coinrexDefaultLocale();
 }
 
-/** @return bool */
+/**
+ * @return bool
+ * @param string|int|float|bool|\Stringable|null $locale
+ * @param int|float|string|bool|null $user_id
+ */
 function coinrexSetLocale($locale, $user_id = null, ?PDO $db = null)
 {
     $locale = coinrexNormalizeLocale($locale);

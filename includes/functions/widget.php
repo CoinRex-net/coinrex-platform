@@ -339,6 +339,10 @@ function coinrexWidgetEnforceRateLimit($bucket, $identifier, $limit, $window_sec
     }
 }
 
+/**
+ * @param string|int|float|bool|\Stringable|null $slug
+ * @return null|array
+ */
 function coinrexWidgetGetProjectRatingBySlug($slug, ?PDO $db = null)
 {
     $slug = coinrexWidgetNormalizeSlug($slug);

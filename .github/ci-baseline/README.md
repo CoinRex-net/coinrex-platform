@@ -25,7 +25,7 @@ the current branch's diagnostics. Fixes require reviewed removal or adjustment o
 stale records, rather than allowing unmatched entries silently.
 
 After safe cleanup, 1458 resolved PHPCS records have been removed. Current
-allowances are 650 PHPCS and 447 PHPStan occurrences. Remaining records were
+allowances are 649 PHPCS and 447 PHPStan occurrences. Remaining records were
 re-anchored through verified identical syntax nodes after behavior-preserving
 formatting; original main source hashes are retained where anchors changed.
 No diagnostic allowances or occurrence counts were added.

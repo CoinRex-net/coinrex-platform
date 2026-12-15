@@ -7,7 +7,12 @@ function engagementGetAnnouncementForLogin(int $uid, ?PDO $db = null): ?array
         return null;
     }
     $id = (int)($_SESSION['engagement_announcement_id'] ?? 0);
-    $sql = "SELECT n.* FROM engagement_announcements n JOIN users u ON u.id=? LEFT JOIN engagement_announcement_events e ON e.announcement_id=n.id AND e.user_id=u.id WHERE n.is_active=1 AND(n.starts_at IS NULL OR n.starts_at<=NOW())AND(n.ends_at IS NULL OR n.ends_at>=NOW())AND(n.audience='all' OR(n.audience='registered_after' AND u.created_at>=n.audience_after))AND e.dismissed_forever_at IS NULL";
+    $sql = (
+        'SELECT n.* FROM engagement_announcements n JOIN users u ON u.id=? LEFT JOIN engagement_announcement_'
+        . 'events e ON e.announcement_id=n.id AND e.user_id=u.id WHERE n.is_active=1 AND(n.starts_at IS NULL OR'
+        . ' n.starts_at<=NOW())AND(n.ends_at IS NULL OR n.ends_at>=NOW())AND(n.audience=\'all\' OR(n.audience=\'re'
+        . 'gistered_after\' AND u.created_at>=n.audience_after))AND e.dismissed_forever_at IS NULL'
+    );
     $p = [$uid];
     if ($id) {
         $sql .= ' AND n.id=? LIMIT 1';
@@ -22,7 +27,11 @@ function engagementGetAnnouncementForLogin(int $uid, ?PDO $db = null): ?array
     }
     $_SESSION['engagement_announcement_id'] = (int)$r['id'];
     if (empty($_SESSION['engagement_announcement_view_recorded'])) {
-        $db->prepare("INSERT INTO engagement_announcement_events(announcement_id,user_id,view_count,first_viewed_at,last_viewed_at)VALUES(?,?,1,NOW(),NOW()) ON DUPLICATE KEY UPDATE view_count=view_count+1,last_viewed_at=NOW()")->execute([(int)$r['id'],$uid]);
+        $db->prepare((
+            'INSERT INTO engagement_announcement_events(announcement_id,user_id,view_count,first_viewed_at,last_v'
+            . 'iewed_at)VALUES(?,?,1,NOW(),NOW()) ON DUPLICATE KEY UPDATE view_count=view_count+1,last_viewed_at=NO'
+            . 'W()'
+        ))->execute([(int)$r['id'],$uid]);
         $_SESSION['engagement_announcement_view_recorded'] = 1;
     }return$r;
 }
@@ -34,7 +43,10 @@ function engagementDismissAnnouncement(int $uid, int $id, bool $forever, ?PDO $d
     $_SESSION['engagement_announcement_closed'] = 1;
     if ($forever) {
         $db = $db ?: getDBConnection();
-        $db->prepare("INSERT INTO engagement_announcement_events(announcement_id,user_id,dismissed_forever_at)VALUES(?,?,NOW()) ON DUPLICATE KEY UPDATE dismissed_forever_at=NOW()")->execute([$id,$uid]);
+        $db->prepare((
+            'INSERT INTO engagement_announcement_events(announcement_id,user_id,dismissed_forever_at)VALUES(?,?,N'
+            . 'OW()) ON DUPLICATE KEY UPDATE dismissed_forever_at=NOW()'
+        ))->execute([$id,$uid]);
     }
 }
 function engagementDashboardState(int $uid, ?PDO $db = null): array
@@ -72,7 +84,11 @@ function engagementSchemaAvailable(?PDO $db = null, bool $refresh = false): bool
         return $results[$key];
     }
     try {
-        $q = $db->prepare("SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA=? AND TABLE_NAME IN ('social_gate_campaigns','social_gate_assignments','social_gate_evidence','engagement_announcements','engagement_announcement_events')");
+        $q = $db->prepare((
+            'SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA=? AND TABLE_NAME IN (\'social_gate_'
+            . 'campaigns\',\'social_gate_assignments\',\'social_gate_evidence\',\'engagement_announcements\',\'engagement_a'
+            . 'nnouncement_events\')'
+        ));
         $q->execute([DB_NAME]);
         return $results[$key] = ((int)$q->fetchColumn() === 5);
     } catch (Throwable $e) {
@@ -134,7 +150,11 @@ function engagementGetUserAssignment(int $uid, ?PDO $db = null): ?array
     if ($uid < 1 || !engagementSchemaAvailable($db)) {
         return null;
     }
-    $q = $db->prepare("SELECT a.*,c.name campaign_name,c.platform,c.modal_title,c.modal_message,c.cta_label,c.cta_url,c.max_strikes,c.is_active campaign_active FROM social_gate_assignments a JOIN social_gate_campaigns c ON c.id=a.campaign_id WHERE a.user_id=? ORDER BY a.id DESC LIMIT 1");
+    $q = $db->prepare((
+        'SELECT a.*,c.name campaign_name,c.platform,c.modal_title,c.modal_message,c.cta_label,c.cta_url,c.max'
+        . '_strikes,c.is_active campaign_active FROM social_gate_assignments a JOIN social_gate_campaigns c ON '
+        . 'c.id=a.campaign_id WHERE a.user_id=? ORDER BY a.id DESC LIMIT 1'
+    ));
     $q->execute([$uid]);
     $r = $q->fetch();
     if (!$r) {

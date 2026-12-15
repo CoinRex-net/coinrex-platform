@@ -10,7 +10,13 @@ try {
         http_response_code(403);
         throw new RuntimeException('Invalid CSRF token.');
     }
-    $result = engagementSubmitEvidence((int)$_SESSION['user_id'], (int)($_POST['assignment_id'] ?? 0), (string)($_POST['handle'] ?? ''), (string)($_POST['profile_url'] ?? ''), $_FILES['screenshot'] ?? []);
+    $result = engagementSubmitEvidence(
+        (int)$_SESSION['user_id'],
+        (int)($_POST['assignment_id'] ?? 0),
+        (string)($_POST['handle'] ?? ''),
+        (string)($_POST['profile_url'] ?? ''),
+        $_FILES['screenshot'] ?? []
+    );
     echo json_encode(['success' => true] + $result);
 } catch (Throwable $e) {
     if (http_response_code() < 400) {

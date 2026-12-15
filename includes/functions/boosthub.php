@@ -16,6 +16,9 @@ function boostHubBuildTaskFingerprint(array $task_row): string
     return 'fallback:' . md5($title . '|' . $category . '|' . $task_link);
 }
 
+/**
+ * @param int|float|string|bool|null $user_id
+ */
 function boostHubGetTaskCycleState($user_id, ?PDO $db = null): array
 {
     $db = $db ?: getDBConnection();
@@ -68,6 +71,9 @@ function boostHubGetTaskCycleState($user_id, ?PDO $db = null): array
     ];
 }
 
+/**
+ * @param int|float|string|bool|null $user_id
+ */
 function boostHubGetAssignableTasks($user_id, ?PDO $db = null, int $current_task_id = 0): array
 {
     $db = $db ?: getDBConnection();
@@ -113,6 +119,9 @@ function boostHubGetAssignableTasks($user_id, ?PDO $db = null, int $current_task
     return $tasks;
 }
 
+/**
+ * @param int|float|string|bool|null $user_id
+ */
 function boostHubSelectAssignableTask($user_id, ?PDO $db = null, int $current_task_id = 0): ?array
 {
     $tasks = boostHubGetAssignableTasks((int) $user_id, $db, $current_task_id);
@@ -137,6 +146,10 @@ function boostHubSelectAssignableTask($user_id, ?PDO $db = null, int $current_ta
     return $tasks[0] ?? null;
 }
 
+/**
+ * @param int|float|string|bool|null $task_id
+ * @param int|float|string|bool|null $user_id
+ */
 function skipBoostHubTask($user_id, $task_id, ?PDO $db = null): array
 {
     $db = $db ?: getDBConnection();
@@ -250,7 +263,10 @@ function boostHubCooldownFromActivities(array $activities, ?int $now = null): ar
     return ['unlock_at' => null, 'countdown_seconds' => 0, 'anchor_at' => null];
 }
 
-/** @return array */
+/**
+ * @return array
+ * @param int|float|string|bool|null $user_id
+ */
 function getBoostHubStateForUser($user_id, ?PDO $db = null)
 {
     $db = $db ?: getDBConnection();
@@ -459,6 +475,10 @@ function getBoostHubStateForUser($user_id, ?PDO $db = null)
 /**
  * Check if the user has already submitted the same evidence text
  * for the same task category (anti-abuse filter).
+ * @param string|int|float|bool|\Stringable|null $evidence_text
+ * @param string|int|float|bool|\Stringable|null $task_category
+ * @param int|float|string|bool|null $user_id
+ * @return bool
  */
 function boostHubCheckDuplicateEvidence($user_id, $task_category, $evidence_text, ?PDO $db = null)
 {

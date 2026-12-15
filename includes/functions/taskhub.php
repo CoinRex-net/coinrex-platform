@@ -74,7 +74,10 @@ function shuffleQuizChoices(array $quiz, string $seed = ''): array
     return $shuffled;
 }
 
-/** @return array */
+/**
+ * @return array
+ * @param string|int|float|bool|\Stringable|null $task_key
+ */
 function getTaskHubMissionTaskDefinitionByKey($task_key, ?PDO $db = null)
 {
     // DEPRECATED: Use taskHubGetQuizByTaskKey() instead.
@@ -90,6 +93,7 @@ function getTaskHubMissionTaskDefinitionByKey($task_key, ?PDO $db = null)
 /**
  * Returns day titles for the 10-day mission.
  * Generates dynamic titles based on the first non-checkin task in each day.
+ * @return array
  */
 function getTaskHubDayTitles(?PDO $db = null)
 {
@@ -124,7 +128,7 @@ function getTaskHubDayTitles(?PDO $db = null)
     }
     // Ensure all days 1-10 have a title (fallback for days with no active tasks)
     for ($day = 1; $day <= TASKHUB_TOTAL_DAYS; $day++) {
-        if (!isset($titles[$day]) || $titles[$day] === '') {
+        if (!isset($titles[$day])) {
             $titles[$day] = 'Day ' . $day;
         }
     }
@@ -147,6 +151,10 @@ function getTaskHubNextResetTimestamp($timestamp = null)
     return $base;
 }
 
+/**
+ * @param int|float|string|bool|null $user_id
+ * @return float
+ */
 function getTaskHubCurrentPhase1Earnings($user_id, ?PDO $db = null)
 {
     $db = $db ?: getDBConnection();
@@ -181,6 +189,10 @@ function taskHubFormatDuration($seconds)
     return implode(' ', $parts);
 }
 
+/**
+ * @param int|float|string|bool|null $user_id
+ * @return float
+ */
 function getTaskHubRewardAmountForTask($user_id, array $task_row, array $log_row = [], ?PDO $db = null)
 {
     $db = $db ?: getDBConnection();
@@ -208,7 +220,7 @@ function getTaskHubRewardAmountForTask($user_id, array $task_row, array $log_row
             $available_ts = strtotime((string) $log_row['task_available_at']);
             $current_ts = time();
             // If current time is after the server reset window from available time, penalize to 1 $REX
-            if ($available_ts > 0 && $current_ts > 0 && $current_ts > getTaskHubNextResetTimestamp($available_ts)) {
+            if ($available_ts > 0 && $current_ts > getTaskHubNextResetTimestamp($available_ts)) {
                 $reward = 1.0;
             }
         }
@@ -407,6 +419,9 @@ function taskHubUrlHostIsPrivateNetwork(string $host): bool
     return $host === 'localhost' || $host === '::1';
 }
 
+/**
+ * @return array
+ */
 function getTaskHubTaskRows(?PDO $db = null)
 {
     $db = $db ?: getDBConnection();
@@ -423,6 +438,9 @@ function getTaskHubTaskRows(?PDO $db = null)
     }));
 }
 
+/**
+ * @return array
+ */
 function getTaskHubTasksByDay(?PDO $db = null)
 {
     $tasks_by_day = [];
@@ -437,6 +455,12 @@ function getTaskHubTasksByDay(?PDO $db = null)
     return $tasks_by_day;
 }
 
+/**
+ * @param int|float|string|bool|null $mission_day
+ * @param int|float|string|bool|null $task_id
+ * @param int|float|string|bool|null $user_id
+ * @return array|null
+ */
 function getTaskHubLatestLog($user_id, $task_id, $mission_day, ?PDO $db = null)
 {
     $db = $db ?: getDBConnection();
@@ -453,7 +477,12 @@ function getTaskHubLatestLog($user_id, $task_id, $mission_day, ?PDO $db = null)
     return $stmt->fetch() ?: null;
 }
 
-/** @return int */
+/**
+ * @return int
+ * @param string|int|float|bool|\Stringable|null $status
+ * @param int|float|string|bool|null $task_id
+ * @param int|float|string|bool|null $user_id
+ */
 function taskHubInsertLog($user_id, $task_id, $status, array $extra = [], ?PDO $db = null)
 {
     $db = $db ?: getDBConnection();
@@ -480,6 +509,10 @@ function taskHubInsertLog($user_id, $task_id, $status, array $extra = [], ?PDO $
     return (int) $db->lastInsertId();
 }
 
+/**
+ * @param int|float|string|bool|null $log_id
+ * @return bool
+ */
 function taskHubUpdateLog($log_id, array $fields, ?PDO $db = null)
 {
     $db = $db ?: getDBConnection();
@@ -516,6 +549,10 @@ function taskHubUpdateLog($log_id, array $fields, ?PDO $db = null)
     return $stmt->execute($params);
 }
 
+/**
+ * @param int|float|string|bool|null $user_id
+ * @return array|null
+ */
 function taskHubSelectRandomBoostTask($user_id, ?PDO $db = null)
 {
     $db = $db ?: getDBConnection();
@@ -535,7 +572,12 @@ function taskHubSelectRandomBoostTask($user_id, ?PDO $db = null)
     return $task;
 }
 
-/** @return void */
+/**
+ * @return void
+ * @param string|int|float|bool|\Stringable|null $day_available_at
+ * @param int|float|string|bool|null $mission_day
+ * @param int|float|string|bool|null $user_id
+ */
 function taskHubCreatePendingDayTasks($user_id, $mission_day, $day_available_at, ?PDO $db = null)
 {
     $db = $db ?: getDBConnection();
@@ -568,7 +610,12 @@ function taskHubCreatePendingDayTasks($user_id, $mission_day, $day_available_at,
     }
 }
 
-/** @return void */
+/**
+ * @return void
+ * @param string|int|float|bool|\Stringable|null $checkin_completed_at
+ * @param int|float|string|bool|null $mission_day
+ * @param int|float|string|bool|null $user_id
+ */
 function taskHubCreateFollowupTasksAfterCheckIn($user_id, $mission_day, $checkin_completed_at, ?PDO $db = null)
 {
     $db = $db ?: getDBConnection();
@@ -633,7 +680,11 @@ function taskHubCreateFollowupTasksAfterCheckIn($user_id, $mission_day, $checkin
     }
 }
 
-/** @return array */
+/**
+ * @return array
+ * @param int|float|string|bool|null $mission_day
+ * @param int|float|string|bool|null $user_id
+ */
 function taskHubGetDayCompletionInfo($user_id, $mission_day, ?PDO $db = null)
 {
     $db = $db ?: getDBConnection();
@@ -714,6 +765,11 @@ function taskHubGetDayDeadlineTimestamp(array $day_completion): int
     return (int) getTaskHubNextResetTimestamp($started_at_ts);
 }
 
+/**
+ * @param int|float|string|bool|null $mission_day
+ * @param int|float|string|bool|null $timestamp
+ * @param int|float|string|bool|null $user_id
+ */
 function taskHubDayIsMissed($user_id, $mission_day, ?PDO $db = null, $timestamp = null): bool
 {
     $db = $db ?: getDBConnection();
@@ -732,7 +788,10 @@ function taskHubDayIsMissed($user_id, $mission_day, ?PDO $db = null, $timestamp 
     return $now_ts > $deadline_ts;
 }
 
-/** @return bool */
+/**
+ * @return bool
+ * @param int|float|string|bool|null $user_id
+ */
 function taskHubHasMissedDays($user_id, ?PDO $db = null)
 {
     $db = $db ?: getDBConnection();
@@ -744,6 +803,10 @@ function taskHubHasMissedDays($user_id, ?PDO $db = null)
     return false;
 }
 
+/**
+ * @param int|float|string|bool|null $up_to_day
+ * @param int|float|string|bool|null $user_id
+ */
 function taskHubGetLatestMissedDay($user_id, ?PDO $db = null, $up_to_day = null): int
 {
     $db = $db ?: getDBConnection();
@@ -761,6 +824,10 @@ function taskHubGetLatestMissedDay($user_id, ?PDO $db = null, $up_to_day = null)
     return $last_missed_day;
 }
 
+/**
+ * @param int|float|string|bool|null $mission_day
+ * @param int|float|string|bool|null $user_id
+ */
 function taskHubGetCheckinRewardForMissionDay($user_id, $mission_day, ?PDO $db = null): float
 {
     $db = $db ?: getDBConnection();
@@ -774,6 +841,9 @@ function taskHubGetCheckinRewardForMissionDay($user_id, $mission_day, ?PDO $db =
     return (float) $mission_day;
 }
 
+/**
+ * @param int|float|string|bool|null $user_id
+ */
 function taskHubGetMissedDayCount($user_id, ?PDO $db = null): int
 {
     $db = $db ?: getDBConnection();
@@ -788,6 +858,9 @@ function taskHubGetMissedDayCount($user_id, ?PDO $db = null): int
     return $missed_days;
 }
 
+/**
+ * @param int|float|string|bool|null $user_id
+ */
 function taskHubGetMysteryBoxReward($user_id, ?PDO $db = null): float
 {
     $db = $db ?: getDBConnection();
@@ -795,6 +868,9 @@ function taskHubGetMysteryBoxReward($user_id, ?PDO $db = null): float
     return (float) max(10, (float) TASKHUB_MYSTERY_BOX_PERFECT_REWARD - ($missed_days * 5));
 }
 
+/**
+ * @param int|float|string|bool|null $user_id
+ */
 function taskHubGetStreakWarningState($user_id, ?PDO $db = null): array
 {
     $db = $db ?: getDBConnection();
@@ -846,6 +922,7 @@ function taskHubGetStreakWarningState($user_id, ?PDO $db = null): array
  * Counts how many consecutive days (starting from day 1) the user has
  * completed all tasks within the same server reset window.
  * Breaks at the first incomplete day or missed day.
+ * @param int|float|string|bool|null $user_id
  */
 function taskHubGetConsecutiveCheckinStreak($user_id, ?PDO $db = null): int
 {
@@ -877,6 +954,7 @@ function taskHubGetConsecutiveCheckinStreak($user_id, ?PDO $db = null): int
  * Queries reward_ledger for completed check-in task rewards.
  * Uses reference_id LIKE 'taskhub:%checkin%' pattern since reward_ledger
  * stores task keys in the reference_id field (e.g. 'taskhub:day1_checkin').
+ * @param int|float|string|bool|null $user_id
  */
 function taskHubGetTotalCheckinEarned($user_id, ?PDO $db = null): float
 {
@@ -908,7 +986,10 @@ function taskHubDayHasBoostGatewayTask(array $day_tasks): bool
     return false;
 }
 
-/** @return bool */
+/**
+ * @return bool
+ * @param int|float|string|bool|null $user_id
+ */
 function taskHubMissionCompleted($user_id, ?PDO $db = null)
 {
     $db = $db ?: getDBConnection();
@@ -930,6 +1011,10 @@ function taskHubDayHasScheduledUnlocks(array $day_completion)
     return false;
 }
 
+/**
+ * @param int|float|string|bool|null $user_id
+ * @return array|null
+ */
 function syncTaskHubDayProgress($user_id, ?PDO $db = null)
 {
     $db = $db ?: getDBConnection();
@@ -943,7 +1028,7 @@ function syncTaskHubDayProgress($user_id, ?PDO $db = null)
     $current_day = max(1, min(TASKHUB_TOTAL_DAYS, (int) ($user['current_day'] ?? 1)));
     taskHubCreatePendingDayTasks((int) $user_id, $current_day, date('Y-m-d H:i:s'), $db);
 
-    while ($current_day <= TASKHUB_TOTAL_DAYS) {
+    for ($days_remaining = TASKHUB_TOTAL_DAYS - $current_day + 1; $days_remaining > 0; $days_remaining--) {
         $completion = taskHubGetDayCompletionInfo((int) $user_id, $current_day, $db);
         if (empty($completion['all_completed'])) {
             break;
@@ -975,7 +1060,10 @@ function syncTaskHubDayProgress($user_id, ?PDO $db = null)
     return getUserById((int) $user_id);
 }
 
-/** @return array */
+/**
+ * @return array
+ * @param int|float|string|bool|null $user_id
+ */
 function getTaskHubState($user_id, ?PDO $db = null)
 {
     $db = $db ?: getDBConnection();
@@ -1287,7 +1375,7 @@ function getTaskHubState($user_id, ?PDO $db = null)
             'countdown_seconds' => $day_countdown,
             'tasks' => $day_task_payload,
             'completed_tasks' => count(array_filter($day_task_payload, static function ($task) {
-                return ($task['status'] ?? '') === 'completed';
+                return $task['status'] === 'completed';
             })),
             'total_tasks' => count($day_task_payload),
             'is_current' => $day === $current_day,
@@ -1295,13 +1383,13 @@ function getTaskHubState($user_id, ?PDO $db = null)
         ];
 
         $overall_completed_tasks += count(array_filter($day_task_payload, static function ($task) use ($day, $current_day) {
-            return $day <= $current_day && ($task['status'] ?? '') === 'completed';
+            return $day <= $current_day && $task['status'] === 'completed';
         }));
         $overall_total_tasks += count($day_task_payload);
     }
 
     $current_day_completed_tasks = count(array_filter($tasks_payload, static function ($task) {
-        return ($task['status'] ?? '') === 'completed';
+        return $task['status'] === 'completed';
     }));
     $current_day_total_tasks = count($tasks_payload);
     $current_day_progress_percent = $current_day_total_tasks > 0
@@ -1311,7 +1399,7 @@ function getTaskHubState($user_id, ?PDO $db = null)
         ? (int) round(($overall_completed_tasks / $overall_total_tasks) * 100)
         : 0;
     $completed_days = count(array_filter($days_payload, static function ($day) {
-        return ($day['status'] ?? '') === 'completed';
+        return $day['status'] === 'completed';
     }));
 
     // ============================================================
@@ -1346,7 +1434,7 @@ function getTaskHubState($user_id, ?PDO $db = null)
         'next_day' => min(TASKHUB_TOTAL_DAYS, $current_day + 1),
         'next_day_preview' => $next_day_preview,
         'completed_tasks' => count(array_filter($tasks_payload, static function ($task) {
-            return ($task['status'] ?? '') === 'completed';
+            return $task['status'] === 'completed';
         })),
         'total_tasks' => count($tasks_payload),
         'current_day_progress_percent' => $current_day_progress_percent,
@@ -1376,6 +1464,10 @@ function getTaskHubState($user_id, ?PDO $db = null)
     ];
 }
 
+/**
+ * @param int|float|string|bool|null $user_id
+ * @return array
+ */
 function taskHubCompleteInstantTask($user_id, array $task_row, array $log_row, array $payload = [], ?PDO $db = null)
 {
     $db = $db ?: getDBConnection();
@@ -1469,6 +1561,7 @@ function taskHubCompleteInstantTask($user_id, array $task_row, array $log_row, a
  * Returns success only if ALL answers so far are correct.
  * NOTE: Must shuffle quiz choices the same way as getTaskHubState() so
  * the answer indices match what the frontend received.
+ * @param int|float|string|bool|null $user_id
  */
 function taskHubValidateSingleQuizAnswer($user_id, array $task_row, array $log_row, array $answers, ?PDO $db = null): bool
 {
@@ -1505,6 +1598,10 @@ function taskHubValidateSingleQuizAnswer($user_id, array $task_row, array $log_r
     return true;
 }
 
+/**
+ * @param int|float|string|bool|null $user_id
+ * @return array
+ */
 function taskHubSubmitQuizTask($user_id, array $task_row, array $log_row, array $answers, ?PDO $db = null)
 {
     $db = $db ?: getDBConnection();
@@ -1584,7 +1681,10 @@ class QuizFailedException extends RuntimeException
     }
 }
 
-/** @return array */
+/**
+ * @return array
+ * @param int|float|string|bool|null $user_id
+ */
 function taskHubSubmitManualTask($user_id, array $task_row, array $log_row, array $payload = [], ?PDO $db = null)
 {
     $db = $db ?: getDBConnection();
@@ -1623,7 +1723,7 @@ function taskHubSubmitManualTask($user_id, array $task_row, array $log_row, arra
             'medium' => ['medium.com'],
             'reddit' => ['reddit.com'],
         ];
-        $allowed_hosts = $domain_map[$platform] ?? [];
+        $allowed_hosts = $domain_map[$platform];
         $host_ok = false;
         foreach ($allowed_hosts as $allowed_host) {
             if ($host === $allowed_host || substr($host, -strlen('.' . $allowed_host)) === '.' . $allowed_host) {
@@ -1658,6 +1758,11 @@ function taskHubSubmitManualTask($user_id, array $task_row, array $log_row, arra
     return ['submitted' => true];
 }
 
+/**
+ * @param string|int|float|bool|\Stringable|null $task_key
+ * @param int|float|string|bool|null $user_id
+ * @return array
+ */
 function submitTaskHubTask($user_id, $task_key, array $payload = [], ?PDO $db = null)
 {
     $db = $db ?: getDBConnection();
@@ -1760,6 +1865,7 @@ function submitTaskHubTask($user_id, $task_key, array $payload = [], ?PDO $db = 
 
 /**
  * Ensures the taskhub_learning_sessions table exists.
+ * @return bool|null
  */
 function ensureTaskHubLearningSessionsSchema(?PDO $db = null)
 {
@@ -1796,6 +1902,7 @@ function ensureTaskHubLearningSessionsSchema(?PDO $db = null)
             KEY idx_learning_sessions_heartbeat (last_heartbeat)
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
     ");
+    return null;
 }
 
 /**
@@ -1883,7 +1990,11 @@ function taskHubReportInterruption(string $session_token, string $reason = 'tab_
 }
 
 
-/** @return array */
+/**
+ * @return array
+ * @param int|float|string|bool|null $approve
+ * @param int|float|string|bool|null $log_id
+ */
 function reviewTaskHubSubmission($log_id, $approve, ?PDO $db = null, array $options = [])
 {
     $db = $db ?: getDBConnection();
@@ -2023,6 +2134,9 @@ function reviewTaskHubSubmission($log_id, $approve, ?PDO $db = null, array $opti
 }
 
 
+/**
+ * @return bool|null
+ */
 function ensureTaskHubRejectionSchema(?PDO $db = null)
 {
     // Restored schemas are managed separately from application requests.
@@ -2032,7 +2146,7 @@ function ensureTaskHubRejectionSchema(?PDO $db = null)
 
     static $schema_ready = false;
     if ($schema_ready) {
-        return;
+        return null;
     }
     $db = $db ?: getDBConnection();
     if (!tableHasColumn('user_task_logs', 'rejection_count')) {
@@ -2045,8 +2159,13 @@ function ensureTaskHubRejectionSchema(?PDO $db = null)
         }
     }
     $schema_ready = true;
+    return null;
 }
 
+/**
+ * @param int|float|string|bool|null $user_id
+ * @return float|int
+ */
 function taskHubReverseTaskHubRewards($user_id, ?PDO $db = null)
 {
     $db = $db ?: getDBConnection();
@@ -2067,7 +2186,10 @@ function taskHubReverseTaskHubRewards($user_id, ?PDO $db = null)
     return $total_reversed;
 }
 
-/** @return void */
+/**
+ * @return void
+ * @param int|float|string|bool|null $user_id
+ */
 function taskHubResetUserToDay1($user_id, ?PDO $db = null)
 {
     $db = $db ?: getDBConnection();

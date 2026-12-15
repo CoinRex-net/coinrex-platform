@@ -31,7 +31,7 @@ function coinrexMetricsRows(PDO $db, string $sql, array $params = []): array
         $stmt = $db->prepare($sql);
         $stmt->execute($params);
         $rows = $stmt->fetchAll();
-        return is_array($rows) ? $rows : [];
+        return $rows;
     } catch (Throwable $e) {
         error_log('CoinRex metrics rows failed: ' . $e->getMessage());
         return [];
@@ -211,6 +211,9 @@ function createInvestorMetricShareToken(string $label, int $admin_id = 0, ?PDO $
     return ['success' => false, 'message' => 'Could not generate a unique token.'];
 }
 
+/**
+ * @param string|int|float|bool|\Stringable|null $token
+ */
 function validateInvestorMetricShareToken($token, ?PDO $db = null): ?array
 {
     $token = coinrexNormalizeInvestorMetricToken($token);
@@ -302,6 +305,10 @@ function coinrexMetricsNormalizeSource($source): string
     return $source !== '' ? substr($source, 0, 30) : 'web';
 }
 
+/**
+ * @param string|int|float|bool|\Stringable|null $source
+ * @param int|float|string|bool|null $user_id
+ */
 function recordUserActivity($user_id, $source = 'web', ?PDO $db = null): bool
 {
     $user_id = (int) $user_id;
@@ -330,6 +337,10 @@ function recordUserActivity($user_id, $source = 'web', ?PDO $db = null): bool
     }
 }
 
+/**
+ * @param string|int|float|bool|\Stringable|null $source
+ * @param int|float|string|bool|null $user_id
+ */
 function recordUserSessionHeartbeat($user_id, $source = 'web', ?PDO $db = null): bool
 {
     $user_id = (int) $user_id;
@@ -366,6 +377,10 @@ function recordUserSessionHeartbeat($user_id, $source = 'web', ?PDO $db = null):
     }
 }
 
+/**
+ * @param string|int|float|bool|\Stringable|null $source
+ * @param int|float|string|bool|null $user_id
+ */
 function recordAuthenticatedUserMetrics($user_id, $source = 'web', ?PDO $db = null): bool
 {
     $user_id = (int) $user_id;

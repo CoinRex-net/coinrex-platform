@@ -1,5 +1,5 @@
 <?php
-$weekly_state = (array) $pro_weekly_streak_state;
+$weekly_state = (array) ($pro_weekly_streak_state ?? []);
 $weekly_completed = array_map('intval', (array) ($weekly_state['completed_days'] ?? []));
 $weekly_status = (string) ($weekly_state['status'] ?? 'ready');
 $weekly_can_checkin = !empty($weekly_state['can_checkin']);
@@ -39,7 +39,8 @@ $weekly_box_pending = !empty($weekly_state['box_pending']);
  <footer class="pro-weekly__footer">
   <div class="pro-weekly__next">
    <span><?php echo $weekly_box_pending ? 'Reward unlocked' : ($weekly_status === 'waiting_reset' ? 'Next cycle' : 'Next reward'); ?></span>
-   <strong id="proWeeklyNextReward"><?php echo $weekly_box_pending ? '10-20 $REX box' : ($weekly_status === 'waiting_reset' ? 'After reset' : '+' . (int)($weekly_state['today_reward'] ?? 1) . ' $REX'); ?></strong>
+   <strong id="proWeeklyNextReward"><?php echo
+        $weekly_box_pending ? '10-20 $REX box' : ($weekly_status === 'waiting_reset' ? 'After reset' : '+' . (int)($weekly_state['today_reward'] ?? 1) . ' $REX'); ?></strong>
    <small id="proWeeklyCountdown" data-reset-at="<?php echo htmlspecialchars((string)($weekly_state['next_reset_at'] ?? ''), ENT_QUOTES, 'UTF-8'); ?>"></small>
   </div>
   <div class="pro-weekly__actions">

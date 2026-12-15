@@ -234,13 +234,8 @@ if (!defined('COINREX_SKIP_SESSION_INIT') && session_status() === PHP_SESSION_NO
         $session_file = rtrim((string) session_save_path(), "\\/") . DIRECTORY_SEPARATOR . 'sess_' . $incoming_session_id;
         if (
             !is_file($session_file)
-            || (
-                is_file($session_file)
-                && (
-                    !is_readable($session_file)
-                    || !is_writable($session_file)
-                )
-            )
+            || !is_readable($session_file)
+            || !is_writable($session_file)
         ) {
             session_id(bin2hex(random_bytes(16)));
         }
@@ -321,7 +316,7 @@ if ($rexlink_node_api_base_url === '') {
     $rexlink_node_host = (string) (parse_url(BASE_URL, PHP_URL_HOST) ?: preg_replace('/:\\d+$/', '', $host));
     $rexlink_node_api_base_url = $rexlink_node_scheme . '://' . $rexlink_node_host . ':' . $rexlink_node_api_port;
 }
-$rexlink_node_api_base_url = $rexlink_node_api_base_url !== '' ? rtrim($rexlink_node_api_base_url, '/') : '';
+$rexlink_node_api_base_url = rtrim($rexlink_node_api_base_url, '/');
 define('REXLINK_NODE_API_BASE_URL', $rexlink_node_api_base_url);
 define('REXLINK_AUTH_BRIDGE_URL', BASE_URL . '/auth/rexlink_bridge.php');
 define('ASSETS_URL', BASE_URL . '/assets');

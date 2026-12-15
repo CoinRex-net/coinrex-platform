@@ -105,6 +105,11 @@ function formatLeaderboardScore(string $metric, $score): string
     return number_format((int) round($score));
 }
 
+/**
+ * @param int|float|string|bool|null $limit
+ * @param string|int|float|bool|\Stringable|null $metric
+ * @param string|int|float|bool|\Stringable|null $period
+ */
 function getLeaderboardEntries($metric = 'valid_referrals', $period = 'today', $limit = 10, ?PDO $db = null): array
 {
     $db = $db ?: getDBConnection();

@@ -193,7 +193,11 @@ function boostHubCampaignList(?PDO $db = null, bool $selectable = false): array
         return [];
     }
     $where = $selectable ? 'WHERE c.status <> \'completed\'' : '';
-    $sql = 'SELECT c.*,COUNT(DISTINCT t.id) task_count,COUNT(DISTINCT CASE WHEN l.status=\'completed\' THEN l.user_id END) approved_participants FROM boosthub_campaigns c LEFT JOIN mini_tasks t ON t.campaign_id=c.id AND t.task_group=\'boosthub\' LEFT JOIN user_task_logs l ON l.task_id=t.id ' . $where . ' GROUP BY c.id ORDER BY c.created_at DESC';
+    $sql = (
+        'SELECT c.*,COUNT(DISTINCT t.id) task_count,COUNT(DISTINCT CASE WHEN l.status=\'completed\' THEN l.user'
+        . '_id END) approved_participants FROM boosthub_campaigns c LEFT JOIN mini_tasks t ON t.campaign_id=c.i'
+        . 'd AND t.task_group=\'boosthub\' LEFT JOIN user_task_logs l ON l.task_id=t.id '
+    ) . $where . ' GROUP BY c.id ORDER BY c.created_at DESC';
     return $db->query($sql)->fetchAll();
 }
 

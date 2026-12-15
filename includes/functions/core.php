@@ -488,6 +488,7 @@ function completeMiniTask($user_id, $task_id, array $payload = [], ?PDO $db = nu
     }
 
     // BoostHub is available to all account levels
+    $boosthub_proof_data = null;
     if ((string) ($task['task_group'] ?? 'legacy') === 'boosthub') {
         enforceUserModuleAccess($user, 'boosthub');
 
@@ -621,7 +622,7 @@ function completeMiniTask($user_id, $task_id, array $payload = [], ?PDO $db = nu
             $was_returned_for_correction = (string) ($pending_assignment['status'] ?? '') === 'failed';
             taskHubUpdateLog((int) ($pending_assignment['id'] ?? 0), [
                 'status' => 'submitted',
-                'proof_data' => $boosthub_proof_data !== '' ? $boosthub_proof_data : null,
+                'proof_data' => $boosthub_proof_data,
                 'metadata' => [
                     'submitted_at' => date('Y-m-d H:i:s'),
                     'review_outcome' => 'pending',
@@ -697,7 +698,7 @@ function calculateRejectionRatio($rejected_count, $total_count)
 /**
  * Get the approval lane label for a user or level state.
  *
- * @param array $user_or_level_state User record or level state array.
+ * @param array|int|float|string|bool|null $user_or_level_state User record, level state or user ID.
  * @return string The approval lane label.
  */
 function getApprovalLaneLabel($user_or_level_state)

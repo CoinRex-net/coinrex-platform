@@ -5,6 +5,7 @@
  *
  * Eligibility is based on a continuously maintained token threshold. No
  * average balance or fiat conversion is used anywhere in this flow.
+ * @return bool|null
  */
 
 function reviewEligibilityMonitoringEnsureSchema(?PDO $db = null)
@@ -16,7 +17,7 @@ function reviewEligibilityMonitoringEnsureSchema(?PDO $db = null)
 
     static $ready = false;
     if ($ready) {
-        return;
+        return null;
     }
     $db = $db ?: getDBConnection();
 
@@ -79,6 +80,7 @@ function reviewEligibilityMonitoringEnsureSchema(?PDO $db = null)
         $db->exec("ALTER TABLE reviews ADD COLUMN eligibility_monitoring_session_id BIGINT UNSIGNED NULL AFTER eligibility_check_id");
     }
     $ready = true;
+    return null;
 }
 
 function reviewEligibilityMonitoringDigits($value)
@@ -431,7 +433,7 @@ function reviewEligibilityMonitoringFormatDuration($minutes)
         return '24 hours';
     }
     if ($minutes % 1440 === 0) {
-        return ($minutes / 1440) . ' day' . ($minutes === 1440 ? '' : 's');
+        return ($minutes / 1440) . ' days';
     }
     if ($minutes % 60 === 0) {
         return ($minutes / 60) . ' hour' . ($minutes === 60 ? '' : 's');

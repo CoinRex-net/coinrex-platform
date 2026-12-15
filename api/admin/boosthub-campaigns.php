@@ -100,7 +100,29 @@ function boostHubCampaignAdminSave(PDO $db, array $admin): void
     $popupTitle = trim((string) ($_POST['landing_popup_title'] ?? ''));
     $popupMessage = trim((string) ($_POST['landing_popup_message'] ?? ''));
     $popupCtaLabel = trim((string) ($_POST['landing_popup_cta_label'] ?? ''));
-    boostHubCampaignAdminPersist($db, $admin, $id, compact('name', 'project', 'website', 'logo', 'cover', 'start', 'end', 'max', 'status', 'popupEnabled', 'popupVersion', 'popupTitle', 'popupMessage', 'popupCtaLabel', 'popupCtaUrl', 'popupBanner'));
+    boostHubCampaignAdminPersist(
+        $db,
+        $admin,
+        $id,
+        compact(
+            'name',
+            'project',
+            'website',
+            'logo',
+            'cover',
+            'start',
+            'end',
+            'max',
+            'status',
+            'popupEnabled',
+            'popupVersion',
+            'popupTitle',
+            'popupMessage',
+            'popupCtaLabel',
+            'popupCtaUrl',
+            'popupBanner'
+        )
+    );
 }
 
 function boostHubCampaignAdminDateTime(string $value): string

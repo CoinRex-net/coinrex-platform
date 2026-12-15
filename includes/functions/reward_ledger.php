@@ -1,6 +1,9 @@
 <?php
 
-/** Auto-split from legacy functions.php */
+/**
+ * Auto-split from legacy functions.php
+ * @return bool|null
+ */
 
 function ensureRewardClaimSchema(?PDO $db = null)
 {
@@ -12,13 +15,13 @@ function ensureRewardClaimSchema(?PDO $db = null)
     static $schema_ready = false;
 
     if ($schema_ready) {
-        return;
+        return null;
     }
 
     $db = $db ?: getDBConnection();
 
     if (!tableExists('users')) {
-        return;
+        return null;
     }
 
     if (!tableHasColumn('users', 'wallet_address')) {
@@ -345,6 +348,7 @@ function ensureRewardClaimSchema(?PDO $db = null)
     $deprecate_stmt->execute($deprecated_task_keys);
 
     $schema_ready = true;
+    return null;
 }
 
 function normalizeLedgerText($value, $max_length)
@@ -384,6 +388,10 @@ function normalizeLedgerStatus($status)
     return in_array($status, $allowed_statuses, true) ? $status : 'pending';
 }
 
+/**
+ * @param int|float|string|bool|null $user_id
+ * @return float
+ */
 function getLedgerDisplayBalance($user_id, ?PDO $db = null)
 {
     $db = $db ?: getDBConnection();
@@ -399,7 +407,10 @@ function getLedgerDisplayBalance($user_id, ?PDO $db = null)
     return round((float) ($stmt->fetch()['total'] ?? 0), 8);
 }
 
-/** @return bool */
+/**
+ * @return bool
+ * @param int|float|string|bool|null $user_id
+ */
 function syncLegacyRewardCache($user_id, ?PDO $db = null)
 {
     $db = $db ?: getDBConnection();
@@ -432,9 +443,30 @@ function syncLegacyRewardCache($user_id, ?PDO $db = null)
     return true;
 }
 
-/** @return array */
-function addRewardLedgerEntry($user_id, $amount, $source, $action_type = 'credit', $status = 'available', $reference_id = null, ?PDO $db = null, $reward_phase = null, $user_level_at_time = null, $expires_at = null)
-{
+/**
+ * @return array
+ * @param string|int|float|bool|\Stringable|null $action_type
+ * @param int|float|string|bool|null $amount
+ * @param string|int|float|bool|\Stringable|null $expires_at
+ * @param int|float|string|bool|null $reference_id
+ * @param string|int|float|bool|\Stringable|null $reward_phase
+ * @param string|int|float|bool|\Stringable|null $source
+ * @param string|int|float|bool|\Stringable|null $status
+ * @param int|float|string|bool|null $user_id
+ * @param string|int|float|bool|\Stringable|null $user_level_at_time
+ */
+function addRewardLedgerEntry(
+    $user_id,
+    $amount,
+    $source,
+    $action_type = 'credit',
+    $status = 'available',
+    $reference_id = null,
+    ?PDO $db = null,
+    $reward_phase = null,
+    $user_level_at_time = null,
+    $expires_at = null
+) {
     $db = $db ?: getDBConnection();
     ensureRewardClaimSchema($db);
 
@@ -523,6 +555,11 @@ function addRewardLedgerEntry($user_id, $amount, $source, $action_type = 'credit
     ];
 }
 
+/**
+ * @param string|int|float|bool|\Stringable|null $status
+ * @param int|float|string|bool|null $user_id
+ * @return float
+ */
 function getRewardLedgerBalance($user_id, $status = 'available', ?PDO $db = null)
 {
     $db = $db ?: getDBConnection();
@@ -545,6 +582,9 @@ function getRewardLedgerBalance($user_id, $status = 'available', ?PDO $db = null
     return round((float) ($stmt->fetch()['total'] ?? 0), 8);
 }
 
+/**
+ * @return string
+ */
 function generateUniqueClaimNonce(?PDO $db = null)
 {
     $db = $db ?: getDBConnection();
@@ -560,6 +600,11 @@ function generateUniqueClaimNonce(?PDO $db = null)
     return $nonce;
 }
 
+/**
+ * @param int|float|string|bool|null $claim_amount
+ * @param int|float|string|bool|null $user_id
+ * @return array
+ */
 function generateClaimSnapshotForUser($user_id, ?PDO $db = null, $claim_amount = null)
 {
     $db = $db ?: getDBConnection();
@@ -732,7 +777,11 @@ function generateClaimSnapshotForUser($user_id, ?PDO $db = null, $claim_amount =
     }
 }
 
-/** @return array */
+/**
+ * @return array
+ * @param int|float|string|bool|null $snapshot_id
+ * @param int|float|string|bool|null $user_id
+ */
 function getClaimSnapshotStatus($snapshot_id, $user_id = null, ?PDO $db = null)
 {
     $db = $db ?: getDBConnection();
@@ -774,6 +823,12 @@ function getClaimSnapshotStatus($snapshot_id, $user_id = null, ?PDO $db = null)
     ];
 }
 
+/**
+ * @param int|float|string|bool|null $snapshot_id
+ * @param string|int|float|bool|\Stringable|null $tx_hash
+ * @param int|float|string|bool|null $user_id
+ * @return array
+ */
 function markClaimSnapshotSubmitted($snapshot_id, $user_id, $tx_hash = '', ?PDO $db = null)
 {
     $db = $db ?: getDBConnection();
@@ -855,6 +910,11 @@ function markClaimSnapshotSubmitted($snapshot_id, $user_id, $tx_hash = '', ?PDO 
     }
 }
 
+/**
+ * @param int|float|string|bool|null $snapshot_id
+ * @param int|float|string|bool|null $user_id
+ * @return array
+ */
 function expireClaimSnapshotForUser($snapshot_id, $user_id, ?PDO $db = null)
 {
     $db = $db ?: getDBConnection();
@@ -929,6 +989,10 @@ function expireClaimSnapshotForUser($snapshot_id, $user_id, ?PDO $db = null)
     }
 }
 
+/**
+ * @param int|float|string|bool|null $user_id
+ * @return int
+ */
 function syncSubmittedClaimTransactionsForUser($user_id, ?PDO $db = null)
 {
     $db = $db ?: getDBConnection();
@@ -970,6 +1034,10 @@ function syncSubmittedClaimTransactionsForUser($user_id, ?PDO $db = null)
     return $synced;
 }
 
+/**
+ * @param int|float|string|bool|null $user_id
+ * @return int
+ */
 function syncStaleClaimApprovalsForUser($user_id, ?PDO $db = null)
 {
     $db = $db ?: getDBConnection();
@@ -1034,7 +1102,10 @@ function syncStaleClaimApprovalsForUser($user_id, ?PDO $db = null)
     return $released;
 }
 
-/** @return array */
+/**
+ * @return array
+ * @param int|float|string|bool|null $user_id
+ */
 function getClaimEligibility($user_id, ?PDO $db = null)
 {
     $db = $db ?: getDBConnection();
@@ -1100,6 +1171,7 @@ function calculateRewardFromFinalScore($final_score, $project_max_reward, $walle
 
 /**
  * Ensure the early airdrop schema tables exist.
+ * @return bool|null
  */
 function ensureEarlyAirdropSchema(?PDO $db = null)
 {
@@ -1110,7 +1182,7 @@ function ensureEarlyAirdropSchema(?PDO $db = null)
 
     static $schema_ready = false;
     if ($schema_ready) {
-        return;
+        return null;
     }
     $db = $db ?: getDBConnection();
 
@@ -1180,6 +1252,7 @@ function ensureEarlyAirdropSchema(?PDO $db = null)
     }
 
     $schema_ready = true;
+    return null;
 }
 
 /**
@@ -1661,7 +1734,7 @@ function getAirdropProgress(int $user_id, ?PDO $db = null): array
         $current_day = (int) ($user['current_day'] ?? 1);
         $completed_days = max(0, $current_day - 1);
         $total_days = TASKHUB_TOTAL_DAYS;
-        $progress = $total_days > 0 ? round(($completed_days / $total_days) * 100, 1) : 0;
+        $progress = round(($completed_days / $total_days) * 100, 1);
 
         return [
             'completed_days' => $completed_days,

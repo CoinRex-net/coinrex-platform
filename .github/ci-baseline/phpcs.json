@@ -61,7 +61,7 @@
     },
     {
       "file": "includes/config.php",
-      "line": 341,
+      "line": 336,
       "mainLine": 332,
       "code": "Generic.Files.LineLength.TooLong",
       "type": "WARNING",
@@ -71,7 +71,7 @@
     },
     {
       "file": "includes/config.php",
-      "line": 395,
+      "line": 390,
       "mainLine": 386,
       "code": "Squiz.Functions.MultiLineFunctionDeclaration.BraceOnSameLine",
       "type": "ERROR",
@@ -81,7 +81,7 @@
     },
     {
       "file": "includes/config.php",
-      "line": 414,
+      "line": 409,
       "mainLine": 405,
       "code": "Squiz.ControlStructures.ControlSignature.SpaceAfterKeyword",
       "type": "ERROR",
@@ -91,7 +91,7 @@
     },
     {
       "file": "includes/config.php",
-      "line": 427,
+      "line": 422,
       "mainLine": 418,
       "code": "PSR2.Files.ClosingTag.NotAllowed",
       "type": "ERROR",
@@ -274,7 +274,7 @@
     },
     {
       "file": "includes/functions/blog.php",
-      "line": 245,
+      "line": 247,
       "mainLine": 225,
       "code": "Generic.Files.LineLength.TooLong",
       "type": "WARNING",
@@ -285,7 +285,7 @@
     },
     {
       "file": "includes/functions/blog.php",
-      "line": 247,
+      "line": 249,
       "mainLine": 227,
       "code": "Squiz.ControlStructures.ControlSignature.SpaceAfterCloseParenthesis",
       "type": "ERROR",
@@ -296,7 +296,7 @@
     },
     {
       "file": "includes/functions/blog.php",
-      "line": 249,
+      "line": 251,
       "mainLine": 229,
       "code": "Squiz.ControlStructures.ControlSignature.SpaceAfterKeyword",
       "type": "ERROR",
@@ -307,7 +307,7 @@
     },
     {
       "file": "includes/functions/blog.php",
-      "line": 252,
+      "line": 254,
       "mainLine": 232,
       "code": "Squiz.ControlStructures.ControlSignature.SpaceAfterCloseParenthesis",
       "type": "ERROR",
@@ -318,7 +318,7 @@
     },
     {
       "file": "includes/functions/blog.php",
-      "line": 253,
+      "line": 255,
       "mainLine": 233,
       "code": "Generic.Files.LineLength.TooLong",
       "type": "WARNING",
@@ -329,7 +329,7 @@
     },
     {
       "file": "includes/functions/blog.php",
-      "line": 254,
+      "line": 256,
       "mainLine": 234,
       "code": "Squiz.ControlStructures.ControlSignature.SpaceAfterKeyword",
       "type": "ERROR",
@@ -340,7 +340,7 @@
     },
     {
       "file": "includes/functions/blog.php",
-      "line": 257,
+      "line": 259,
       "mainLine": 237,
       "code": "Squiz.ControlStructures.ControlSignature.SpaceAfterCloseParenthesis",
       "type": "ERROR",
@@ -351,7 +351,7 @@
     },
     {
       "file": "includes/functions/blog.php",
-      "line": 257,
+      "line": 259,
       "mainLine": 237,
       "code": "Squiz.ControlStructures.ControlSignature.NewlineAfterOpenBrace",
       "type": "ERROR",
@@ -362,7 +362,7 @@
     },
     {
       "file": "includes/functions/blog.php",
-      "line": 257,
+      "line": 259,
       "mainLine": 237,
       "code": "Squiz.WhiteSpace.ScopeClosingBrace.ContentBefore",
       "type": "ERROR",
@@ -373,7 +373,7 @@
     },
     {
       "file": "includes/functions/blog.php",
-      "line": 259,
+      "line": 261,
       "mainLine": 239,
       "code": "Squiz.ControlStructures.ControlSignature.SpaceAfterCloseParenthesis",
       "type": "ERROR",
@@ -384,7 +384,7 @@
     },
     {
       "file": "includes/functions/blog.php",
-      "line": 263,
+      "line": 265,
       "mainLine": 243,
       "code": "Squiz.ControlStructures.ControlSignature.SpaceAfterCloseParenthesis",
       "type": "ERROR",
@@ -395,7 +395,7 @@
     },
     {
       "file": "includes/functions/blog.php",
-      "line": 265,
+      "line": 267,
       "mainLine": 245,
       "code": "Squiz.ControlStructures.ControlSignature.SpaceAfterKeyword",
       "type": "ERROR",
@@ -406,7 +406,7 @@
     },
     {
       "file": "includes/functions/blog.php",
-      "line": 295,
+      "line": 297,
       "mainLine": 272,
       "code": "Squiz.Functions.MultiLineFunctionDeclaration.BraceOnSameLine",
       "type": "ERROR",
@@ -417,7 +417,7 @@
     },
     {
       "file": "includes/functions/boosthub.php",
-      "line": 218,
+      "line": 231,
       "mainLine": 209,
       "code": "Generic.Files.LineLength.TooLong",
       "type": "WARNING",
@@ -428,7 +428,7 @@
     },
     {
       "file": "includes/functions/boosthub.php",
-      "line": 261,
+      "line": 277,
       "mainLine": 245,
       "code": "Generic.Files.LineLength.TooLong",
       "type": "WARNING",
@@ -439,7 +439,7 @@
     },
     {
       "file": "includes/functions/boosthub.php",
-      "line": 266,
+      "line": 282,
       "mainLine": 250,
       "code": "Generic.Files.LineLength.TooLong",
       "type": "WARNING",
@@ -450,7 +450,7 @@
     },
     {
       "file": "includes/functions/boosthub_campaigns.php",
-      "line": 459,
+      "line": 463,
       "mainLine": 375,
       "code": "Generic.Files.LineLength.TooLong",
       "type": "WARNING",
@@ -461,7 +461,7 @@
     },
     {
       "file": "includes/functions/boosthub_campaigns.php",
-      "line": 495,
+      "line": 499,
       "mainLine": 403,
       "code": "Generic.Files.LineLength.MaxExceeded",
       "type": "ERROR",
@@ -472,7 +472,7 @@
     },
     {
       "file": "includes/functions/boosthub_campaigns.php",
-      "line": 501,
+      "line": 505,
       "mainLine": 409,
       "code": "Generic.Files.LineLength.MaxExceeded",
       "type": "ERROR",
@@ -483,7 +483,7 @@
     },
     {
       "file": "includes/functions/boosthub_campaigns.php",
-      "line": 505,
+      "line": 509,
       "mainLine": 413,
       "code": "Generic.Files.LineLength.MaxExceeded",
       "type": "ERROR",
@@ -758,7 +758,7 @@
     },
     {
       "file": "includes/functions/levels.php",
-      "line": 794,
+      "line": 865,
       "mainLine": 752,
       "code": "Generic.Files.LineLength.TooLong",
       "type": "WARNING",
@@ -769,7 +769,7 @@
     },
     {
       "file": "includes/functions/levels.php",
-      "line": 820,
+      "line": 891,
       "mainLine": 778,
       "code": "Generic.Files.LineLength.TooLong",
       "type": "WARNING",
@@ -780,7 +780,7 @@
     },
     {
       "file": "includes/functions/levels.php",
-      "line": 853,
+      "line": 930,
       "mainLine": 810,
       "code": "Generic.Files.LineLength.MaxExceeded",
       "type": "ERROR",
@@ -791,7 +791,7 @@
     },
     {
       "file": "includes/functions/levels.php",
-      "line": 865,
+      "line": 942,
       "mainLine": 822,
       "code": "Generic.Files.LineLength.TooLong",
       "type": "WARNING",
@@ -802,7 +802,7 @@
     },
     {
       "file": "includes/functions/metrics.php",
-      "line": 490,
+      "line": 505,
       "mainLine": 460,
       "code": "Generic.Files.LineLength.TooLong",
       "type": "WARNING",
@@ -813,7 +813,7 @@
     },
     {
       "file": "includes/functions/metrics.php",
-      "line": 493,
+      "line": 508,
       "mainLine": 463,
       "code": "Generic.Files.LineLength.TooLong",
       "type": "WARNING",
@@ -824,7 +824,7 @@
     },
     {
       "file": "includes/functions/metrics.php",
-      "line": 496,
+      "line": 511,
       "mainLine": 466,
       "code": "Generic.Files.LineLength.TooLong",
       "type": "WARNING",
@@ -835,7 +835,7 @@
     },
     {
       "file": "includes/functions/metrics.php",
-      "line": 499,
+      "line": 514,
       "mainLine": 469,
       "code": "Generic.Files.LineLength.TooLong",
       "type": "WARNING",
@@ -846,7 +846,7 @@
     },
     {
       "file": "includes/functions/metrics.php",
-      "line": 500,
+      "line": 515,
       "mainLine": 470,
       "code": "Generic.Files.LineLength.TooLong",
       "type": "WARNING",
@@ -857,7 +857,7 @@
     },
     {
       "file": "includes/functions/metrics.php",
-      "line": 501,
+      "line": 516,
       "mainLine": 471,
       "code": "Generic.Files.LineLength.TooLong",
       "type": "WARNING",
@@ -868,7 +868,7 @@
     },
     {
       "file": "includes/functions/metrics.php",
-      "line": 557,
+      "line": 572,
       "mainLine": 527,
       "code": "Generic.Files.LineLength.TooLong",
       "type": "WARNING",
@@ -879,7 +879,7 @@
     },
     {
       "file": "includes/functions/metrics.php",
-      "line": 558,
+      "line": 573,
       "mainLine": 528,
       "code": "Generic.Files.LineLength.TooLong",
       "type": "WARNING",
@@ -890,7 +890,7 @@
     },
     {
       "file": "includes/functions/metrics.php",
-      "line": 559,
+      "line": 574,
       "mainLine": 529,
       "code": "Generic.Files.LineLength.TooLong",
       "type": "WARNING",
@@ -901,7 +901,7 @@
     },
     {
       "file": "includes/functions/metrics.php",
-      "line": 560,
+      "line": 575,
       "mainLine": 530,
       "code": "Generic.Files.LineLength.TooLong",
       "type": "WARNING",
@@ -912,7 +912,7 @@
     },
     {
       "file": "includes/functions/metrics.php",
-      "line": 637,
+      "line": 652,
       "mainLine": 607,
       "code": "Generic.Files.LineLength.TooLong",
       "type": "WARNING",
@@ -923,7 +923,7 @@
     },
     {
       "file": "includes/functions/metrics.php",
-      "line": 640,
+      "line": 655,
       "mainLine": 610,
       "code": "Generic.Files.LineLength.TooLong",
       "type": "WARNING",
@@ -934,7 +934,7 @@
     },
     {
       "file": "includes/functions/metrics.php",
-      "line": 660,
+      "line": 675,
       "mainLine": 630,
       "code": "Generic.Files.LineLength.TooLong",
       "type": "WARNING",
@@ -945,7 +945,7 @@
     },
     {
       "file": "includes/functions/notifications.php",
-      "line": 139,
+      "line": 151,
       "mainLine": 129,
       "code": "Generic.Files.LineLength.TooLong",
       "type": "WARNING",
@@ -956,7 +956,7 @@
     },
     {
       "file": "includes/functions/notifications.php",
-      "line": 221,
+      "line": 253,
       "mainLine": 205,
       "code": "Generic.Files.LineLength.TooLong",
       "type": "WARNING",
@@ -967,7 +967,7 @@
     },
     {
       "file": "includes/functions/notifications.php",
-      "line": 259,
+      "line": 298,
       "mainLine": 241,
       "code": "Generic.Files.LineLength.TooLong",
       "type": "WARNING",
@@ -1268,7 +1268,7 @@
     },
     {
       "file": "includes/functions/review_eligibility.php",
-      "line": 469,
+      "line": 473,
       "mainLine": 449,
       "code": "Generic.Files.LineLength.TooLong",
       "type": "WARNING",
@@ -1279,7 +1279,7 @@
     },
     {
       "file": "includes/functions/review_eligibility.php",
-      "line": 1165,
+      "line": 1169,
       "mainLine": 1135,
       "code": "PSR2.Files.ClosingTag.NotAllowed",
       "type": "ERROR",
@@ -1290,7 +1290,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 346,
+      "line": 348,
       "mainLine": 277,
       "code": "Generic.Files.LineLength.TooLong",
       "type": "WARNING",
@@ -1301,7 +1301,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 387,
+      "line": 389,
       "mainLine": 301,
       "code": "Generic.Files.LineLength.TooLong",
       "type": "WARNING",
@@ -1312,7 +1312,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 393,
+      "line": 395,
       "mainLine": 307,
       "code": "Generic.Files.LineLength.TooLong",
       "type": "WARNING",
@@ -1323,7 +1323,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 400,
+      "line": 402,
       "mainLine": 314,
       "code": "Generic.Files.LineLength.TooLong",
       "type": "WARNING",
@@ -1334,7 +1334,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 543,
+      "line": 545,
       "mainLine": 430,
       "code": "Generic.Files.LineLength.TooLong",
       "type": "WARNING",
@@ -1345,7 +1345,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 544,
+      "line": 546,
       "mainLine": 431,
       "code": "Generic.Files.LineLength.MaxExceeded",
       "type": "ERROR",
@@ -1356,7 +1356,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 546,
+      "line": 548,
       "mainLine": 433,
       "code": "Generic.Files.LineLength.TooLong",
       "type": "WARNING",
@@ -1367,7 +1367,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 550,
+      "line": 552,
       "mainLine": 437,
       "code": "Generic.Files.LineLength.MaxExceeded",
       "type": "ERROR",
@@ -1378,7 +1378,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 551,
+      "line": 553,
       "mainLine": 438,
       "code": "Generic.Files.LineLength.MaxExceeded",
       "type": "ERROR",
@@ -1389,7 +1389,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 560,
+      "line": 562,
       "mainLine": 446,
       "code": "Generic.Files.LineLength.TooLong",
       "type": "WARNING",
@@ -1400,7 +1400,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 569,
+      "line": 571,
       "mainLine": 454,
       "code": "Generic.Files.LineLength.MaxExceeded",
       "type": "ERROR",
@@ -1411,7 +1411,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 570,
+      "line": 572,
       "mainLine": 455,
       "code": "Generic.Files.LineLength.MaxExceeded",
       "type": "ERROR",
@@ -1422,7 +1422,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 589,
+      "line": 591,
       "mainLine": 471,
       "code": "Generic.Files.LineLength.TooLong",
       "type": "WARNING",
@@ -1433,7 +1433,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 604,
+      "line": 606,
       "mainLine": 483,
       "code": "Generic.Files.LineLength.TooLong",
       "type": "WARNING",
@@ -1444,7 +1444,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 612,
+      "line": 614,
       "mainLine": 490,
       "code": "Generic.Files.LineLength.TooLong",
       "type": "WARNING",
@@ -1455,7 +1455,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 646,
+      "line": 648,
       "mainLine": 518,
       "code": "Generic.Files.LineLength.TooLong",
       "type": "WARNING",
@@ -1476,7 +1476,7 @@
     },
     {
       "file": "includes/functions/reward_ledger.php",
-      "line": 486,
+      "line": 518,
       "mainLine": 469,
       "code": "Generic.Files.LineLength.TooLong",
       "type": "WARNING",
@@ -1487,7 +1487,7 @@
     },
     {
       "file": "includes/functions/reward_ledger.php",
-      "line": 1068,
+      "line": 1139,
       "mainLine": 1040,
       "code": "Generic.Files.LineLength.TooLong",
       "type": "WARNING",
@@ -1609,7 +1609,7 @@
     },
     {
       "file": "includes/functions/taskhub.php",
-      "line": 1571,
+      "line": 1668,
       "mainLine": 1519,
       "code": "PSR1.Classes.ClassDeclaration.MissingNamespace",
       "type": "ERROR",
@@ -1620,7 +1620,7 @@
     },
     {
       "file": "includes/functions/taskhub.php",
-      "line": 1881,
+      "line": 1988,
       "mainLine": 1814,
       "code": "Generic.Files.LineLength.TooLong",
       "type": "WARNING",
@@ -1631,7 +1631,7 @@
     },
     {
       "file": "includes/functions/taskhub.php",
-      "line": 2054,
+      "line": 2173,
       "mainLine": 1976,
       "code": "Generic.Files.LineLength.TooLong",
       "type": "WARNING",
@@ -1642,7 +1642,7 @@
     },
     {
       "file": "includes/functions/user.php",
-      "line": 257,
+      "line": 273,
       "mainLine": 238,
       "code": "Generic.Files.LineLength.TooLong",
       "type": "WARNING",
@@ -2480,16 +2480,6 @@
       "message": "Opening brace should be on a new line",
       "count": 1,
       "sourceLineSha256": "ca3d0f7946826ac65d8877992e8d00b4cc641b510bd68a5ebe52d737c81c63a8"
-    },
-    {
-      "file": "includes/wallet_header.php",
-      "line": 67,
-      "mainLine": 67,
-      "code": "Squiz.ControlStructures.ControlSignature.SpaceAfterCloseParenthesis",
-      "type": "ERROR",
-      "message": "Expected 1 space after closing parenthesis; found 0",
-      "count": 1,
-      "sourceLineSha256": "fcf479c5f11b8a326250e35b2db21865219253402a8a2ec9d65b8e680507a59f"
     },
     {
       "file": "includes/wallet_header.php",
@@ -4233,7 +4223,7 @@
     },
     {
       "file": "api/admin/boosthub-campaigns.php",
-      "line": 229,
+      "line": 251,
       "mainLine": 182,
       "code": "Generic.Files.LineLength.MaxExceeded",
       "type": "ERROR",
@@ -4244,7 +4234,7 @@
     },
     {
       "file": "api/admin/boosthub-campaigns.php",
-      "line": 232,
+      "line": 254,
       "mainLine": 185,
       "code": "Generic.Files.LineLength.MaxExceeded",
       "type": "ERROR",

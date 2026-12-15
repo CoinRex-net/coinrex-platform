@@ -91,7 +91,7 @@
     },
     {
       "file": "includes/config.php",
-      "line": 395,
+      "line": 390,
       "mainLine": 386,
       "code": "missingType.return",
       "type": "ERROR",
@@ -211,7 +211,7 @@
     },
     {
       "file": "includes/functions/auth.php",
-      "line": 149,
+      "line": 156,
       "mainLine": 139,
       "code": "missingType.return",
       "type": "ERROR",
@@ -222,7 +222,7 @@
     },
     {
       "file": "includes/functions/auth.php",
-      "line": 149,
+      "line": 156,
       "mainLine": 139,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -233,7 +233,7 @@
     },
     {
       "file": "includes/functions/auth.php",
-      "line": 149,
+      "line": 156,
       "mainLine": 139,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -244,7 +244,7 @@
     },
     {
       "file": "includes/functions/auth.php",
-      "line": 165,
+      "line": 172,
       "mainLine": 154,
       "code": "missingType.return",
       "type": "ERROR",
@@ -255,7 +255,7 @@
     },
     {
       "file": "includes/functions/auth.php",
-      "line": 318,
+      "line": 337,
       "mainLine": 296,
       "code": "missingType.return",
       "type": "ERROR",
@@ -266,7 +266,7 @@
     },
     {
       "file": "includes/functions/auth.php",
-      "line": 355,
+      "line": 374,
       "mainLine": 332,
       "code": "missingType.return",
       "type": "ERROR",
@@ -277,7 +277,7 @@
     },
     {
       "file": "includes/functions/auth.php",
-      "line": 373,
+      "line": 392,
       "mainLine": 349,
       "code": "missingType.return",
       "type": "ERROR",
@@ -288,7 +288,7 @@
     },
     {
       "file": "includes/functions/auth.php",
-      "line": 373,
+      "line": 392,
       "mainLine": 349,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -299,7 +299,7 @@
     },
     {
       "file": "includes/functions/auth.php",
-      "line": 373,
+      "line": 392,
       "mainLine": 349,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -310,7 +310,7 @@
     },
     {
       "file": "includes/functions/auth.php",
-      "line": 373,
+      "line": 392,
       "mainLine": 349,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -321,7 +321,7 @@
     },
     {
       "file": "includes/functions/auth.php",
-      "line": 432,
+      "line": 451,
       "mainLine": 407,
       "code": "missingType.return",
       "type": "ERROR",
@@ -332,7 +332,7 @@
     },
     {
       "file": "includes/functions/auth.php",
-      "line": 552,
+      "line": 572,
       "mainLine": 525,
       "code": "missingType.return",
       "type": "ERROR",
@@ -1015,7 +1015,7 @@
     },
     {
       "file": "includes/functions/i18n.php",
-      "line": 142,
+      "line": 152,
       "mainLine": 127,
       "code": "missingType.return",
       "type": "ERROR",
@@ -1026,7 +1026,7 @@
     },
     {
       "file": "includes/functions/i18n.php",
-      "line": 171,
+      "line": 181,
       "mainLine": 149,
       "code": "missingType.return",
       "type": "ERROR",
@@ -1037,7 +1037,7 @@
     },
     {
       "file": "includes/functions/i18n.php",
-      "line": 176,
+      "line": 186,
       "mainLine": 153,
       "code": "missingType.return",
       "type": "ERROR",
@@ -1048,7 +1048,7 @@
     },
     {
       "file": "includes/functions/i18n.php",
-      "line": 211,
+      "line": 225,
       "mainLine": 183,
       "code": "missingType.return",
       "type": "ERROR",
@@ -1059,7 +1059,7 @@
     },
     {
       "file": "includes/functions/i18n.php",
-      "line": 211,
+      "line": 225,
       "mainLine": 183,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -1070,7 +1070,7 @@
     },
     {
       "file": "includes/functions/i18n.php",
-      "line": 225,
+      "line": 239,
       "mainLine": 194,
       "code": "missingType.return",
       "type": "ERROR",
@@ -1081,7 +1081,7 @@
     },
     {
       "file": "includes/functions/i18n.php",
-      "line": 225,
+      "line": 239,
       "mainLine": 194,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -1092,7 +1092,7 @@
     },
     {
       "file": "includes/functions/i18n.php",
-      "line": 237,
+      "line": 251,
       "mainLine": 203,
       "code": "missingType.return",
       "type": "ERROR",
@@ -1103,7 +1103,7 @@
     },
     {
       "file": "includes/functions/i18n.php",
-      "line": 237,
+      "line": 251,
       "mainLine": 203,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -1114,7 +1114,7 @@
     },
     {
       "file": "includes/functions/i18n.php",
-      "line": 237,
+      "line": 251,
       "mainLine": 203,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -1125,7 +1125,7 @@
     },
     {
       "file": "includes/functions/i18n.php",
-      "line": 254,
+      "line": 268,
       "mainLine": 217,
       "code": "missingType.return",
       "type": "ERROR",
@@ -1136,7 +1136,7 @@
     },
     {
       "file": "includes/functions/i18n.php",
-      "line": 254,
+      "line": 268,
       "mainLine": 217,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -1147,7 +1147,7 @@
     },
     {
       "file": "includes/functions/i18n.php",
-      "line": 254,
+      "line": 268,
       "mainLine": 217,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -1235,7 +1235,7 @@
     },
     {
       "file": "includes/functions/levels.php",
-      "line": 357,
+      "line": 377,
       "mainLine": 328,
       "code": "missingType.return",
       "type": "ERROR",
@@ -1246,7 +1246,7 @@
     },
     {
       "file": "includes/functions/levels.php",
-      "line": 733,
+      "line": 798,
       "mainLine": 694,
       "code": "missingType.return",
       "type": "ERROR",
@@ -1257,7 +1257,7 @@
     },
     {
       "file": "includes/functions/levels.php",
-      "line": 741,
+      "line": 806,
       "mainLine": 701,
       "code": "missingType.return",
       "type": "ERROR",
@@ -1268,7 +1268,7 @@
     },
     {
       "file": "includes/functions/levels.php",
-      "line": 885,
+      "line": 962,
       "mainLine": 842,
       "code": "missingType.return",
       "type": "ERROR",
@@ -1279,7 +1279,7 @@
     },
     {
       "file": "includes/functions/levels.php",
-      "line": 885,
+      "line": 962,
       "mainLine": 842,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -1290,7 +1290,7 @@
     },
     {
       "file": "includes/functions/levels.php",
-      "line": 900,
+      "line": 977,
       "mainLine": 856,
       "code": "missingType.return",
       "type": "ERROR",
@@ -1301,7 +1301,7 @@
     },
     {
       "file": "includes/functions/levels.php",
-      "line": 900,
+      "line": 977,
       "mainLine": 856,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -1312,7 +1312,7 @@
     },
     {
       "file": "includes/functions/levels.php",
-      "line": 905,
+      "line": 982,
       "mainLine": 860,
       "code": "missingType.return",
       "type": "ERROR",
@@ -1323,7 +1323,7 @@
     },
     {
       "file": "includes/functions/levels.php",
-      "line": 965,
+      "line": 1042,
       "mainLine": 919,
       "code": "missingType.return",
       "type": "ERROR",
@@ -1334,7 +1334,7 @@
     },
     {
       "file": "includes/functions/levels.php",
-      "line": 965,
+      "line": 1042,
       "mainLine": 919,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -1345,7 +1345,7 @@
     },
     {
       "file": "includes/functions/levels.php",
-      "line": 973,
+      "line": 1050,
       "mainLine": 926,
       "code": "missingType.return",
       "type": "ERROR",
@@ -1356,7 +1356,7 @@
     },
     {
       "file": "includes/functions/levels.php",
-      "line": 973,
+      "line": 1050,
       "mainLine": 926,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -1367,7 +1367,7 @@
     },
     {
       "file": "includes/functions/levels.php",
-      "line": 1009,
+      "line": 1086,
       "mainLine": 961,
       "code": "missingType.return",
       "type": "ERROR",
@@ -1378,7 +1378,7 @@
     },
     {
       "file": "includes/functions/levels.php",
-      "line": 1009,
+      "line": 1086,
       "mainLine": 961,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -1389,7 +1389,7 @@
     },
     {
       "file": "includes/functions/levels.php",
-      "line": 1058,
+      "line": 1135,
       "mainLine": 1009,
       "code": "missingType.return",
       "type": "ERROR",
@@ -1400,7 +1400,7 @@
     },
     {
       "file": "includes/functions/levels.php",
-      "line": 1058,
+      "line": 1135,
       "mainLine": 1009,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -1411,7 +1411,7 @@
     },
     {
       "file": "includes/functions/levels.php",
-      "line": 1081,
+      "line": 1158,
       "mainLine": 1031,
       "code": "missingType.return",
       "type": "ERROR",
@@ -1422,7 +1422,7 @@
     },
     {
       "file": "includes/functions/levels.php",
-      "line": 1081,
+      "line": 1158,
       "mainLine": 1031,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -1433,7 +1433,7 @@
     },
     {
       "file": "includes/functions/levels.php",
-      "line": 1173,
+      "line": 1258,
       "mainLine": 1120,
       "code": "missingType.return",
       "type": "ERROR",
@@ -1444,7 +1444,7 @@
     },
     {
       "file": "includes/functions/levels.php",
-      "line": 1173,
+      "line": 1258,
       "mainLine": 1120,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -1455,7 +1455,7 @@
     },
     {
       "file": "includes/functions/levels.php",
-      "line": 1173,
+      "line": 1258,
       "mainLine": 1120,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -1466,7 +1466,7 @@
     },
     {
       "file": "includes/functions/levels.php",
-      "line": 1201,
+      "line": 1286,
       "mainLine": 1147,
       "code": "missingType.return",
       "type": "ERROR",
@@ -1477,7 +1477,7 @@
     },
     {
       "file": "includes/functions/levels.php",
-      "line": 1201,
+      "line": 1286,
       "mainLine": 1147,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -1488,7 +1488,7 @@
     },
     {
       "file": "includes/functions/levels.php",
-      "line": 1208,
+      "line": 1293,
       "mainLine": 1153,
       "code": "missingType.return",
       "type": "ERROR",
@@ -1499,7 +1499,7 @@
     },
     {
       "file": "includes/functions/levels.php",
-      "line": 1208,
+      "line": 1293,
       "mainLine": 1153,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -1510,7 +1510,7 @@
     },
     {
       "file": "includes/functions/levels.php",
-      "line": 1346,
+      "line": 1435,
       "mainLine": 1289,
       "code": "missingType.return",
       "type": "ERROR",
@@ -1521,7 +1521,7 @@
     },
     {
       "file": "includes/functions/levels.php",
-      "line": 1346,
+      "line": 1435,
       "mainLine": 1289,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -1576,7 +1576,7 @@
     },
     {
       "file": "includes/functions/metrics.php",
-      "line": 298,
+      "line": 301,
       "mainLine": 276,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -1587,7 +1587,7 @@
     },
     {
       "file": "includes/functions/notifications.php",
-      "line": 17,
+      "line": 20,
       "mainLine": 15,
       "code": "missingType.return",
       "type": "ERROR",
@@ -1598,7 +1598,7 @@
     },
     {
       "file": "includes/functions/notifications.php",
-      "line": 17,
+      "line": 20,
       "mainLine": 15,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -1609,7 +1609,7 @@
     },
     {
       "file": "includes/functions/notifications.php",
-      "line": 23,
+      "line": 26,
       "mainLine": 20,
       "code": "missingType.return",
       "type": "ERROR",
@@ -1620,7 +1620,7 @@
     },
     {
       "file": "includes/functions/notifications.php",
-      "line": 23,
+      "line": 26,
       "mainLine": 20,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -1631,7 +1631,7 @@
     },
     {
       "file": "includes/functions/notifications.php",
-      "line": 29,
+      "line": 32,
       "mainLine": 25,
       "code": "missingType.return",
       "type": "ERROR",
@@ -1642,7 +1642,7 @@
     },
     {
       "file": "includes/functions/notifications.php",
-      "line": 29,
+      "line": 32,
       "mainLine": 25,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -1653,7 +1653,7 @@
     },
     {
       "file": "includes/functions/notifications.php",
-      "line": 35,
+      "line": 38,
       "mainLine": 30,
       "code": "missingType.return",
       "type": "ERROR",
@@ -1664,7 +1664,7 @@
     },
     {
       "file": "includes/functions/notifications.php",
-      "line": 35,
+      "line": 38,
       "mainLine": 30,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -1675,7 +1675,7 @@
     },
     {
       "file": "includes/functions/notifications.php",
-      "line": 58,
+      "line": 61,
       "mainLine": 52,
       "code": "missingType.return",
       "type": "ERROR",
@@ -1686,7 +1686,7 @@
     },
     {
       "file": "includes/functions/notifications.php",
-      "line": 58,
+      "line": 61,
       "mainLine": 52,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -1697,7 +1697,7 @@
     },
     {
       "file": "includes/functions/notifications.php",
-      "line": 58,
+      "line": 61,
       "mainLine": 52,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -1708,7 +1708,7 @@
     },
     {
       "file": "includes/functions/notifications.php",
-      "line": 99,
+      "line": 102,
       "mainLine": 92,
       "code": "missingType.return",
       "type": "ERROR",
@@ -1719,7 +1719,7 @@
     },
     {
       "file": "includes/functions/notifications.php",
-      "line": 99,
+      "line": 102,
       "mainLine": 92,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -2076,7 +2076,7 @@
     },
     {
       "file": "includes/functions/referrals.php",
-      "line": 44,
+      "line": 48,
       "mainLine": 39,
       "code": "missingType.return",
       "type": "ERROR",
@@ -2087,7 +2087,7 @@
     },
     {
       "file": "includes/functions/referrals.php",
-      "line": 44,
+      "line": 48,
       "mainLine": 39,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -2098,7 +2098,7 @@
     },
     {
       "file": "includes/functions/referrals.php",
-      "line": 86,
+      "line": 90,
       "mainLine": 80,
       "code": "missingType.return",
       "type": "ERROR",
@@ -2109,7 +2109,7 @@
     },
     {
       "file": "includes/functions/referrals.php",
-      "line": 86,
+      "line": 90,
       "mainLine": 80,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -2120,7 +2120,7 @@
     },
     {
       "file": "includes/functions/referrals.php",
-      "line": 99,
+      "line": 103,
       "mainLine": 92,
       "code": "missingType.return",
       "type": "ERROR",
@@ -2131,7 +2131,7 @@
     },
     {
       "file": "includes/functions/referrals.php",
-      "line": 99,
+      "line": 103,
       "mainLine": 92,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -2142,7 +2142,7 @@
     },
     {
       "file": "includes/functions/referrals.php",
-      "line": 136,
+      "line": 148,
       "mainLine": 126,
       "code": "missingType.return",
       "type": "ERROR",
@@ -2153,7 +2153,7 @@
     },
     {
       "file": "includes/functions/referrals.php",
-      "line": 136,
+      "line": 148,
       "mainLine": 126,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -2164,7 +2164,7 @@
     },
     {
       "file": "includes/functions/referrals.php",
-      "line": 136,
+      "line": 148,
       "mainLine": 126,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -2208,7 +2208,7 @@
     },
     {
       "file": "includes/functions/review_eligibility.php",
-      "line": 159,
+      "line": 163,
       "mainLine": 148,
       "code": "missingType.return",
       "type": "ERROR",
@@ -2219,7 +2219,7 @@
     },
     {
       "file": "includes/functions/review_eligibility.php",
-      "line": 159,
+      "line": 163,
       "mainLine": 148,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -2230,7 +2230,7 @@
     },
     {
       "file": "includes/functions/review_eligibility.php",
-      "line": 159,
+      "line": 163,
       "mainLine": 148,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -2241,7 +2241,7 @@
     },
     {
       "file": "includes/functions/review_eligibility.php",
-      "line": 159,
+      "line": 163,
       "mainLine": 148,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -2252,7 +2252,7 @@
     },
     {
       "file": "includes/functions/review_eligibility.php",
-      "line": 207,
+      "line": 211,
       "mainLine": 195,
       "code": "missingType.return",
       "type": "ERROR",
@@ -2263,7 +2263,7 @@
     },
     {
       "file": "includes/functions/review_eligibility.php",
-      "line": 207,
+      "line": 211,
       "mainLine": 195,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -2274,7 +2274,7 @@
     },
     {
       "file": "includes/functions/review_eligibility.php",
-      "line": 214,
+      "line": 218,
       "mainLine": 201,
       "code": "missingType.return",
       "type": "ERROR",
@@ -2285,7 +2285,7 @@
     },
     {
       "file": "includes/functions/review_eligibility.php",
-      "line": 227,
+      "line": 231,
       "mainLine": 213,
       "code": "missingType.return",
       "type": "ERROR",
@@ -2296,7 +2296,7 @@
     },
     {
       "file": "includes/functions/review_eligibility.php",
-      "line": 345,
+      "line": 349,
       "mainLine": 330,
       "code": "missingType.return",
       "type": "ERROR",
@@ -2307,7 +2307,7 @@
     },
     {
       "file": "includes/functions/review_eligibility.php",
-      "line": 345,
+      "line": 349,
       "mainLine": 330,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -2318,7 +2318,7 @@
     },
     {
       "file": "includes/functions/review_eligibility.php",
-      "line": 376,
+      "line": 380,
       "mainLine": 360,
       "code": "missingType.return",
       "type": "ERROR",
@@ -2329,7 +2329,7 @@
     },
     {
       "file": "includes/functions/review_eligibility.php",
-      "line": 376,
+      "line": 380,
       "mainLine": 360,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -2340,7 +2340,7 @@
     },
     {
       "file": "includes/functions/review_eligibility.php",
-      "line": 409,
+      "line": 413,
       "mainLine": 392,
       "code": "missingType.return",
       "type": "ERROR",
@@ -2351,7 +2351,7 @@
     },
     {
       "file": "includes/functions/review_eligibility.php",
-      "line": 409,
+      "line": 413,
       "mainLine": 392,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -2362,7 +2362,7 @@
     },
     {
       "file": "includes/functions/review_eligibility.php",
-      "line": 409,
+      "line": 413,
       "mainLine": 392,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -2373,7 +2373,7 @@
     },
     {
       "file": "includes/functions/review_eligibility.php",
-      "line": 422,
+      "line": 426,
       "mainLine": 404,
       "code": "missingType.return",
       "type": "ERROR",
@@ -2384,7 +2384,7 @@
     },
     {
       "file": "includes/functions/review_eligibility.php",
-      "line": 422,
+      "line": 426,
       "mainLine": 404,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -2395,7 +2395,7 @@
     },
     {
       "file": "includes/functions/review_eligibility.php",
-      "line": 422,
+      "line": 426,
       "mainLine": 404,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -2406,7 +2406,7 @@
     },
     {
       "file": "includes/functions/review_eligibility.php",
-      "line": 422,
+      "line": 426,
       "mainLine": 404,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -2417,7 +2417,7 @@
     },
     {
       "file": "includes/functions/review_eligibility.php",
-      "line": 422,
+      "line": 426,
       "mainLine": 404,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -2428,7 +2428,7 @@
     },
     {
       "file": "includes/functions/review_eligibility.php",
-      "line": 447,
+      "line": 451,
       "mainLine": 428,
       "code": "missingType.return",
       "type": "ERROR",
@@ -2439,7 +2439,7 @@
     },
     {
       "file": "includes/functions/review_eligibility.php",
-      "line": 447,
+      "line": 451,
       "mainLine": 428,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -2450,7 +2450,7 @@
     },
     {
       "file": "includes/functions/review_eligibility.php",
-      "line": 474,
+      "line": 478,
       "mainLine": 454,
       "code": "missingType.return",
       "type": "ERROR",
@@ -2461,7 +2461,7 @@
     },
     {
       "file": "includes/functions/review_eligibility.php",
-      "line": 487,
+      "line": 491,
       "mainLine": 466,
       "code": "missingType.return",
       "type": "ERROR",
@@ -2472,7 +2472,7 @@
     },
     {
       "file": "includes/functions/review_eligibility.php",
-      "line": 487,
+      "line": 491,
       "mainLine": 466,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -2483,7 +2483,7 @@
     },
     {
       "file": "includes/functions/review_eligibility.php",
-      "line": 487,
+      "line": 491,
       "mainLine": 466,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -2494,7 +2494,7 @@
     },
     {
       "file": "includes/functions/review_eligibility.php",
-      "line": 507,
+      "line": 511,
       "mainLine": 485,
       "code": "missingType.return",
       "type": "ERROR",
@@ -2505,7 +2505,7 @@
     },
     {
       "file": "includes/functions/review_eligibility.php",
-      "line": 507,
+      "line": 511,
       "mainLine": 485,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -2516,7 +2516,7 @@
     },
     {
       "file": "includes/functions/review_eligibility.php",
-      "line": 542,
+      "line": 546,
       "mainLine": 519,
       "code": "missingType.return",
       "type": "ERROR",
@@ -2527,7 +2527,7 @@
     },
     {
       "file": "includes/functions/review_eligibility.php",
-      "line": 542,
+      "line": 546,
       "mainLine": 519,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -2538,7 +2538,7 @@
     },
     {
       "file": "includes/functions/review_eligibility.php",
-      "line": 542,
+      "line": 546,
       "mainLine": 519,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -2549,7 +2549,7 @@
     },
     {
       "file": "includes/functions/review_eligibility.php",
-      "line": 542,
+      "line": 546,
       "mainLine": 519,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -2560,7 +2560,7 @@
     },
     {
       "file": "includes/functions/review_eligibility.php",
-      "line": 623,
+      "line": 627,
       "mainLine": 599,
       "code": "missingType.return",
       "type": "ERROR",
@@ -2571,7 +2571,7 @@
     },
     {
       "file": "includes/functions/review_eligibility.php",
-      "line": 623,
+      "line": 627,
       "mainLine": 599,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -2582,7 +2582,7 @@
     },
     {
       "file": "includes/functions/review_eligibility.php",
-      "line": 623,
+      "line": 627,
       "mainLine": 599,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -2593,7 +2593,7 @@
     },
     {
       "file": "includes/functions/review_eligibility.php",
-      "line": 623,
+      "line": 627,
       "mainLine": 599,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -2604,7 +2604,7 @@
     },
     {
       "file": "includes/functions/review_eligibility.php",
-      "line": 741,
+      "line": 745,
       "mainLine": 716,
       "code": "missingType.return",
       "type": "ERROR",
@@ -2615,7 +2615,7 @@
     },
     {
       "file": "includes/functions/review_eligibility.php",
-      "line": 741,
+      "line": 745,
       "mainLine": 716,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -2626,7 +2626,7 @@
     },
     {
       "file": "includes/functions/review_eligibility.php",
-      "line": 741,
+      "line": 745,
       "mainLine": 716,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -2637,7 +2637,7 @@
     },
     {
       "file": "includes/functions/review_eligibility.php",
-      "line": 741,
+      "line": 745,
       "mainLine": 716,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -2648,7 +2648,7 @@
     },
     {
       "file": "includes/functions/review_eligibility.php",
-      "line": 853,
+      "line": 857,
       "mainLine": 827,
       "code": "missingType.return",
       "type": "ERROR",
@@ -2659,7 +2659,7 @@
     },
     {
       "file": "includes/functions/review_eligibility.php",
-      "line": 853,
+      "line": 857,
       "mainLine": 827,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -2670,7 +2670,7 @@
     },
     {
       "file": "includes/functions/review_eligibility.php",
-      "line": 863,
+      "line": 867,
       "mainLine": 836,
       "code": "missingType.return",
       "type": "ERROR",
@@ -2681,7 +2681,7 @@
     },
     {
       "file": "includes/functions/review_eligibility.php",
-      "line": 863,
+      "line": 867,
       "mainLine": 836,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -2692,7 +2692,7 @@
     },
     {
       "file": "includes/functions/review_eligibility.php",
-      "line": 863,
+      "line": 867,
       "mainLine": 836,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -2703,7 +2703,7 @@
     },
     {
       "file": "includes/functions/review_eligibility.php",
-      "line": 863,
+      "line": 867,
       "mainLine": 836,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -2714,7 +2714,7 @@
     },
     {
       "file": "includes/functions/review_eligibility.php",
-      "line": 898,
+      "line": 902,
       "mainLine": 870,
       "code": "missingType.return",
       "type": "ERROR",
@@ -2725,7 +2725,7 @@
     },
     {
       "file": "includes/functions/review_eligibility.php",
-      "line": 898,
+      "line": 902,
       "mainLine": 870,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -2736,7 +2736,7 @@
     },
     {
       "file": "includes/functions/review_eligibility.php",
-      "line": 898,
+      "line": 902,
       "mainLine": 870,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -2747,7 +2747,7 @@
     },
     {
       "file": "includes/functions/review_eligibility.php",
-      "line": 898,
+      "line": 902,
       "mainLine": 870,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -2758,7 +2758,7 @@
     },
     {
       "file": "includes/functions/review_eligibility.php",
-      "line": 1056,
+      "line": 1060,
       "mainLine": 1027,
       "code": "missingType.return",
       "type": "ERROR",
@@ -2769,7 +2769,7 @@
     },
     {
       "file": "includes/functions/review_eligibility.php",
-      "line": 1056,
+      "line": 1060,
       "mainLine": 1027,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -2780,7 +2780,7 @@
     },
     {
       "file": "includes/functions/review_eligibility.php",
-      "line": 1056,
+      "line": 1060,
       "mainLine": 1027,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -2791,7 +2791,7 @@
     },
     {
       "file": "includes/functions/review_eligibility.php",
-      "line": 1056,
+      "line": 1060,
       "mainLine": 1027,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -2802,7 +2802,7 @@
     },
     {
       "file": "includes/functions/review_eligibility.php",
-      "line": 1056,
+      "line": 1060,
       "mainLine": 1027,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -2813,7 +2813,7 @@
     },
     {
       "file": "includes/functions/review_eligibility.php",
-      "line": 1056,
+      "line": 1060,
       "mainLine": 1027,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -2824,7 +2824,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 84,
+      "line": 86,
       "mainLine": 71,
       "code": "missingType.return",
       "type": "ERROR",
@@ -2835,7 +2835,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 84,
+      "line": 86,
       "mainLine": 71,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -2846,7 +2846,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 90,
+      "line": 92,
       "mainLine": 76,
       "code": "missingType.return",
       "type": "ERROR",
@@ -2857,7 +2857,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 90,
+      "line": 92,
       "mainLine": 76,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -2868,7 +2868,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 90,
+      "line": 92,
       "mainLine": 76,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -2879,7 +2879,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 100,
+      "line": 102,
       "mainLine": 83,
       "code": "missingType.return",
       "type": "ERROR",
@@ -2890,7 +2890,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 100,
+      "line": 102,
       "mainLine": 83,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -2901,7 +2901,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 100,
+      "line": 102,
       "mainLine": 83,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -2912,7 +2912,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 118,
+      "line": 120,
       "mainLine": 98,
       "code": "missingType.return",
       "type": "ERROR",
@@ -2923,7 +2923,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 118,
+      "line": 120,
       "mainLine": 98,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -2934,7 +2934,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 118,
+      "line": 120,
       "mainLine": 98,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -2945,7 +2945,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 142,
+      "line": 144,
       "mainLine": 114,
       "code": "missingType.return",
       "type": "ERROR",
@@ -2956,7 +2956,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 142,
+      "line": 144,
       "mainLine": 114,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -2967,7 +2967,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 142,
+      "line": 144,
       "mainLine": 114,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -2978,7 +2978,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 161,
+      "line": 163,
       "mainLine": 130,
       "code": "missingType.return",
       "type": "ERROR",
@@ -2989,7 +2989,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 161,
+      "line": 163,
       "mainLine": 130,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -3000,7 +3000,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 161,
+      "line": 163,
       "mainLine": 130,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -3011,7 +3011,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 173,
+      "line": 175,
       "mainLine": 139,
       "code": "missingType.return",
       "type": "ERROR",
@@ -3022,7 +3022,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 173,
+      "line": 175,
       "mainLine": 139,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -3033,7 +3033,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 173,
+      "line": 175,
       "mainLine": 139,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -3044,7 +3044,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 173,
+      "line": 175,
       "mainLine": 139,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -3055,7 +3055,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 187,
+      "line": 189,
       "mainLine": 150,
       "code": "missingType.return",
       "type": "ERROR",
@@ -3066,7 +3066,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 196,
+      "line": 198,
       "mainLine": 156,
       "code": "missingType.return",
       "type": "ERROR",
@@ -3077,7 +3077,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 196,
+      "line": 198,
       "mainLine": 156,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -3088,7 +3088,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 196,
+      "line": 198,
       "mainLine": 156,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -3099,7 +3099,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 229,
+      "line": 231,
       "mainLine": 185,
       "code": "missingType.return",
       "type": "ERROR",
@@ -3110,7 +3110,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 240,
+      "line": 242,
       "mainLine": 193,
       "code": "missingType.return",
       "type": "ERROR",
@@ -3121,7 +3121,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 250,
+      "line": 252,
       "mainLine": 200,
       "code": "missingType.return",
       "type": "ERROR",
@@ -3132,7 +3132,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 250,
+      "line": 252,
       "mainLine": 200,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -3143,7 +3143,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 269,
+      "line": 271,
       "mainLine": 216,
       "code": "missingType.return",
       "type": "ERROR",
@@ -3154,7 +3154,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 269,
+      "line": 271,
       "mainLine": 216,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -3165,7 +3165,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 269,
+      "line": 271,
       "mainLine": 216,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -3176,7 +3176,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 269,
+      "line": 271,
       "mainLine": 216,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -3187,7 +3187,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 269,
+      "line": 271,
       "mainLine": 216,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -3198,7 +3198,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 292,
+      "line": 294,
       "mainLine": 236,
       "code": "missingType.return",
       "type": "ERROR",
@@ -3209,7 +3209,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 292,
+      "line": 294,
       "mainLine": 236,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -3220,7 +3220,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 292,
+      "line": 294,
       "mainLine": 236,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -3231,7 +3231,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 292,
+      "line": 294,
       "mainLine": 236,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -3242,7 +3242,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 292,
+      "line": 294,
       "mainLine": 236,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -3253,7 +3253,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 292,
+      "line": 294,
       "mainLine": 236,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -3264,7 +3264,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 300,
+      "line": 302,
       "mainLine": 243,
       "code": "missingType.return",
       "type": "ERROR",
@@ -3275,7 +3275,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 300,
+      "line": 302,
       "mainLine": 243,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -3286,7 +3286,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 300,
+      "line": 302,
       "mainLine": 243,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -3297,7 +3297,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 317,
+      "line": 319,
       "mainLine": 255,
       "code": "missingType.return",
       "type": "ERROR",
@@ -3308,7 +3308,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 317,
+      "line": 319,
       "mainLine": 255,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -3319,7 +3319,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 317,
+      "line": 319,
       "mainLine": 255,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -3330,7 +3330,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 317,
+      "line": 319,
       "mainLine": 255,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -3341,7 +3341,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 336,
+      "line": 338,
       "mainLine": 270,
       "code": "missingType.return",
       "type": "ERROR",
@@ -3352,7 +3352,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 336,
+      "line": 338,
       "mainLine": 270,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -3363,7 +3363,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 336,
+      "line": 338,
       "mainLine": 270,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -3374,7 +3374,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 336,
+      "line": 338,
       "mainLine": 270,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -3385,7 +3385,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 336,
+      "line": 338,
       "mainLine": 270,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -3396,7 +3396,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 427,
+      "line": 429,
       "mainLine": 337,
       "code": "missingType.return",
       "type": "ERROR",
@@ -3407,7 +3407,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 427,
+      "line": 429,
       "mainLine": 337,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -3418,7 +3418,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 442,
+      "line": 444,
       "mainLine": 345,
       "code": "missingType.return",
       "type": "ERROR",
@@ -3429,7 +3429,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 470,
+      "line": 472,
       "mainLine": 372,
       "code": "missingType.return",
       "type": "ERROR",
@@ -3440,7 +3440,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 470,
+      "line": 472,
       "mainLine": 372,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -3451,7 +3451,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 558,
+      "line": 560,
       "mainLine": 445,
       "code": "missingType.return",
       "type": "ERROR",
@@ -3462,7 +3462,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 558,
+      "line": 560,
       "mainLine": 445,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -3473,7 +3473,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 566,
+      "line": 568,
       "mainLine": 452,
       "code": "missingType.return",
       "type": "ERROR",
@@ -3484,7 +3484,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 566,
+      "line": 568,
       "mainLine": 452,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -3495,7 +3495,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 566,
+      "line": 568,
       "mainLine": 452,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -3506,7 +3506,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 566,
+      "line": 568,
       "mainLine": 452,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -3517,7 +3517,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 576,
+      "line": 578,
       "mainLine": 461,
       "code": "missingType.return",
       "type": "ERROR",
@@ -3528,7 +3528,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 576,
+      "line": 578,
       "mainLine": 461,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -3539,7 +3539,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 576,
+      "line": 578,
       "mainLine": 461,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -3550,7 +3550,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 576,
+      "line": 578,
       "mainLine": 461,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -3561,7 +3561,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 596,
+      "line": 598,
       "mainLine": 478,
       "code": "missingType.return",
       "type": "ERROR",
@@ -3572,7 +3572,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 610,
+      "line": 612,
       "mainLine": 489,
       "code": "missingType.return",
       "type": "ERROR",
@@ -3583,7 +3583,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 610,
+      "line": 612,
       "mainLine": 489,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -3594,7 +3594,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 610,
+      "line": 612,
       "mainLine": 489,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -3605,7 +3605,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 617,
+      "line": 619,
       "mainLine": 495,
       "code": "missingType.return",
       "type": "ERROR",
@@ -3616,7 +3616,7 @@
     },
     {
       "file": "includes/functions/review_eligibility_monitoring.php",
-      "line": 617,
+      "line": 619,
       "mainLine": 495,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -3637,7 +3637,7 @@
     },
     {
       "file": "includes/functions/reward_ledger.php",
-      "line": 350,
+      "line": 354,
       "mainLine": 343,
       "code": "missingType.return",
       "type": "ERROR",
@@ -3648,7 +3648,7 @@
     },
     {
       "file": "includes/functions/reward_ledger.php",
-      "line": 350,
+      "line": 354,
       "mainLine": 343,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -3659,7 +3659,7 @@
     },
     {
       "file": "includes/functions/reward_ledger.php",
-      "line": 350,
+      "line": 354,
       "mainLine": 343,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -3670,7 +3670,7 @@
     },
     {
       "file": "includes/functions/reward_ledger.php",
-      "line": 355,
+      "line": 359,
       "mainLine": 347,
       "code": "missingType.return",
       "type": "ERROR",
@@ -3681,7 +3681,7 @@
     },
     {
       "file": "includes/functions/reward_ledger.php",
-      "line": 355,
+      "line": 359,
       "mainLine": 347,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -3692,7 +3692,7 @@
     },
     {
       "file": "includes/functions/reward_ledger.php",
-      "line": 362,
+      "line": 366,
       "mainLine": 353,
       "code": "missingType.return",
       "type": "ERROR",
@@ -3703,7 +3703,7 @@
     },
     {
       "file": "includes/functions/reward_ledger.php",
-      "line": 362,
+      "line": 366,
       "mainLine": 353,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -3714,7 +3714,7 @@
     },
     {
       "file": "includes/functions/reward_ledger.php",
-      "line": 368,
+      "line": 372,
       "mainLine": 358,
       "code": "missingType.return",
       "type": "ERROR",
@@ -3725,7 +3725,7 @@
     },
     {
       "file": "includes/functions/reward_ledger.php",
-      "line": 368,
+      "line": 372,
       "mainLine": 358,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -3736,7 +3736,7 @@
     },
     {
       "file": "includes/functions/reward_ledger.php",
-      "line": 368,
+      "line": 372,
       "mainLine": 358,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -3747,7 +3747,7 @@
     },
     {
       "file": "includes/functions/reward_ledger.php",
-      "line": 380,
+      "line": 384,
       "mainLine": 369,
       "code": "missingType.return",
       "type": "ERROR",
@@ -3758,7 +3758,7 @@
     },
     {
       "file": "includes/functions/reward_ledger.php",
-      "line": 380,
+      "line": 384,
       "mainLine": 369,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -3769,7 +3769,7 @@
     },
     {
       "file": "includes/functions/reward_ledger.php",
-      "line": 1079,
+      "line": 1150,
       "mainLine": 1051,
       "code": "missingType.return",
       "type": "ERROR",
@@ -3780,7 +3780,7 @@
     },
     {
       "file": "includes/functions/reward_ledger.php",
-      "line": 1079,
+      "line": 1150,
       "mainLine": 1051,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -3791,7 +3791,7 @@
     },
     {
       "file": "includes/functions/reward_ledger.php",
-      "line": 1079,
+      "line": 1150,
       "mainLine": 1051,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -3802,7 +3802,7 @@
     },
     {
       "file": "includes/functions/reward_ledger.php",
-      "line": 1079,
+      "line": 1150,
       "mainLine": 1051,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -3979,7 +3979,7 @@
     },
     {
       "file": "includes/functions/taskhub.php",
-      "line": 134,
+      "line": 138,
       "mainLine": 127,
       "code": "missingType.return",
       "type": "ERROR",
@@ -3990,7 +3990,7 @@
     },
     {
       "file": "includes/functions/taskhub.php",
-      "line": 134,
+      "line": 138,
       "mainLine": 127,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -4001,7 +4001,7 @@
     },
     {
       "file": "includes/functions/taskhub.php",
-      "line": 140,
+      "line": 144,
       "mainLine": 132,
       "code": "missingType.return",
       "type": "ERROR",
@@ -4012,7 +4012,7 @@
     },
     {
       "file": "includes/functions/taskhub.php",
-      "line": 140,
+      "line": 144,
       "mainLine": 132,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -4023,7 +4023,7 @@
     },
     {
       "file": "includes/functions/taskhub.php",
-      "line": 165,
+      "line": 173,
       "mainLine": 155,
       "code": "missingType.return",
       "type": "ERROR",
@@ -4034,7 +4034,7 @@
     },
     {
       "file": "includes/functions/taskhub.php",
-      "line": 165,
+      "line": 173,
       "mainLine": 155,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -4045,7 +4045,7 @@
     },
     {
       "file": "includes/functions/taskhub.php",
-      "line": 919,
+      "line": 1000,
       "mainLine": 874,
       "code": "missingType.return",
       "type": "ERROR",
@@ -4056,7 +4056,7 @@
     },
     {
       "file": "includes/functions/taskhub.php",
-      "line": 2083,
+      "line": 2205,
       "mainLine": 2001,
       "code": "missingType.return",
       "type": "ERROR",
@@ -4067,7 +4067,7 @@
     },
     {
       "file": "includes/functions/taskhub.php",
-      "line": 2083,
+      "line": 2205,
       "mainLine": 2001,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -4078,7 +4078,7 @@
     },
     {
       "file": "includes/functions/taskhub.php",
-      "line": 2088,
+      "line": 2210,
       "mainLine": 2005,
       "code": "missingType.return",
       "type": "ERROR",
@@ -4089,7 +4089,7 @@
     },
     {
       "file": "includes/functions/taskhub.php",
-      "line": 2088,
+      "line": 2210,
       "mainLine": 2005,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -4298,7 +4298,7 @@
     },
     {
       "file": "includes/functions/user.php",
-      "line": 263,
+      "line": 279,
       "mainLine": 244,
       "code": "missingType.return",
       "type": "ERROR",
@@ -4309,7 +4309,7 @@
     },
     {
       "file": "includes/functions/user.php",
-      "line": 263,
+      "line": 279,
       "mainLine": 244,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -4320,7 +4320,7 @@
     },
     {
       "file": "includes/functions/user.php",
-      "line": 263,
+      "line": 279,
       "mainLine": 244,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -4331,7 +4331,7 @@
     },
     {
       "file": "includes/functions/user.php",
-      "line": 289,
+      "line": 305,
       "mainLine": 269,
       "code": "missingType.return",
       "type": "ERROR",
@@ -4342,7 +4342,7 @@
     },
     {
       "file": "includes/functions/user.php",
-      "line": 289,
+      "line": 305,
       "mainLine": 269,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -4353,7 +4353,7 @@
     },
     {
       "file": "includes/functions/user.php",
-      "line": 289,
+      "line": 305,
       "mainLine": 269,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -4364,7 +4364,7 @@
     },
     {
       "file": "includes/functions/user.php",
-      "line": 289,
+      "line": 305,
       "mainLine": 269,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -4375,7 +4375,7 @@
     },
     {
       "file": "includes/functions/user.php",
-      "line": 289,
+      "line": 305,
       "mainLine": 269,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -4386,7 +4386,7 @@
     },
     {
       "file": "includes/functions/user.php",
-      "line": 574,
+      "line": 596,
       "mainLine": 549,
       "code": "missingType.return",
       "type": "ERROR",
@@ -4397,7 +4397,7 @@
     },
     {
       "file": "includes/functions/user.php",
-      "line": 583,
+      "line": 605,
       "mainLine": 557,
       "code": "missingType.return",
       "type": "ERROR",
@@ -4408,7 +4408,7 @@
     },
     {
       "file": "includes/functions/user.php",
-      "line": 583,
+      "line": 605,
       "mainLine": 557,
       "code": "missingType.parameter",
       "type": "ERROR",
@@ -4419,7 +4419,7 @@
     },
     {
       "file": "includes/functions/user.php",
-      "line": 910,
+      "line": 945,
       "mainLine": 876,
       "code": "missingType.return",
       "type": "ERROR",
@@ -4804,7 +4804,7 @@
     },
     {
       "file": "includes/functions/widget.php",
-      "line": 394,
+      "line": 398,
       "mainLine": 375,
       "code": "missingType.return",
       "type": "ERROR",

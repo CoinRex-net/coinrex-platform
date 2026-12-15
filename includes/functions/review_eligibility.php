@@ -30,6 +30,9 @@ function reviewEligibilityEnv($key, $default = '')
     return is_string($file_value) && trim($file_value) !== '' ? trim($file_value) : $default;
 }
 
+/**
+ * @return bool|null
+ */
 function ensureReviewEligibilitySchema(?PDO $db = null)
 {
     // Restored schemas are managed separately from application requests.
@@ -39,7 +42,7 @@ function ensureReviewEligibilitySchema(?PDO $db = null)
 
     static $ready = false;
     if ($ready) {
-        return;
+        return null;
     }
 
     $db = $db ?: getDBConnection();
@@ -154,6 +157,7 @@ function ensureReviewEligibilitySchema(?PDO $db = null)
     }
 
     $ready = true;
+    return null;
 }
 
 function reviewEligibilityFindWalletReviewUsage(PDO $db, $wallet_address, $exclude_review_id = 0, $project_id = 0)

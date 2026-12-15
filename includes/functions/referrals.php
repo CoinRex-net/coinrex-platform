@@ -23,6 +23,10 @@ function generateReferralCode($length = 8)
     return $code;
 }
 
+/**
+ * @param int|float|string|bool|null $max_attempts
+ * @return string
+ */
 function generateUniqueReferralCode(?PDO $db = null, $max_attempts = 10)
 {
     $db = $db ?: getDBConnection();
@@ -111,6 +115,10 @@ function getReferralReviewStatusClass($status)
     return 'status-pending';
 }
 
+/**
+ * @param int|float|string|bool|null $user_id
+ * @return int
+ */
 function getCompletedTaskHubDaysCount($user_id, ?PDO $db = null)
 {
     $db = $db ?: getDBConnection();
@@ -127,6 +135,10 @@ function getCompletedTaskHubDaysCount($user_id, ?PDO $db = null)
     return $completed_days;
 }
 
+/**
+ * @param int|float|string|bool|null $user_id
+ * @return bool
+ */
 function canReferralBecomeValid($user_id, ?PDO $db = null)
 {
     $db = $db ?: getDBConnection();
@@ -145,7 +157,10 @@ function calculateReferralCommissionAmount($referrer_level, $reward_amount)
     return round(($reward_amount * $rate) / 100, 2);
 }
 
-/** @return array */
+/**
+ * @return array
+ * @param int|float|string|bool|null $user_id
+ */
 function evaluateReferralAbuseRisk($user_id, ?PDO $db = null)
 {
     $db = $db ?: getDBConnection();
@@ -244,7 +259,14 @@ function evaluateReferralAbuseRisk($user_id, ?PDO $db = null)
     ];
 }
 
-/** @return bool */
+/**
+ * @return bool
+ * @param string|int|float|bool|\Stringable|null $flag_reason
+ * @param string|int|float|bool|\Stringable|null $qualified_at
+ * @param int|float|string|bool|null $reviewed_by
+ * @param string|int|float|bool|\Stringable|null $status
+ * @param int|float|string|bool|null $user_id
+ */
 function updateReferralReviewState($user_id, $status, $qualified_at = null, $flag_reason = null, $reviewed_by = null, ?PDO $db = null)
 {
     $db = $db ?: getDBConnection();
@@ -279,6 +301,13 @@ function updateReferralReviewState($user_id, $status, $qualified_at = null, $fla
     return true;
 }
 
+/**
+ * @param string|int|float|bool|\Stringable|null $decision
+ * @param string|int|float|bool|\Stringable|null $flag_reason
+ * @param int|float|string|bool|null $reviewed_by
+ * @param int|float|string|bool|null $user_id
+ * @return bool
+ */
 function applyReferralDecision($user_id, $decision, $reviewed_by = null, $flag_reason = null, ?PDO $db = null)
 {
     $db = $db ?: getDBConnection();
@@ -348,6 +377,10 @@ function applyReferralDecision($user_id, $decision, $reviewed_by = null, $flag_r
     }
 }
 
+/**
+ * @param int|float|string|bool|null $user_id
+ * @return bool|string
+ */
 function maybeActivateReferralQualification($user_id, ?PDO $db = null)
 {
     $db = $db ?: getDBConnection();
@@ -410,6 +443,12 @@ function maybeActivateReferralQualification($user_id, ?PDO $db = null)
     return true;
 }
 
+/**
+ * @param string|int|float|bool|\Stringable|null $origin
+ * @param int|float|string|bool|null $referred_user_id
+ * @param int|float|string|bool|null $reward_amount
+ * @return float
+ */
 function creditReferralCommission($referred_user_id, $reward_amount, $origin, ?PDO $db = null)
 {
     $db = $db ?: getDBConnection();
@@ -468,6 +507,12 @@ function creditReferralCommission($referred_user_id, $reward_amount, $origin, ?P
     return $commission;
 }
 
+/**
+ * @param string|int|float|bool|\Stringable|null $origin
+ * @param int|float|string|bool|null $referred_user_id
+ * @param int|float|string|bool|null $reward_amount
+ * @return float
+ */
 function reverseReferralCommission($referred_user_id, $reward_amount, $origin, ?PDO $db = null)
 {
     $db = $db ?: getDBConnection();
@@ -519,16 +564,30 @@ function reverseReferralCommission($referred_user_id, $reward_amount, $origin, ?
     return $commission;
 }
 
+/**
+ * @param int|float|string|bool|null $review_user_id
+ * @param int|float|string|bool|null $reward_amount
+ * @return float
+ */
 function creditReferralCommissionForReview($review_user_id, $reward_amount, ?PDO $db = null)
 {
     return creditReferralCommission($review_user_id, $reward_amount, 'review', $db);
 }
 
+/**
+ * @param int|float|string|bool|null $review_user_id
+ * @param int|float|string|bool|null $reward_amount
+ * @return float
+ */
 function reverseReferralCommissionForReview($review_user_id, $reward_amount, ?PDO $db = null)
 {
     return reverseReferralCommission($review_user_id, $reward_amount, 'review', $db);
 }
 
+/**
+ * @param int|float|string|bool|null $referrer_id
+ * @return array
+ */
 function getUserReferralList($referrer_id, ?PDO $db = null)
 {
     $db = $db ?: getDBConnection();

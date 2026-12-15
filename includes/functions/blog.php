@@ -111,7 +111,7 @@ function blogUploadFeaturedImage(array $file, string $current = ''): string
         throw new RuntimeException('Post image must be a valid JPG, PNG, or WebP image.');
     }
 
-    $mime = (string) ($info['mime'] ?? '');
+    $mime = (string) $info['mime'];
     $loaders = [
         'image/jpeg' => 'imagecreatefromjpeg',
         'image/png' => 'imagecreatefrompng',
@@ -229,7 +229,9 @@ function blogGetAdByPlacement(PDO $db, string $placement): ?array
 }
 
 function blogRenderSponsorSpotlight(?array $ad, string $surface = 'hub', string $label = 'Sponsor spotlight'): string {
-    if (!$ad) return '';
+    if (!$ad) {
+        return '';
+    }
 
     $surface = preg_replace('/[^a-z0-9_-]/i', '', $surface) ?: 'hub';
     $type = (string) ($ad['ad_type'] ?? 'text');
