@@ -1,3 +1,7 @@
+<?php
+
+// Static HTML partial.
+?>
 <!-- Greeting Modal (shown on check-in) -->
 <div class="taskhub-greeting-modal" id="taskhubGreetingModal" hidden>
     <div class="taskhub-greeting-backdrop" data-greeting-close></div>

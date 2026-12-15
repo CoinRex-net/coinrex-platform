@@ -1,3 +1,7 @@
+<?php
+
+// Static HTML partial.
+?>
 <!-- Mystery Box Modal (Day 10) -->
 <div class="taskhub-mystery-modal" id="taskhubMysteryModal" hidden>
     <div class="taskhub-mystery-backdrop" data-mystery-close></div>
