@@ -64,7 +64,7 @@ $wallet_meta_keywords = $wallet_meta_keywords !== ''
             </a>
         </div>
         <div class="wallet-nav-links">
-            <?php foreach ($wallet_navigation_items as $wallet_nav_item): ?>
+            <?php foreach (($wallet_navigation_items ?? []) as $wallet_nav_item) : ?>
                 <?php if ((int) ($wallet_nav_item['is_enabled'] ?? 1) !== 1) { continue; } ?>
                 <a href="<?php echo htmlspecialchars((string) ($wallet_nav_item['admin_route_hint'] ?? '#'), ENT_QUOTES, 'UTF-8'); ?>" class="wallet-nav-link">
                     <?php if (trim((string) ($wallet_nav_item['icon_class'] ?? '')) !== ''): ?>

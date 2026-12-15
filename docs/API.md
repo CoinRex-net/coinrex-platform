@@ -106,6 +106,8 @@ Common response format:
 
 ## RexLink
 
+The v1.0.1 configuration APIs (network metadata and wallet-scoped cloud backups) are documented in [REXLINK_V1_0_1.md](REXLINK_V1_0_1.md). They require the updated Node service; PHP aliases provide a fixed loopback bridge.
+
 RexLink is the wallet-linking and approval companion for CoinRex. These endpoints are the session, pairing, and approval foundation only: no private keys, seed phrases, custody, real signing, or on-chain broadcasts are implemented.
 
 The canonical browser integration is documented in [`REXLINK_SDK.md`](REXLINK_SDK.md). Clean Node routes are available under `/api/v1`; the legacy `.php`-shaped routes remain compatible with the mobile wallet.

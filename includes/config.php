@@ -4,6 +4,15 @@
  * Location: /coinrex/includes/config.php
  */
 
+// Indexing policy complements authorization; it does not grant access.
+require_once __DIR__ . '/seo.php';
+if (PHP_SAPI !== 'cli') {
+    $seoScript = (string) ($_SERVER['SCRIPT_NAME'] ?? '');
+    if (coinrexSeoPrivateRequest($seoScript)) {
+        header('X-Robots-Tag: noindex, nofollow', true);
+    }
+}
+
 // Local environment file loader
 if (!function_exists('coinrexLoadEnvFile')) {
     function coinrexLoadEnvFile($path) {
@@ -131,7 +140,7 @@ define('LOCAL_TEST_MODE', TESTING_MODE);
 
 // Error Reporting
 if ($is_production) {
-    error_reporting(E_ALL & ~E_NOTICE & ~E_DEPRECATED & ~E_STRICT);
+    error_reporting(E_ALL & ~E_NOTICE & ~E_DEPRECATED & ~(PHP_VERSION_ID < 80400 ? E_STRICT : 0));
     ini_set('display_errors', '0');
     ini_set('log_errors', '1');
 } else {
@@ -225,13 +234,8 @@ if (!defined('COINREX_SKIP_SESSION_INIT') && session_status() === PHP_SESSION_NO
         $session_file = rtrim((string) session_save_path(), "\\/") . DIRECTORY_SEPARATOR . 'sess_' . $incoming_session_id;
         if (
             !is_file($session_file)
-            || (
-                is_file($session_file)
-                && (
-                    !is_readable($session_file)
-                    || !is_writable($session_file)
-                )
-            )
+            || !is_readable($session_file)
+            || !is_writable($session_file)
         ) {
             session_id(bin2hex(random_bytes(16)));
         }
@@ -312,7 +316,7 @@ if ($rexlink_node_api_base_url === '') {
     $rexlink_node_host = (string) (parse_url(BASE_URL, PHP_URL_HOST) ?: preg_replace('/:\\d+$/', '', $host));
     $rexlink_node_api_base_url = $rexlink_node_scheme . '://' . $rexlink_node_host . ':' . $rexlink_node_api_port;
 }
-$rexlink_node_api_base_url = $rexlink_node_api_base_url !== '' ? rtrim($rexlink_node_api_base_url, '/') : '';
+$rexlink_node_api_base_url = rtrim($rexlink_node_api_base_url, '/');
 define('REXLINK_NODE_API_BASE_URL', $rexlink_node_api_base_url);
 define('REXLINK_AUTH_BRIDGE_URL', BASE_URL . '/auth/rexlink_bridge.php');
 define('ASSETS_URL', BASE_URL . '/assets');

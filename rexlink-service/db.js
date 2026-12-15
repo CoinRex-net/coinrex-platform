@@ -1,5 +1,6 @@
 const mysql = require('mysql2/promise');
 const config = require('./config');
+const validateSchema = require('./lib/schema-check');
 
 const pool = mysql.createPool(config.db);
 
@@ -39,6 +40,7 @@ async function ensureColumn(table, column, ddl) {
 }
 
 async function ensureSchema() {
+  if (!config.autoMigrate) return validateSchema({ query });
   // Create rex_signer_apps table for multi-app support
   await query(`
     CREATE TABLE IF NOT EXISTS rex_signer_apps (

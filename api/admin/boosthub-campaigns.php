@@ -1,4 +1,5 @@
 <?php
+
 require_once __DIR__ . '/../_bootstrap.php';
 require_once dirname(__DIR__, 2) . '/admin/includes/config.php';
 header('Content-Type: application/json; charset=utf-8');
@@ -11,15 +12,20 @@ $db = getDBConnection();
 try {
     $method = strtoupper((string) ($_SERVER['REQUEST_METHOD'] ?? 'GET'));
     $action = trim((string) ($_REQUEST['action'] ?? $_REQUEST['action_type'] ?? 'list'));
-    if ($method === 'GET') { boostHubCampaignAdminGet($action, $db); }
-    if ($method === 'POST') { boostHubCampaignAdminPost($action, $db, getCurrentAdmin()); }
+    if ($method === 'GET') {
+        boostHubCampaignAdminGet($action, $db);
+    }
+    if ($method === 'POST') {
+        boostHubCampaignAdminPost($action, $db, getCurrentAdmin());
+    }
     throw new RuntimeException('Method not allowed.');
 } catch (Throwable $e) {
     http_response_code(422);
     echo json_encode(['success' => false, 'error' => $e->getMessage()]);
 }
 
-function boostHubCampaignAdminGet(string $action, PDO $db): void {
+function boostHubCampaignAdminGet(string $action, PDO $db): void
+{
     if ($action === 'analytics') {
         echo json_encode(['success' => true, 'data' => boostHubCampaignAnalytics((int) ($_GET['id'] ?? 0), $db)]);
         exit;
@@ -34,25 +40,31 @@ function boostHubCampaignAdminGet(string $action, PDO $db): void {
     exit;
 }
 
-function boostHubCampaignAdminPost(string $action, PDO $db, array $admin): void {
+function boostHubCampaignAdminPost(string $action, PDO $db, array $admin): void
+{
     if (!ensureBoostHubCampaignSchema($db)) {
         throw new RuntimeException('BoostHub campaign database setup is unavailable. Apply database/migrations/2026_08_31_boosthub_partner_campaigns.sql.');
     }
     if ($action === 'status') {
         $id = (int) ($_POST['id'] ?? 0);
         $status = trim((string) ($_POST['status'] ?? ''));
-        if ($id < 1 || !in_array($status, boostHubCampaignStatuses(), true)) { throw new RuntimeException('Invalid campaign status.'); }
+        if ($id < 1 || !in_array($status, boostHubCampaignStatuses(), true)) {
+            throw new RuntimeException('Invalid campaign status.');
+        }
         $q = $db->prepare('UPDATE boosthub_campaigns SET status=:status WHERE id=:id');
         $q->execute(['status' => $status, 'id' => $id]);
         logAdminActivity((int) $admin['id'], 'boosthub_campaign_status', 'boosthub_campaign', (string) $id, $status);
         echo json_encode(['success' => true, 'message' => 'Campaign status updated.']);
         exit;
     }
-    if ($action !== 'save') { throw new RuntimeException('Unknown action.'); }
+    if ($action !== 'save') {
+        throw new RuntimeException('Unknown action.');
+    }
     boostHubCampaignAdminSave($db, $admin);
 }
 
-function boostHubCampaignAdminSave(PDO $db, array $admin): void {
+function boostHubCampaignAdminSave(PDO $db, array $admin): void
+{
     $id = (int) ($_POST['id'] ?? 0);
     $name = trim((string) ($_POST['campaign_name'] ?? ''));
     $project = trim((string) ($_POST['project_name'] ?? ''));
@@ -67,9 +79,15 @@ function boostHubCampaignAdminSave(PDO $db, array $admin): void {
     $end = boostHubCampaignAdminDateTime((string) ($_POST['end_at'] ?? ''));
     $max = (int) ($_POST['max_participants'] ?? 0);
     $status = trim((string) ($_POST['status'] ?? 'draft'));
-    if ($name === '' || $project === '' || !$start || !$end || $max < 1) { throw new RuntimeException('Name, project, dates, and capacity are required.'); }
-    if (strtotime($end) < strtotime($start)) { throw new RuntimeException('Campaign end must be after its start.'); }
-    if (!in_array($status, boostHubCampaignStatuses(), true)) { throw new RuntimeException('Invalid campaign status.'); }
+    if ($name === '' || $project === '' || !$start || !$end || $max < 1) {
+        throw new RuntimeException('Name, project, dates, and capacity are required.');
+    }
+    if (strtotime($end) < strtotime($start)) {
+        throw new RuntimeException('Campaign end must be after its start.');
+    }
+    if (!in_array($status, boostHubCampaignStatuses(), true)) {
+        throw new RuntimeException('Invalid campaign status.');
+    }
     $popupCtaUrl = trim((string) ($_POST['landing_popup_cta_url'] ?? ''));
     foreach ([$website, $logo, $cover, $popupBanner, $popupCtaUrl] as $url) {
         $scheme = strtolower((string) parse_url($url, PHP_URL_SCHEME));
@@ -82,26 +100,58 @@ function boostHubCampaignAdminSave(PDO $db, array $admin): void {
     $popupTitle = trim((string) ($_POST['landing_popup_title'] ?? ''));
     $popupMessage = trim((string) ($_POST['landing_popup_message'] ?? ''));
     $popupCtaLabel = trim((string) ($_POST['landing_popup_cta_label'] ?? ''));
-    boostHubCampaignAdminPersist($db, $admin, $id, compact('name','project','website','logo','cover','start','end','max','status','popupEnabled','popupVersion','popupTitle','popupMessage','popupCtaLabel','popupCtaUrl','popupBanner'));
+    boostHubCampaignAdminPersist(
+        $db,
+        $admin,
+        $id,
+        compact(
+            'name',
+            'project',
+            'website',
+            'logo',
+            'cover',
+            'start',
+            'end',
+            'max',
+            'status',
+            'popupEnabled',
+            'popupVersion',
+            'popupTitle',
+            'popupMessage',
+            'popupCtaLabel',
+            'popupCtaUrl',
+            'popupBanner'
+        )
+    );
 }
 
-function boostHubCampaignAdminDateTime(string $value): string {
+function boostHubCampaignAdminDateTime(string $value): string
+{
     return boostHubCampaignStorageDateTime($value);
 }
 
-function boostHubCampaignAdminLogoUpload(?array $file, string $current): string {
+function boostHubCampaignAdminLogoUpload(?array $file, string $current): string
+{
     $error = (int) ($file['error'] ?? UPLOAD_ERR_NO_FILE);
-    if ($error === UPLOAD_ERR_NO_FILE) { return $current; }
-    if ($error !== UPLOAD_ERR_OK) { throw new RuntimeException('The logo upload did not complete. Please choose the file again.'); }
+    if ($error === UPLOAD_ERR_NO_FILE) {
+        return $current;
+    }
+    if ($error !== UPLOAD_ERR_OK) {
+        throw new RuntimeException('The logo upload did not complete. Please choose the file again.');
+    }
     if ((int) ($file['size'] ?? 0) < 1 || (int) $file['size'] > 2 * 1024 * 1024) {
         throw new RuntimeException('Campaign logo must be 2 MB or smaller.');
     }
     $temporary = (string) ($file['tmp_name'] ?? '');
-    if ($temporary === '' || !is_uploaded_file($temporary)) { throw new RuntimeException('Invalid campaign logo upload.'); }
+    if ($temporary === '' || !is_uploaded_file($temporary)) {
+        throw new RuntimeException('Invalid campaign logo upload.');
+    }
 
     $mime = (string) (new finfo(FILEINFO_MIME_TYPE))->file($temporary);
     $extensions = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'];
-    if (!isset($extensions[$mime])) { throw new RuntimeException('Campaign logo must be a JPG, PNG, or WebP image.'); }
+    if (!isset($extensions[$mime])) {
+        throw new RuntimeException('Campaign logo must be a JPG, PNG, or WebP image.');
+    }
     $dimensions = @getimagesize($temporary);
     if (!$dimensions || $dimensions[0] < 1 || $dimensions[1] < 1 || $dimensions[0] > 4096 || $dimensions[1] > 4096) {
         throw new RuntimeException('Campaign logo dimensions must be between 1 and 4096 pixels.');
@@ -118,19 +168,28 @@ function boostHubCampaignAdminLogoUpload(?array $file, string $current): string 
     return rtrim(ASSETS_URL, '/') . '/uploads/campaign-logos/' . $filename;
 }
 
-function boostHubCampaignAdminPopupBannerUpload(?array $file, string $current): string {
+function boostHubCampaignAdminPopupBannerUpload(?array $file, string $current): string
+{
     $error = (int) ($file['error'] ?? UPLOAD_ERR_NO_FILE);
-    if ($error === UPLOAD_ERR_NO_FILE) { return $current; }
-    if ($error !== UPLOAD_ERR_OK) { throw new RuntimeException('The popup banner upload did not complete. Please choose the file again.'); }
+    if ($error === UPLOAD_ERR_NO_FILE) {
+        return $current;
+    }
+    if ($error !== UPLOAD_ERR_OK) {
+        throw new RuntimeException('The popup banner upload did not complete. Please choose the file again.');
+    }
     if ((int) ($file['size'] ?? 0) < 1 || (int) $file['size'] > 5 * 1024 * 1024) {
         throw new RuntimeException('Popup banner must be 5 MB or smaller.');
     }
     $temporary = (string) ($file['tmp_name'] ?? '');
-    if ($temporary === '' || !is_uploaded_file($temporary)) { throw new RuntimeException('Invalid popup banner upload.'); }
+    if ($temporary === '' || !is_uploaded_file($temporary)) {
+        throw new RuntimeException('Invalid popup banner upload.');
+    }
 
     $mime = (string) (new finfo(FILEINFO_MIME_TYPE))->file($temporary);
     $extensions = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'];
-    if (!isset($extensions[$mime])) { throw new RuntimeException('Popup banner must be a JPG, PNG, or WebP image.'); }
+    if (!isset($extensions[$mime])) {
+        throw new RuntimeException('Popup banner must be a JPG, PNG, or WebP image.');
+    }
     $dimensions = @getimagesize($temporary);
     if (!$dimensions || $dimensions[0] < 1 || $dimensions[1] < 1 || $dimensions[0] > 6000 || $dimensions[1] > 6000) {
         throw new RuntimeException('Popup banner dimensions must be between 1 and 6000 pixels.');
@@ -146,19 +205,28 @@ function boostHubCampaignAdminPopupBannerUpload(?array $file, string $current): 
     }
     return rtrim(ASSETS_URL, '/') . '/uploads/campaign-popups/' . $filename;
 }
-function boostHubCampaignAdminCoverUpload(?array $file, string $current): string {
+function boostHubCampaignAdminCoverUpload(?array $file, string $current): string
+{
     $error = (int) ($file['error'] ?? UPLOAD_ERR_NO_FILE);
-    if ($error === UPLOAD_ERR_NO_FILE) { return $current; }
-    if ($error !== UPLOAD_ERR_OK) { throw new RuntimeException('The cover upload did not complete. Please choose the file again.'); }
+    if ($error === UPLOAD_ERR_NO_FILE) {
+        return $current;
+    }
+    if ($error !== UPLOAD_ERR_OK) {
+        throw new RuntimeException('The cover upload did not complete. Please choose the file again.');
+    }
     if ((int) ($file['size'] ?? 0) < 1 || (int) $file['size'] > 5 * 1024 * 1024) {
         throw new RuntimeException('Campaign cover must be 5 MB or smaller.');
     }
     $temporary = (string) ($file['tmp_name'] ?? '');
-    if ($temporary === '' || !is_uploaded_file($temporary)) { throw new RuntimeException('Invalid campaign cover upload.'); }
+    if ($temporary === '' || !is_uploaded_file($temporary)) {
+        throw new RuntimeException('Invalid campaign cover upload.');
+    }
 
     $mime = (string) (new finfo(FILEINFO_MIME_TYPE))->file($temporary);
     $extensions = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'];
-    if (!isset($extensions[$mime])) { throw new RuntimeException('Campaign cover must be a JPG, PNG, or WebP image.'); }
+    if (!isset($extensions[$mime])) {
+        throw new RuntimeException('Campaign cover must be a JPG, PNG, or WebP image.');
+    }
     $dimensions = @getimagesize($temporary);
     if (!$dimensions || $dimensions[0] < 1 || $dimensions[1] < 1 || $dimensions[0] > 6000 || $dimensions[1] > 6000) {
         throw new RuntimeException('Campaign cover dimensions must be between 1 and 6000 pixels.');
@@ -175,7 +243,8 @@ function boostHubCampaignAdminCoverUpload(?array $file, string $current): string
     return rtrim(ASSETS_URL, '/') . '/uploads/campaign-covers/' . $filename;
 }
 
-function boostHubCampaignAdminPersist(PDO $db, array $admin, int $id, array $v): void {
+function boostHubCampaignAdminPersist(PDO $db, array $admin, int $id, array $v): void
+{
     $v['description'] = trim((string) ($_POST['short_description'] ?? ''));
     $v['notes'] = trim((string) ($_POST['internal_notes'] ?? ''));
     if ($id > 0) {

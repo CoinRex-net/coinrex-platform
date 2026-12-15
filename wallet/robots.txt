@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /includes/
+Disallow: /apk/
+Disallow: /download.php
+
+Sitemap: https://wallet.coinrex.xyz/sitemap.xml

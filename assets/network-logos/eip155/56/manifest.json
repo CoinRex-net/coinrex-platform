@@ -1,0 +1,10 @@
+{
+  "chainId": 56,
+  "name": "BNB Smart Chain Mainnet",
+  "nativeSymbol": "BNB",
+  "nativeDecimals": 18,
+  "explorerUrl": "https://bscscan.com",
+  "logoPath": "eip155/56/bnb-smart-chain-mainnet.png",
+  "sourceUrl": "https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/smartchain/info/logo.png",
+  "updatedAt": "2026-12-05T08:59:06.272Z"
+}

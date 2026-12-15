@@ -13,7 +13,7 @@ function loadEnvFile(filePath) {
     if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) {
       value = value.slice(1, -1);
     }
-    process.env[key] = value;
+    if (!(key in process.env)) process.env[key] = value;
   }
 }
 
@@ -23,7 +23,8 @@ loadEnvFile(path.join(rootDir, '.env.local'));
 
 const publicBase = String(process.env.COINREX_PUBLIC_BASE_URL || 'http://localhost/coinrex').replace(/\/+$/, '');
 const apiPort = Number(process.env.REXLINK_API_PORT || 18083);
-const apiHost = String(process.env.REXLINK_API_HOST || '0.0.0.0').trim() || '0.0.0.0';
+const apiHost = String(process.env.REXLINK_API_HOST || '127.0.0.1').trim() || '127.0.0.1';
+const production = /^(production|prod)$/i.test(String(process.env.COINREX_ENV || ''));
 function defaultNodePublicApiUrl() {
   try {
     const url = new URL(publicBase);
@@ -43,6 +44,10 @@ function resolvePublicApiUrl() {
 module.exports = {
   rootDir,
   environment: String(process.env.COINREX_ENV || 'development').trim().toLowerCase(),
+  autoMigrate: !production && !/^(0|false|no|off)$/i.test(String(process.env.REXLINK_AUTO_MIGRATE || 'true')),
+  backgroundTasks: !/^(0|false|no|off)$/i.test(String(process.env.REXLINK_BACKGROUND_TASKS || 'true')),
+  claimsEnabled: /^(1|true|yes|on)$/i.test(String(process.env.REXLINK_CLAIMS_ENABLED || 'false')),
+  allowedOrigins: String(process.env.REXLINK_ALLOWED_ORIGINS || publicBase).split(',').map(value => value.trim()).filter(Boolean),
   host: apiHost,
   port: apiPort,
   publicApiUrl: String(resolvePublicApiUrl()).replace(/\/+$/, ''),
@@ -54,7 +59,7 @@ module.exports = {
     user: process.env.COINREX_DB_USER || 'root',
     password: process.env.COINREX_DB_PASS || '',
     waitForConnections: true,
-    connectionLimit: 10,
+    connectionLimit: Math.max(1, Math.min(10, Number(process.env.REXLINK_DB_CONNECTION_LIMIT || 2))),
     charset: 'utf8mb4',
   },
   realtimeSecret: process.env.COINREX_REALTIME_SECRET || process.env.COINREX_ENCRYPTION_KEY || process.env.COINREX_CSRF_KEY || 'coinrex-dev-realtime-secret',

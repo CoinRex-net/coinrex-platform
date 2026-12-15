@@ -1,4 +1,10 @@
 <?php
+// Legacy public wallet documents now have a single canonical home.
+if (in_array($_SERVER['REQUEST_METHOD'] ?? 'GET', ['GET', 'HEAD'], true)) {
+    header('Location: https://wallet.coinrex.xyz/terms.php', true, 301);
+    exit;
+}
+
 /**
  * Wallet Platform - Terms of Service Page
  * Location: /coinrex/public/wallet_terms.php

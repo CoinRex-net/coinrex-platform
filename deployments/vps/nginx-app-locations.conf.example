@@ -1,0 +1,70 @@
+# DRAFT: syntax checked in isolation, not installed on the live site.
+# Merge into BOTH applicable CloudPanel server blocks before generic static/PHP
+# locations. Keep CloudPanel TLS, proxy headers, PHP upstream and PHP_VALUE.
+# Before activation set the document root to the reviewed release's web/ path.
+autoindex off;
+
+location ~ (^|/)\.(?!well-known(?:/|$)) { return 404; }
+location ~* (^|/)(?:includes|vendor|src|config|cache|logs|node_modules|contracts|database|deployments|docs|realtime|rex-wallet|rexlink-service|scripts|test|tests|tools|SaafKhata|land-measurer-app)(?:/|$) { return 404; }
+location ~* (^|/)(?:composer\.(?:json|lock|phar)|package(?:-lock)?\.json|phpunit\.xml(?:\.dist)?|phpstan\.neon(?:\.dist)?|phpcs\.xml(?:\.dist)?|(?:README|CHANGELOG|CONTRIBUTING|SECURITY)\.md|error_log)$ { return 404; }
+location ~* \.(?:zip|tar|gz|rar|sql|bak|apk|log|ini|conf|ya?ml|map)$ { return 404; }
+
+# Uploaded content is always handled statically; never by PHP-FPM.
+# Apply these protections before any static-file regex in CloudPanel.
+location ^~ /uploads/ {
+    if ($uri !~* \.(?:jpe?g|png|gif|webp|avif|pdf)$) { return 404; }
+    add_header X-Content-Type-Options nosniff always;
+    add_header Content-Security-Policy "sandbox" always;
+    try_files $uri =404;
+}
+location ^~ /assets/uploads/ {
+    if ($uri !~* \.(?:jpe?g|png|gif|webp|avif|pdf)$) { return 404; }
+    add_header X-Content-Type-Options nosniff always;
+    add_header Content-Security-Policy "sandbox" always;
+    try_files $uri =404;
+}
+location ^~ /devhub/projects/logos/ {
+    if ($uri !~* \.(?:jpe?g|png|gif|webp|avif)$) { return 404; }
+    add_header X-Content-Type-Options nosniff always;
+    add_header Content-Security-Policy "sandbox" always;
+    try_files $uri =404;
+}
+location ^~ /wallet/apk/ { return 404; }
+location /assets/ { try_files $uri =404; }
+
+rewrite ^/robots\.txt$ /robots.php last;
+rewrite ^/sitemap\.xml$ /sitemap.php last;
+rewrite ^/(?:public/)?blog-post\.php/what-is-blockchain-simple-guide-coinrex-beginners/?$ /blog-post.php/what-is-blockchain-a-simple-guide-for-coinrex-beginners permanent;
+rewrite ^/(?:public/)?blog-post\.php/(.+)$ /public/blog-post.php?slug=$1 last;
+rewrite ^/api/rex-signer/api/v1/health/?$ /api/rex-signer/api/v1/health.php last;
+rewrite ^/api/rex-signer/api/v1/pairing/complete/?$ /api/rex-signer/api/v1/pairing/complete.php last;
+rewrite ^/api/rex-signer/api/v1/pairing/cancel/?$ /api/rex-signer/api/v1/pairing/cancel.php last;
+rewrite ^/api/rex-signer/?$ /api/rex-signer/networks.php last;
+rewrite ^/api/rex-signer/api/rex-signer/(.+)$ /api/rex-signer/$1 last;
+location = /wallet/index.php { return 301 /wallet/$is_args$args; }
+location /api/v1/ { try_files $uri $uri/ @coinrex_api_v1; }
+location @coinrex_api_v1 { rewrite ^/api/v1/(.*)$ /api/v1/index.php?path=$1 last; }
+
+# Proposed endpoints; do not enable until Node startup/schema review is complete.
+# Existing /api/rex-signer/ PHP endpoints remain distinct.
+location ^~ /rexlink-node/ {
+    proxy_pass http://127.0.0.1:18083/;
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $remote_addr;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "upgrade";
+    proxy_read_timeout 75s;
+    proxy_buffering off;
+}
+location = /realtime-ws {
+    proxy_pass http://127.0.0.1:8081;
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "upgrade";
+    proxy_read_timeout 75s;
+    proxy_buffering off;
+}

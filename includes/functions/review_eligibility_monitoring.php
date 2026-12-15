@@ -1,21 +1,35 @@
 <?php
+
 /**
  * Forward-looking review eligibility monitoring.
  *
  * Eligibility is based on a continuously maintained token threshold. No
  * average balance or fiat conversion is used anywhere in this flow.
+ * @return bool|null
  */
 
-function reviewEligibilityMonitoringEnsureSchema(PDO $db = null) {
+function reviewEligibilityMonitoringEnsureSchema(?PDO $db = null)
+{
+    // Restored schemas are managed separately from application requests.
+    if (strtolower((string) getenv('COINREX_AUTO_SCHEMA')) === 'false') {
+        return true;
+    }
+
     static $ready = false;
-    if ($ready) return;
+    if ($ready) {
+        return null;
+    }
     $db = $db ?: getDBConnection();
 
-    foreach ([
+    foreach (
+        [
         'eligibility_min_amount' => "ALTER TABLE project_contracts ADD COLUMN eligibility_min_amount VARCHAR(120) NULL AFTER decimals",
         'eligibility_holding_minutes' => "ALTER TABLE project_contracts ADD COLUMN eligibility_holding_minutes INT UNSIGNED NULL AFTER eligibility_min_amount",
-    ] as $column => $sql) {
-        if (!tableHasColumn('project_contracts', $column)) $db->exec($sql);
+        ] as $column => $sql
+    ) {
+        if (!tableHasColumn('project_contracts', $column)) {
+            $db->exec($sql);
+        }
     }
 
     $db->exec("CREATE TABLE IF NOT EXISTS review_eligibility_monitoring_sessions (
@@ -66,21 +80,27 @@ function reviewEligibilityMonitoringEnsureSchema(PDO $db = null) {
         $db->exec("ALTER TABLE reviews ADD COLUMN eligibility_monitoring_session_id BIGINT UNSIGNED NULL AFTER eligibility_check_id");
     }
     $ready = true;
+    return null;
 }
 
-function reviewEligibilityMonitoringDigits($value) {
+function reviewEligibilityMonitoringDigits($value)
+{
     $value = ltrim(preg_replace('/\D/', '', (string) $value), '0');
     return $value === '' ? '0' : $value;
 }
 
-function reviewEligibilityMonitoringCompare($left, $right) {
+function reviewEligibilityMonitoringCompare($left, $right)
+{
     $left = reviewEligibilityMonitoringDigits($left);
     $right = reviewEligibilityMonitoringDigits($right);
-    if (strlen($left) !== strlen($right)) return strlen($left) <=> strlen($right);
+    if (strlen($left) !== strlen($right)) {
+        return strlen($left) <=> strlen($right);
+    }
     return strcmp($left, $right) <=> 0;
 }
 
-function reviewEligibilityMonitoringAdd($left, $right) {
+function reviewEligibilityMonitoringAdd($left, $right)
+{
     $left = strrev(reviewEligibilityMonitoringDigits($left));
     $right = strrev(reviewEligibilityMonitoringDigits($right));
     $length = max(strlen($left), strlen($right));
@@ -91,30 +111,43 @@ function reviewEligibilityMonitoringAdd($left, $right) {
         $out .= (string) ($sum % 10);
         $carry = intdiv($sum, 10);
     }
-    if ($carry) $out .= (string) $carry;
+    if ($carry) {
+        $out .= (string) $carry;
+    }
     return reviewEligibilityMonitoringDigits(strrev($out));
 }
 
-function reviewEligibilityMonitoringSubtract($left, $right) {
+function reviewEligibilityMonitoringSubtract($left, $right)
+{
     $left = reviewEligibilityMonitoringDigits($left);
     $right = reviewEligibilityMonitoringDigits($right);
-    if (reviewEligibilityMonitoringCompare($left, $right) <= 0) return '0';
+    if (reviewEligibilityMonitoringCompare($left, $right) <= 0) {
+        return '0';
+    }
     $a = strrev($left);
     $b = strrev($right);
     $borrow = 0;
     $out = '';
     for ($i = 0; $i < strlen($a); $i++) {
         $digit = (int) $a[$i] - $borrow - (int) ($b[$i] ?? 0);
-        if ($digit < 0) { $digit += 10; $borrow = 1; } else { $borrow = 0; }
+        if ($digit < 0) {
+            $digit += 10;
+            $borrow = 1;
+        } else {
+            $borrow = 0;
+        }
         $out .= (string) $digit;
     }
     return reviewEligibilityMonitoringDigits(strrev($out));
 }
 
-function reviewEligibilityMonitoringMultiply($left, $right) {
+function reviewEligibilityMonitoringMultiply($left, $right)
+{
     $left = reviewEligibilityMonitoringDigits($left);
     $right = reviewEligibilityMonitoringDigits($right);
-    if ($left === '0' || $right === '0') return '0';
+    if ($left === '0' || $right === '0') {
+        return '0';
+    }
     $result = array_fill(0, strlen($left) + strlen($right), 0);
     for ($i = strlen($left) - 1; $i >= 0; $i--) {
         for ($j = strlen($right) - 1; $j >= 0; $j--) {
@@ -127,19 +160,25 @@ function reviewEligibilityMonitoringMultiply($left, $right) {
     return reviewEligibilityMonitoringDigits(implode('', $result));
 }
 
-function reviewEligibilityMonitoringDecimalToRaw($amount, $decimals) {
+function reviewEligibilityMonitoringDecimalToRaw($amount, $decimals)
+{
     $amount = trim((string) $amount);
-    if (!preg_match('/^\d+(?:\.\d+)?$/', $amount)) return '0';
+    if (!preg_match('/^\d+(?:\.\d+)?$/', $amount)) {
+        return '0';
+    }
     [$whole, $fraction] = array_pad(explode('.', $amount, 2), 2, '');
     $decimals = max(0, min(36, (int) $decimals));
     $fraction = substr(str_pad($fraction, $decimals, '0'), 0, $decimals);
     return reviewEligibilityMonitoringDigits($whole . $fraction);
 }
 
-function reviewEligibilityMonitoringRawToDecimal($raw, $decimals, $precision = 8) {
+function reviewEligibilityMonitoringRawToDecimal($raw, $decimals, $precision = 8)
+{
     $raw = reviewEligibilityMonitoringDigits($raw);
     $decimals = max(0, min(36, (int) $decimals));
-    if ($decimals === 0) return $raw;
+    if ($decimals === 0) {
+        return $raw;
+    }
     $padded = str_pad($raw, $decimals + 1, '0', STR_PAD_LEFT);
     $whole = substr($padded, 0, -$decimals);
     $fraction = substr(substr($padded, -$decimals), 0, max(0, (int) $precision));
@@ -147,20 +186,27 @@ function reviewEligibilityMonitoringRawToDecimal($raw, $decimals, $precision = 8
     return $fraction === '' ? reviewEligibilityMonitoringDigits($whole) : reviewEligibilityMonitoringDigits($whole) . '.' . $fraction;
 }
 
-function reviewEligibilityMonitoringNativeSymbol(array $contract) {
-    if (!empty($contract['token_symbol'])) return strtoupper((string) $contract['token_symbol']);
+function reviewEligibilityMonitoringNativeSymbol(array $contract)
+{
+    if (!empty($contract['token_symbol'])) {
+        return strtoupper((string) $contract['token_symbol']);
+    }
     $symbols = [1 => 'ETH', 56 => 'BNB', 137 => 'POL', 42161 => 'ETH', 10 => 'ETH', 43114 => 'AVAX', 8453 => 'ETH'];
     return $symbols[(int) ($contract['chain_id'] ?? 0)] ?? 'TOKEN';
 }
 
-function reviewEligibilityMonitoringRule(PDO $db, $project_id, $contract_id = 0) {
+function reviewEligibilityMonitoringRule(PDO $db, $project_id, $contract_id = 0)
+{
     reviewEligibilityMonitoringEnsureSchema($db);
     $sql = "SELECT pc.*, p.name AS project_name, p.min_holding_amount AS project_min_amount,
                    p.required_holding_days AS project_holding_days
             FROM project_contracts pc JOIN projects p ON p.id = pc.project_id
             WHERE pc.project_id = ? AND pc.is_active = 1";
     $params = [(int) $project_id];
-    if ($contract_id > 0) { $sql .= " AND pc.id = ?"; $params[] = (int) $contract_id; }
+    if ($contract_id > 0) {
+        $sql .= " AND pc.id = ?";
+        $params[] = (int) $contract_id;
+    }
     $sql .= " ORDER BY pc.is_primary DESC, pc.id ASC";
     $stmt = $db->prepare($sql);
     $stmt->execute($params);
@@ -182,22 +228,29 @@ function reviewEligibilityMonitoringRule(PDO $db, $project_id, $contract_id = 0)
     return $rows;
 }
 
-function reviewEligibilityMonitoringExplorer(array $contract, array $params) {
+function reviewEligibilityMonitoringExplorer(array $contract, array $params)
+{
     $api_key = reviewEligibilityEnv('ETHERSCAN_API_KEY', reviewEligibilityEnv('EXPLORER_API_KEY', ''));
-    if ($api_key === '') return ['ok' => false, 'status' => 'provider_unavailable', 'message' => 'Blockchain provider API key is not configured.'];
+    if ($api_key === '') {
+        return ['ok' => false, 'status' => 'provider_unavailable', 'message' => 'Blockchain provider API key is not configured.'];
+    }
     $params['chainid'] = (int) $contract['chain_id'];
     $params['apikey'] = $api_key;
     return reviewEligibilityExplorerRequest(reviewEligibilityEnv('ETHERSCAN_API_BASE_URL', 'https://api.etherscan.io/v2/api'), $params);
 }
 
-function reviewEligibilityMonitoringLatestBlock(array $contract) {
+function reviewEligibilityMonitoringLatestBlock(array $contract)
+{
     $response = reviewEligibilityMonitoringExplorer($contract, ['module' => 'proxy', 'action' => 'eth_blockNumber']);
-    if (!$response['ok']) return $response;
+    if (!$response['ok']) {
+        return $response;
+    }
     $hex = (string) ($response['result'] ?? '0x0');
     return ['ok' => true, 'block' => max(0, (int) hexdec(substr($hex, 0, 18)))];
 }
 
-function reviewEligibilityMonitoringBalance(array $contract, $wallet) {
+function reviewEligibilityMonitoringBalance(array $contract, $wallet)
+{
     $type = strtoupper((string) ($contract['token_type'] ?? 'ERC20'));
     $params = ['module' => 'account', 'address' => strtolower((string) $wallet), 'tag' => 'latest'];
     if ($type === 'NATIVE') {
@@ -209,11 +262,14 @@ function reviewEligibilityMonitoringBalance(array $contract, $wallet) {
         return ['ok' => false, 'status' => 'unsupported_token', 'message' => 'Continuous monitoring currently supports native and ERC-20 tokens.'];
     }
     $response = reviewEligibilityMonitoringExplorer($contract, $params);
-    if (!$response['ok']) return $response;
+    if (!$response['ok']) {
+        return $response;
+    }
     return ['ok' => true, 'balance_raw' => reviewEligibilityMonitoringDigits($response['result'] ?? '0')];
 }
 
-function reviewEligibilityMonitoringTransactions(array $contract, $wallet, $start_block = 0, $end_block = 999999999, $sort = 'asc') {
+function reviewEligibilityMonitoringTransactions(array $contract, $wallet, $start_block = 0, $end_block = 999999999, $sort = 'asc')
+{
     $type = strtoupper((string) ($contract['token_type'] ?? 'ERC20'));
     $params = [
         'module' => 'account', 'address' => strtolower((string) $wallet),
@@ -229,30 +285,39 @@ function reviewEligibilityMonitoringTransactions(array $contract, $wallet, $star
         return ['ok' => false, 'status' => 'unsupported_token', 'message' => 'Continuous monitoring currently supports native and ERC-20 tokens.'];
     }
     $response = reviewEligibilityMonitoringExplorer($contract, $params);
-    if (!$response['ok']) return $response;
+    if (!$response['ok']) {
+        return $response;
+    }
     return ['ok' => true, 'transactions' => is_array($response['result'] ?? null) ? $response['result'] : []];
 }
 
-function reviewEligibilityMonitoringQueue(PDO $db, $session_id, $event_key, $title, $message, $action_url = null) {
+function reviewEligibilityMonitoringQueue(PDO $db, $session_id, $event_key, $title, $message, $action_url = null)
+{
     $stmt = $db->prepare("INSERT IGNORE INTO review_eligibility_notification_outbox
         (monitoring_session_id, event_key, title, message, action_url, next_attempt_at, created_at, updated_at)
         VALUES (?, ?, ?, ?, ?, NOW(), NOW(), NOW())");
     $stmt->execute([(int) $session_id, substr((string) $event_key, 0, 120), substr((string) $title, 0, 180), (string) $message, $action_url]);
 }
 
-function reviewEligibilityMonitoringFindIncoming(array $transactions, $wallet, $verified_at) {
+function reviewEligibilityMonitoringFindIncoming(array $transactions, $wallet, $verified_at)
+{
     $wallet = strtolower((string) $wallet);
     $verified_ts = strtotime((string) $verified_at) ?: 0;
     foreach (array_reverse($transactions) as $tx) {
         $successful = (string) ($tx['isError'] ?? '0') !== '1' && (string) ($tx['txreceipt_status'] ?? '1') !== '0';
-        if (!$successful || strtolower((string) ($tx['to'] ?? '')) !== $wallet) continue;
-        if ((int) ($tx['timeStamp'] ?? 0) < $verified_ts) continue;
+        if (!$successful || strtolower((string) ($tx['to'] ?? '')) !== $wallet) {
+            continue;
+        }
+        if ((int) ($tx['timeStamp'] ?? 0) < $verified_ts) {
+            continue;
+        }
         return $tx;
     }
     return null;
 }
 
-function reviewEligibilityMonitoringGetLatest(PDO $db, $user_id, $project_id, $wallet = '') {
+function reviewEligibilityMonitoringGetLatest(PDO $db, $user_id, $project_id, $wallet = '')
+{
     reviewEligibilityMonitoringEnsureSchema($db);
     $sql = "SELECT s.*, p.name AS project_name, pc.chain_id, pc.contract_address
             FROM review_eligibility_monitoring_sessions s
@@ -260,17 +325,23 @@ function reviewEligibilityMonitoringGetLatest(PDO $db, $user_id, $project_id, $w
             JOIN project_contracts pc ON pc.id = s.project_contract_id
             WHERE s.user_id = ? AND s.project_id = ?";
     $params = [(int) $user_id, (int) $project_id];
-    if ($wallet !== '') { $sql .= " AND s.wallet_address = ?"; $params[] = strtolower((string) $wallet); }
+    if ($wallet !== '') {
+        $sql .= " AND s.wallet_address = ?";
+        $params[] = strtolower((string) $wallet);
+    }
     $sql .= " ORDER BY s.id DESC LIMIT 1";
     $stmt = $db->prepare($sql);
     $stmt->execute($params);
     return $stmt->fetch() ?: null;
 }
 
-function reviewEligibilityMonitoringStart(PDO $db, $user_id, $project_id, $wallet, $ownership_verified_at) {
+function reviewEligibilityMonitoringStart(PDO $db, $user_id, $project_id, $wallet, $ownership_verified_at)
+{
     reviewEligibilityMonitoringEnsureSchema($db);
     $wallet = strtolower(trim((string) $wallet));
-    if (!preg_match('/^0x[a-f0-9]{40}$/', $wallet)) throw new InvalidArgumentException('Connect a valid EVM wallet first.');
+    if (!preg_match('/^0x[a-f0-9]{40}$/', $wallet)) {
+        throw new InvalidArgumentException('Connect a valid EVM wallet first.');
+    }
 
     $existing = reviewEligibilityMonitoringGetLatest($db, $user_id, $project_id, $wallet);
     if ($existing && (string) $existing['status'] === 'eligible' && !empty($existing['expires_at']) && strtotime((string) $existing['expires_at']) <= time()) {
@@ -278,25 +349,42 @@ function reviewEligibilityMonitoringStart(PDO $db, $user_id, $project_id, $walle
             ->execute([(int) $existing['id']]);
         $existing = null;
     }
-    if ($existing && in_array((string) $existing['status'], ['active', 'provider_delayed', 'eligible'], true)) return $existing;
+    if ($existing && in_array((string) $existing['status'], ['active', 'provider_delayed', 'eligible'], true)) {
+        return $existing;
+    }
 
     $rules = reviewEligibilityMonitoringRule($db, $project_id);
-    if (!$rules) throw new RuntimeException('This project has no active token requirement. Please contact support.');
+    if (!$rules) {
+        throw new RuntimeException('This project has no active token requirement. Please contact support.');
+    }
     $provider_error = null;
     foreach ($rules as $rule) {
-        if ((float) $rule['eligibility_min_amount'] <= 0) continue;
+        if ((float) $rule['eligibility_min_amount'] <= 0) {
+            continue;
+        }
         $latest = reviewEligibilityMonitoringLatestBlock($rule);
-        if (!$latest['ok']) { $provider_error = $latest['message'] ?? 'Blockchain provider unavailable.'; continue; }
+        if (!$latest['ok']) {
+            $provider_error = $latest['message'] ?? 'Blockchain provider unavailable.';
+            continue;
+        }
         $recent = reviewEligibilityMonitoringTransactions($rule, $wallet, 0, $latest['block'], 'desc');
-        if (!$recent['ok']) { $provider_error = $recent['message'] ?? 'Blockchain provider unavailable.'; continue; }
+        if (!$recent['ok']) {
+            $provider_error = $recent['message'] ?? 'Blockchain provider unavailable.';
+            continue;
+        }
         $incoming = reviewEligibilityMonitoringFindIncoming($recent['transactions'], $wallet, $ownership_verified_at);
-        if (!$incoming) continue;
+        if (!$incoming) {
+            continue;
+        }
 
         $decimals = isset($rule['decimals']) && $rule['decimals'] !== null ? (int) $rule['decimals'] : (int) ($incoming['tokenDecimal'] ?? 18);
         $symbol = $rule['token_symbol'] ?: strtoupper((string) ($incoming['tokenSymbol'] ?? 'TOKEN'));
         $required_raw = reviewEligibilityMonitoringDecimalToRaw($rule['eligibility_min_amount'], $decimals);
         $balance = reviewEligibilityMonitoringBalance($rule, $wallet);
-        if (!$balance['ok']) { $provider_error = $balance['message'] ?? 'Blockchain provider unavailable.'; continue; }
+        if (!$balance['ok']) {
+            $provider_error = $balance['message'] ?? 'Blockchain provider unavailable.';
+            continue;
+        }
         if (reviewEligibilityMonitoringCompare($balance['balance_raw'], $required_raw) < 0) {
             throw new RuntimeException(sprintf('More %s is required. We detected %s %s; this project requires at least %s %s before monitoring can start.', $symbol, reviewEligibilityMonitoringRawToDecimal($balance['balance_raw'], $decimals), $symbol, $rule['eligibility_min_amount'], $symbol));
         }
@@ -326,23 +414,35 @@ function reviewEligibilityMonitoringStart(PDO $db, $user_id, $project_id, $walle
             $db->commit();
             return reviewEligibilityMonitoringGetLatest($db, $user_id, $project_id, $wallet);
         } catch (Throwable $e) {
-            if ($db->inTransaction()) $db->rollBack();
+            if ($db->inTransaction()) {
+                $db->rollBack();
+            }
             throw $e;
         }
     }
-    if ($provider_error) throw new RuntimeException('Blockchain data is temporarily unavailable. Your wallet is not marked ineligible; please try again shortly.');
+    if ($provider_error) {
+        throw new RuntimeException('Blockchain data is temporarily unavailable. Your wallet is not marked ineligible; please try again shortly.');
+    }
     throw new RuntimeException('No qualifying incoming project-token transaction was found after wallet verification. Receive the project token, then press Start Verification.');
 }
 
-function reviewEligibilityMonitoringFormatDuration($minutes) {
+function reviewEligibilityMonitoringFormatDuration($minutes)
+{
     $minutes = max(1, (int) $minutes);
-    if ($minutes === 1440) return '24 hours';
-    if ($minutes % 1440 === 0) return ($minutes / 1440) . ' day' . ($minutes === 1440 ? '' : 's');
-    if ($minutes % 60 === 0) return ($minutes / 60) . ' hour' . ($minutes === 60 ? '' : 's');
+    if ($minutes === 1440) {
+        return '24 hours';
+    }
+    if ($minutes % 1440 === 0) {
+        return ($minutes / 1440) . ' days';
+    }
+    if ($minutes % 60 === 0) {
+        return ($minutes / 60) . ' hour' . ($minutes === 60 ? '' : 's');
+    }
     return $minutes . ' minutes';
 }
 
-function reviewEligibilityMonitoringPayload(array $session) {
+function reviewEligibilityMonitoringPayload(array $session)
+{
     $started = strtotime((string) ($session['started_at'] ?? '')) ?: time();
     $eligible_at = strtotime((string) ($session['eligible_at'] ?? '')) ?: $started;
     $required_seconds = max(0, $eligible_at - $started);
@@ -369,22 +469,29 @@ function reviewEligibilityMonitoringPayload(array $session) {
     ];
 }
 
-function reviewEligibilityMonitoringProcess(PDO $db, $session_id) {
+function reviewEligibilityMonitoringProcess(PDO $db, $session_id)
+{
     reviewEligibilityMonitoringEnsureSchema($db);
     $stmt = $db->prepare("SELECT s.*, p.name AS project_name, pc.chain_id, pc.contract_address, pc.network_name
         FROM review_eligibility_monitoring_sessions s JOIN projects p ON p.id=s.project_id
         JOIN project_contracts pc ON pc.id=s.project_contract_id WHERE s.id=? LIMIT 1");
     $stmt->execute([(int) $session_id]);
     $session = $stmt->fetch();
-    if (!$session || !in_array((string) $session['status'], ['active', 'provider_delayed'], true)) return $session ?: null;
+    if (!$session || !in_array((string) $session['status'], ['active', 'provider_delayed'], true)) {
+        return $session ?: null;
+    }
 
     $latest = reviewEligibilityMonitoringLatestBlock($session);
-    if (!$latest['ok']) return reviewEligibilityMonitoringDelay($db, $session, 'Blockchain data is temporarily delayed. Monitoring will resume automatically.');
+    if (!$latest['ok']) {
+        return reviewEligibilityMonitoringDelay($db, $session, 'Blockchain data is temporarily delayed. Monitoring will resume automatically.');
+    }
     $from_block = max((int) $session['start_block'] + 1, (int) $session['last_checked_block'] + 1);
     $transactions = $from_block <= (int) $latest['block']
         ? reviewEligibilityMonitoringTransactions($session, $session['wallet_address'], $from_block, $latest['block'], 'asc')
         : ['ok' => true, 'transactions' => []];
-    if (!$transactions['ok']) return reviewEligibilityMonitoringDelay($db, $session, 'Blockchain data is temporarily delayed. Monitoring will resume automatically.');
+    if (!$transactions['ok']) {
+        return reviewEligibilityMonitoringDelay($db, $session, 'Blockchain data is temporarily delayed. Monitoring will resume automatically.');
+    }
 
     $balance_raw = reviewEligibilityMonitoringDigits($session['last_balance_raw']);
     $wallet = strtolower((string) $session['wallet_address']);
@@ -393,12 +500,18 @@ function reviewEligibilityMonitoringProcess(PDO $db, $session_id) {
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, NOW())");
     foreach ($transactions['transactions'] as $tx) {
         $successful = (string) ($tx['isError'] ?? '0') !== '1' && (string) ($tx['txreceipt_status'] ?? '1') !== '0';
-        if (!$successful) continue;
+        if (!$successful) {
+            continue;
+        }
         $from = strtolower((string) ($tx['from'] ?? ''));
         $to = strtolower((string) ($tx['to'] ?? ''));
-        if ($from === $wallet && $to === $wallet) continue;
+        if ($from === $wallet && $to === $wallet) {
+            continue;
+        }
         $direction = $to === $wallet ? 'incoming' : ($from === $wallet ? 'outgoing' : 'ignored');
-        if ($direction === 'ignored') continue;
+        if ($direction === 'ignored') {
+            continue;
+        }
         $amount_raw = reviewEligibilityMonitoringDigits($tx['value'] ?? '0');
         if ($direction === 'incoming') {
             $balance_raw = reviewEligibilityMonitoringAdd($balance_raw, $amount_raw);
@@ -419,7 +532,9 @@ function reviewEligibilityMonitoringProcess(PDO $db, $session_id) {
     }
 
     $current = reviewEligibilityMonitoringBalance($session, $wallet);
-    if (!$current['ok']) return reviewEligibilityMonitoringDelay($db, $session, 'Blockchain data is temporarily delayed. Monitoring will resume automatically.');
+    if (!$current['ok']) {
+        return reviewEligibilityMonitoringDelay($db, $session, 'Blockchain data is temporarily delayed. Monitoring will resume automatically.');
+    }
     $balance_raw = $current['balance_raw'];
     if (reviewEligibilityMonitoringCompare($balance_raw, $session['required_amount_raw']) < 0) {
         return reviewEligibilityMonitoringDisqualify($db, $session, $balance_raw, '', time());
@@ -442,14 +557,16 @@ function reviewEligibilityMonitoringProcess(PDO $db, $session_id) {
     return $stmt->fetch() ?: null;
 }
 
-function reviewEligibilityMonitoringDelay(PDO $db, array $session, $reason) {
+function reviewEligibilityMonitoringDelay(PDO $db, array $session, $reason)
+{
     $stmt = $db->prepare("UPDATE review_eligibility_monitoring_sessions SET status='provider_delayed', reason_code='provider_unavailable', reason=?, next_check_at=DATE_ADD(NOW(), INTERVAL 5 MINUTE), updated_at=NOW() WHERE id=? AND status IN ('active','provider_delayed')");
     $stmt->execute([(string) $reason, (int) $session['id']]);
     reviewEligibilityMonitoringQueue($db, (int) $session['id'], 'provider_delayed', 'Blockchain monitoring delayed', $reason, '/public/submit-review.php?project_id=' . (int) $session['project_id']);
     return reviewEligibilityMonitoringGetLatest($db, (int) $session['user_id'], (int) $session['project_id'], (string) $session['wallet_address']);
 }
 
-function reviewEligibilityMonitoringDisqualify(PDO $db, array $session, $balance_raw, $tx_hash, $event_ts) {
+function reviewEligibilityMonitoringDisqualify(PDO $db, array $session, $balance_raw, $tx_hash, $event_ts)
+{
     $display = reviewEligibilityMonitoringRawToDecimal($balance_raw, (int) $session['token_decimals']);
     $reason = sprintf('Verification stopped: your %s balance dropped to %s %s at %s. This project requires at least %s %s continuously. Restore the balance and start again.', $session['token_symbol'], $display, $session['token_symbol'], date('M j, Y g:i A', $event_ts), $session['required_amount'], $session['token_symbol']);
     $stmt = $db->prepare("UPDATE review_eligibility_monitoring_sessions SET status='disqualified', reason_code='balance_below_required', reason=?, last_balance_raw=?, failure_tx_hash=?, disqualified_at=NOW(), last_checked_at=NOW(), updated_at=NOW() WHERE id=? AND status IN ('active','provider_delayed')");
@@ -458,9 +575,12 @@ function reviewEligibilityMonitoringDisqualify(PDO $db, array $session, $balance
     return reviewEligibilityMonitoringGetLatest($db, (int) $session['user_id'], (int) $session['project_id'], (string) $session['wallet_address']);
 }
 
-function reviewEligibilityMonitoringValidateForSubmission(PDO $db, $user_id, $project_id, $wallet) {
+function reviewEligibilityMonitoringValidateForSubmission(PDO $db, $user_id, $project_id, $wallet)
+{
     $session = reviewEligibilityMonitoringGetLatest($db, $user_id, $project_id, $wallet);
-    if (!$session) throw new RuntimeException('Start holding verification before submitting this review.');
+    if (!$session) {
+        throw new RuntimeException('Start holding verification before submitting this review.');
+    }
     if (in_array((string) $session['status'], ['active', 'provider_delayed'], true)) {
         $session = reviewEligibilityMonitoringProcess($db, (int) $session['id']);
     }
@@ -475,9 +595,12 @@ function reviewEligibilityMonitoringValidateForSubmission(PDO $db, $user_id, $pr
     return $fresh;
 }
 
-function reviewEligibilityMonitoringProcessEligibleBalance(PDO $db, array $session) {
+function reviewEligibilityMonitoringProcessEligibleBalance(PDO $db, array $session)
+{
     $balance = reviewEligibilityMonitoringBalance($session, $session['wallet_address']);
-    if (!$balance['ok']) throw new RuntimeException('Blockchain data is temporarily unavailable. Your eligibility has not been removed; please try submitting again shortly.');
+    if (!$balance['ok']) {
+        throw new RuntimeException('Blockchain data is temporarily unavailable. Your eligibility has not been removed; please try submitting again shortly.');
+    }
     if (reviewEligibilityMonitoringCompare($balance['balance_raw'], $session['required_amount_raw']) < 0) {
         reviewEligibilityMonitoringDisqualify($db, $session, $balance['balance_raw'], '', time());
         throw new RuntimeException(sprintf('Your %s balance is now below the required %s %s. Restore the balance and start verification again.', $session['token_symbol'], $session['required_amount'], $session['token_symbol']));
@@ -486,13 +609,15 @@ function reviewEligibilityMonitoringProcessEligibleBalance(PDO $db, array $sessi
     return $session;
 }
 
-function reviewEligibilityMonitoringConsume(PDO $db, $session_id, $review_id) {
+function reviewEligibilityMonitoringConsume(PDO $db, $session_id, $review_id)
+{
     $stmt = $db->prepare("UPDATE review_eligibility_monitoring_sessions SET status='consumed', reason_code='review_submitted', reason=?, consumed_at=NOW(), updated_at=NOW() WHERE id=? AND status='eligible'");
     $stmt->execute(['Eligibility used by review #' . (int) $review_id . '.', (int) $session_id]);
     return $stmt->rowCount() === 1;
 }
 
-function reviewEligibilityMonitoringDeliverOutbox(PDO $db, $limit = 25) {
+function reviewEligibilityMonitoringDeliverOutbox(PDO $db, $limit = 25)
+{
     reviewEligibilityMonitoringEnsureSchema($db);
     $limit = max(1, min(100, (int) $limit));
     $rows = $db->query("SELECT o.*, s.user_id, s.project_id, p.name AS project_name, u.email, u.full_name, u.username
@@ -511,14 +636,23 @@ function reviewEligibilityMonitoringDeliverOutbox(PDO $db, $limit = 25) {
                     'meta' => ['monitoring_session_id' => (int) $row['monitoring_session_id'], 'project_id' => (int) $row['project_id']],
                 ], $db);
                 $db->prepare("UPDATE review_eligibility_notification_outbox SET in_app_delivered_at=NOW() WHERE id=?")->execute([(int) $row['id']]);
-            } catch (Throwable $e) { $errors[] = $e->getMessage(); }
+            } catch (Throwable $e) {
+                $errors[] = $e->getMessage();
+            }
         }
         if (empty($row['email_delivered_at'])) {
-            $mail = sendSmtpEmail((string) $row['email'], (string) ($row['full_name'] ?: $row['username']), (string) $row['title'],
+            $mail = sendSmtpEmail(
+                (string) $row['email'],
+                (string) ($row['full_name'] ?: $row['username']),
+                (string) $row['title'],
                 '<p>' . nl2br(htmlspecialchars((string) $row['message'], ENT_QUOTES, 'UTF-8')) . '</p><p><a href="' . htmlspecialchars((defined('BASE_URL') ? BASE_URL : '') . (string) $row['action_url'], ENT_QUOTES, 'UTF-8') . '">Open CoinRex</a></p>',
-                (string) $row['message']);
-            if (!empty($mail['success'])) $db->prepare("UPDATE review_eligibility_notification_outbox SET email_delivered_at=NOW() WHERE id=?")->execute([(int) $row['id']]);
-            else $errors[] = (string) ($mail['message'] ?? 'Email delivery failed.');
+                (string) $row['message']
+            );
+            if (!empty($mail['success'])) {
+                $db->prepare("UPDATE review_eligibility_notification_outbox SET email_delivered_at=NOW() WHERE id=?")->execute([(int) $row['id']]);
+            } else {
+                $errors[] = (string) ($mail['message'] ?? 'Email delivery failed.');
+            }
         }
         $db->prepare("UPDATE review_eligibility_notification_outbox SET attempts=attempts+1, last_error=?, next_attempt_at=DATE_ADD(NOW(), INTERVAL 15 MINUTE), updated_at=NOW() WHERE id=?")
             ->execute([$errors ? implode(' ', $errors) : null, (int) $row['id']]);

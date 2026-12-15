@@ -6,46 +6,11 @@
 
 // Include configuration
 require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/seo.php';
 
 // Set current page for active state
 $current_page = basename($_SERVER['PHP_SELF'], '.php');
 $coinrex_embedded_learning = (string) ($_GET['th_embed'] ?? '') === '1';
-
-if (!function_exists('coinrexSeoUrl')) {
-    function coinrexSeoUrl($path = '') {
-        $base_url = defined('PUBLIC_BASE_URL') ? PUBLIC_BASE_URL : BASE_URL;
-        $base_url = rtrim((string) $base_url, '/');
-        $path = '/' . ltrim((string) $path, '/');
-
-        return $base_url . ($path === '/' ? '' : $path);
-    }
-}
-
-if (!function_exists('coinrexCanonicalUrl')) {
-    function coinrexCanonicalUrl() {
-        $script_path = str_replace('\\', '/', (string) ($_SERVER['SCRIPT_NAME'] ?? ''));
-        $path_info = trim((string) ($_SERVER['PATH_INFO'] ?? ''), '/');
-        $path = $script_path !== '' ? $script_path : '/';
-
-        if ($path_info !== '') {
-            $path .= '/' . $path_info;
-        }
-
-        if (basename($script_path) === 'blog-post.php') {
-            $slug = trim((string) ($_GET['slug'] ?? $path_info));
-            if ($slug !== '') {
-                $path = preg_replace('#/blog-post\.php(?:/.*)?$#', '/blog-post.php/' . rawurlencode($slug), $script_path) ?: $path;
-            }
-        } elseif (basename($script_path) === 'project-detail.php' && isset($_GET['id'])) {
-            $project_id = (int) $_GET['id'];
-            if ($project_id > 0) {
-                $path = $script_path . '?id=' . $project_id;
-            }
-        }
-
-        return coinrexSeoUrl($path);
-    }
-}
 
 if ($coinrex_embedded_learning) {
 ?>
@@ -179,6 +144,11 @@ $mobile_more_items = getManagedNavigationSlotItems('mobile_more', 'mobile_more',
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <?php
+    $coinrexSeoPath = coinrexSeoPublicPath();
+    $coinrexSeoData = coinrexSeoPages()[$coinrexSeoPath] ?? null;
+    if ($coinrexSeoData !== null) {
+        [$page_title, $meta_description] = $coinrexSeoData;
+    }
     $coinrex_page_title = trim((string) ($page_title ?? ''));
     $coinrex_meta_description = trim((string) ($meta_description ?? ''));
     $coinrex_meta_keywords = trim((string) ($meta_keywords ?? ''));
@@ -191,7 +161,7 @@ $mobile_more_items = getManagedNavigationSlotItems('mobile_more', 'mobile_more',
     $coinrex_meta_keywords = $coinrex_meta_keywords !== ''
         ? $coinrex_meta_keywords
         : t('meta.default_keywords');
-    $coinrex_canonical_url = $coinrex_canonical_url !== '' ? $coinrex_canonical_url : coinrexCanonicalUrl();
+    $coinrex_canonical_url = coinrexCanonicalUrl();
     $coinrex_meta_image = $coinrex_meta_image !== ''
         ? (preg_match('#^https?://#i', $coinrex_meta_image) ? $coinrex_meta_image : coinrexSeoUrl($coinrex_meta_image))
         : coinrexSeoUrl('/assets/images/logo.png');
@@ -202,7 +172,7 @@ $mobile_more_items = getManagedNavigationSlotItems('mobile_more', 'mobile_more',
     <meta name="description" content="<?php echo htmlspecialchars($coinrex_meta_description, ENT_QUOTES, 'UTF-8'); ?>">
     <meta name="keywords" content="<?php echo htmlspecialchars($coinrex_meta_keywords, ENT_QUOTES, 'UTF-8'); ?>">
     <meta name="author" content="CoinRex">
-    <meta name="robots" content="index,follow">
+    <meta name="robots" content="<?php echo coinrexSeoIndexable() ? 'index,follow,max-image-preview:large' : 'noindex,nofollow'; ?>">
     <meta name="theme-color" content="#0f172a">
     <meta property="og:site_name" content="<?php echo htmlspecialchars(SITE_NAME, ENT_QUOTES, 'UTF-8'); ?>">
     <meta property="og:title" content="<?php echo htmlspecialchars($coinrex_page_title, ENT_QUOTES, 'UTF-8'); ?>">
@@ -210,7 +180,7 @@ $mobile_more_items = getManagedNavigationSlotItems('mobile_more', 'mobile_more',
     <meta property="og:type" content="website">
     <meta property="og:url" content="<?php echo htmlspecialchars($coinrex_canonical_url, ENT_QUOTES, 'UTF-8'); ?>">
     <meta property="og:image" content="<?php echo htmlspecialchars($coinrex_meta_image, ENT_QUOTES, 'UTF-8'); ?>">
-    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="<?php echo htmlspecialchars($coinrex_page_title, ENT_QUOTES, 'UTF-8'); ?>">
     <meta name="twitter:description" content="<?php echo htmlspecialchars($coinrex_meta_description, ENT_QUOTES, 'UTF-8'); ?>">
     <meta name="twitter:image" content="<?php echo htmlspecialchars($coinrex_meta_image, ENT_QUOTES, 'UTF-8'); ?>">
@@ -221,6 +191,13 @@ $mobile_more_items = getManagedNavigationSlotItems('mobile_more', 'mobile_more',
     <!-- Canonical URL -->
     <link rel="canonical" href="<?php echo htmlspecialchars($coinrex_canonical_url, ENT_QUOTES, 'UTF-8'); ?>">
     
+    <?php
+    if (coinrexSeoIndexable()) {
+        echo coinrexSeoGraph(coinrexSeoUrl('/'), $coinrex_canonical_url, $coinrex_page_title);
+    }
+    ?>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="<?php echo ASSETS_URL; ?>/images/favicon.ico">
     <link rel="shortcut icon" type="image/x-icon" href="<?php echo ASSETS_URL; ?>/images/favicon.ico">
@@ -232,10 +209,10 @@ $mobile_more_items = getManagedNavigationSlotItems('mobile_more', 'mobile_more',
     ); ?>">
     
     <!-- Stylesheets -->
-    <link rel="stylesheet" href="<?php echo ASSETS_URL; ?>/css/theme.css?v=<?php echo time(); ?>">
-    <link rel="stylesheet" href="<?php echo ASSETS_URL; ?>/css/badges.css?v=<?php echo time(); ?>">
+    <link rel="stylesheet" href="<?php echo ASSETS_URL; ?>/css/theme.css?v=<?php echo (int) @filemtime(dirname(__DIR__) . '/assets/css/theme.css'); ?>">
+    <link rel="stylesheet" href="<?php echo ASSETS_URL; ?>/css/badges.css?v=<?php echo (int) @filemtime(dirname(__DIR__) . '/assets/css/badges.css'); ?>">
     <link rel="stylesheet" href="<?php echo ASSETS_URL; ?>/css/header.css?v=<?php echo (int) @filemtime(dirname(__DIR__) . '/assets/css/header.css'); ?>">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=optional" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <?php if ($is_logged_in): ?>
     <style>

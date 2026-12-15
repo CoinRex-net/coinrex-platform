@@ -1,5 +1,8 @@
 User-agent: *
 Allow: /
+Disallow: /config/
+Disallow: /test/
+Disallow: /.
 Disallow: /admin/
 Disallow: /api/
 Disallow: /auth/

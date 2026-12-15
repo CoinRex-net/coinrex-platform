@@ -1,7 +1,9 @@
 <?php
+
 /** BoostHub Partner Campaign Program - Pilot v1. Additive campaign helpers. */
 
-function boostHubCampaignStatuses(): array {
+function boostHubCampaignStatuses(): array
+{
     return ['draft', 'scheduled', 'active', 'paused', 'completed'];
 }
 
@@ -9,11 +11,19 @@ function boostHubCampaignStatuses(): array {
  * Ensure campaign storage exists after a code-only deployment.
  * Falls back cleanly when the database account cannot run DDL.
  */
-function ensureBoostHubCampaignSchema(PDO $db = null): bool {
+function ensureBoostHubCampaignSchema(?PDO $db = null): bool
+{
+    // Restored schemas are managed separately from application requests.
+    if (strtolower((string) getenv('COINREX_AUTO_SCHEMA')) === 'false') {
+        return true;
+    }
+
     static $results = [];
     $db = $db ?: getDBConnection();
     $key = spl_object_id($db);
-    if (array_key_exists($key, $results)) { return $results[$key]; }
+    if (array_key_exists($key, $results)) {
+        return $results[$key];
+    }
 
     $results[$key] = false;
     try {
@@ -69,69 +79,94 @@ function ensureBoostHubCampaignSchema(PDO $db = null): bool {
     return $results[$key];
 }
 
-function boostHubCampaignTimezone(): DateTimeZone {
+function boostHubCampaignTimezone(): DateTimeZone
+{
     static $timezone = null;
-    if ($timezone instanceof DateTimeZone) { return $timezone; }
+    if ($timezone instanceof DateTimeZone) {
+        return $timezone;
+    }
     $name = trim((string) (getenv('COINREX_CAMPAIGN_TIMEZONE') ?: 'Asia/Karachi'));
-    try { $timezone = new DateTimeZone($name); }
-    catch (Throwable $e) { $timezone = new DateTimeZone('Asia/Karachi'); }
+    try {
+        $timezone = new DateTimeZone($name);
+    } catch (Throwable $e) {
+        $timezone = new DateTimeZone('Asia/Karachi');
+    }
     return $timezone;
 }
 
-function boostHubCampaignDateTime(string $value): ?DateTimeImmutable {
+function boostHubCampaignDateTime(string $value): ?DateTimeImmutable
+{
     $value = trim(str_replace('T', ' ', $value));
-    if ($value === '') { return null; }
+    if ($value === '') {
+        return null;
+    }
     $timezone = boostHubCampaignTimezone();
     $date = DateTimeImmutable::createFromFormat('Y-m-d H:i:s', $value, $timezone)
         ?: DateTimeImmutable::createFromFormat('Y-m-d H:i', $value, $timezone);
     if (!$date) {
-        try { $date = new DateTimeImmutable($value, $timezone); }
-        catch (Throwable $e) { return null; }
+        try {
+            $date = new DateTimeImmutable($value, $timezone);
+        } catch (Throwable $e) {
+            return null;
+        }
     }
     return $date;
 }
 
-function boostHubCampaignTimestamp(string $value): int {
+function boostHubCampaignTimestamp(string $value): int
+{
     $date = boostHubCampaignDateTime($value);
     return $date ? $date->getTimestamp() : 0;
 }
 
-function boostHubCampaignStorageDateTime(string $value): string {
+function boostHubCampaignStorageDateTime(string $value): string
+{
     $date = boostHubCampaignDateTime($value);
     return $date ? $date->format('Y-m-d H:i:s') : '';
 }
 
-function boostHubCampaignClientDateTime(string $value): string {
+function boostHubCampaignClientDateTime(string $value): string
+{
     $date = boostHubCampaignDateTime($value);
     return $date ? $date->format('Y-m-d\TH:i:sP') : '';
 }
 
-function boostHubCampaignParticipantCount(int $id, PDO $db = null): int {
+function boostHubCampaignParticipantCount(int $id, ?PDO $db = null): int
+{
     $db = $db ?: getDBConnection();
-    if (!ensureBoostHubCampaignSchema($db)) { return 0; }
+    if (!ensureBoostHubCampaignSchema($db)) {
+        return 0;
+    }
     $sql = 'SELECT COUNT(DISTINCT l.user_id) FROM user_task_logs l JOIN mini_tasks t ON t.id=l.task_id WHERE t.campaign_id=:id AND l.status=\'completed\'';
     $q = $db->prepare($sql);
     $q->execute(['id' => $id]);
     return (int) $q->fetchColumn();
 }
 
-function boostHubCampaignUserIsParticipant(int $id, int $user, PDO $db = null): bool {
+function boostHubCampaignUserIsParticipant(int $id, int $user, ?PDO $db = null): bool
+{
     $db = $db ?: getDBConnection();
-    if (!ensureBoostHubCampaignSchema($db)) { return false; }
+    if (!ensureBoostHubCampaignSchema($db)) {
+        return false;
+    }
     $sql = 'SELECT 1 FROM user_task_logs l JOIN mini_tasks t ON t.id=l.task_id WHERE t.campaign_id=:id AND l.user_id=:user AND l.status=\'completed\' LIMIT 1';
     $q = $db->prepare($sql);
     $q->execute(['id' => $id, 'user' => $user]);
     return (bool) $q->fetchColumn();
 }
 
-function boostHubCampaignCapacityAllows(int $approved, int $maximum, bool $existing): bool {
+function boostHubCampaignCapacityAllows(int $approved, int $maximum, bool $existing): bool
+{
     return $existing || ($maximum > 0 && $approved < $maximum);
 }
 
-function boostHubCampaignAssertParticipation(array $c, int $user, PDO $db = null): void {
+function boostHubCampaignAssertParticipation(array $c, int $user, ?PDO $db = null): void
+{
     $db = $db ?: getDBConnection();
     $state = boostHubCampaignEffectiveState($c);
-    if ($state !== 'active') { throw new RuntimeException(boostHubCampaignAvailabilityMessage($state)); }
+    if ($state !== 'active') {
+        throw new RuntimeException(boostHubCampaignAvailabilityMessage($state));
+    }
     $id = (int) ($c['id'] ?? 0);
     $existing = boostHubCampaignUserIsParticipant($id, $user, $db);
     $approved = boostHubCampaignParticipantCount($id, $db);
@@ -140,34 +175,51 @@ function boostHubCampaignAssertParticipation(array $c, int $user, PDO $db = null
     }
 }
 
-function boostHubCampaignGet(int $id, PDO $db = null): ?array {
+function boostHubCampaignGet(int $id, ?PDO $db = null): ?array
+{
     $db = $db ?: getDBConnection();
-    if (!ensureBoostHubCampaignSchema($db)) { return null; }
+    if (!ensureBoostHubCampaignSchema($db)) {
+        return null;
+    }
     $q = $db->prepare('SELECT * FROM boosthub_campaigns WHERE id=:id LIMIT 1');
     $q->execute(['id' => $id]);
     return $q->fetch() ?: null;
 }
 
-function boostHubCampaignList(PDO $db = null, bool $selectable = false): array {
+function boostHubCampaignList(?PDO $db = null, bool $selectable = false): array
+{
     $db = $db ?: getDBConnection();
-    if (!ensureBoostHubCampaignSchema($db)) { return []; }
+    if (!ensureBoostHubCampaignSchema($db)) {
+        return [];
+    }
     $where = $selectable ? 'WHERE c.status <> \'completed\'' : '';
-    $sql = 'SELECT c.*,COUNT(DISTINCT t.id) task_count,COUNT(DISTINCT CASE WHEN l.status=\'completed\' THEN l.user_id END) approved_participants FROM boosthub_campaigns c LEFT JOIN mini_tasks t ON t.campaign_id=c.id AND t.task_group=\'boosthub\' LEFT JOIN user_task_logs l ON l.task_id=t.id '.$where.' GROUP BY c.id ORDER BY c.created_at DESC';
+    $sql = (
+        'SELECT c.*,COUNT(DISTINCT t.id) task_count,COUNT(DISTINCT CASE WHEN l.status=\'completed\' THEN l.user'
+        . '_id END) approved_participants FROM boosthub_campaigns c LEFT JOIN mini_tasks t ON t.campaign_id=c.i'
+        . 'd AND t.task_group=\'boosthub\' LEFT JOIN user_task_logs l ON l.task_id=t.id '
+    ) . $where . ' GROUP BY c.id ORDER BY c.created_at DESC';
     return $db->query($sql)->fetchAll();
 }
 
-function boostHubCampaignMapForUser(int $user, PDO $db = null): array {
+function boostHubCampaignMapForUser(int $user, ?PDO $db = null): array
+{
     $db = $db ?: getDBConnection();
-    if (!ensureBoostHubCampaignSchema($db)) { return []; }
+    if (!ensureBoostHubCampaignSchema($db)) {
+        return [];
+    }
     $approved = [];
     $q = $db->prepare('SELECT DISTINCT t.campaign_id FROM user_task_logs l JOIN mini_tasks t ON t.id=l.task_id WHERE l.user_id=:user AND l.status=\'completed\' AND t.campaign_id IS NOT NULL');
     $q->execute(['user' => $user]);
-    foreach ($q->fetchAll(PDO::FETCH_COLUMN) as $id) { $approved[(int) $id] = true; }
+    foreach ($q->fetchAll(PDO::FETCH_COLUMN) as $id) {
+        $approved[(int) $id] = true;
+    }
     $map = [];
     foreach (boostHubCampaignList($db) as $c) {
         $id = (int) $c['id'];
         $state = boostHubCampaignEffectiveState($c);
-        if ($state === 'active' && empty($approved[$id]) && (int) $c['approved_participants'] >= (int) $c['max_participants']) { $state = 'full'; }
+        if ($state === 'active' && empty($approved[$id]) && (int) $c['approved_participants'] >= (int) $c['max_participants']) {
+            $state = 'full';
+        }
         $c['effective_state'] = $state;
         $c['user_is_participant'] = !empty($approved[$id]);
         $map[$id] = $c;
@@ -176,9 +228,12 @@ function boostHubCampaignMapForUser(int $user, PDO $db = null): array {
 }
 
 /** Rebind locally uploaded campaign media to the host currently serving CoinRex. */
-function boostHubCampaignPublicMediaUrl(string $value): string {
+function boostHubCampaignPublicMediaUrl(string $value): string
+{
     $value = trim($value);
-    if ($value === '') { return ''; }
+    if ($value === '') {
+        return '';
+    }
     $path = (string) (parse_url($value, PHP_URL_PATH) ?? '');
     $candidate = ltrim($path !== '' ? $path : $value, '/');
     if (preg_match('~(?:^|/)(assets/uploads/campaign-(?:logos|covers|popups)/[A-Za-z0-9._-]+)$~', $candidate, $match)) {
@@ -187,12 +242,15 @@ function boostHubCampaignPublicMediaUrl(string $value): string {
     return $value;
 }
 
-function boostHubPublicCampaignsForUser(int $user, PDO $db = null): array {
+function boostHubPublicCampaignsForUser(int $user, ?PDO $db = null): array
+{
     $db = $db ?: getDBConnection();
     $campaigns = [];
     foreach (boostHubCampaignMapForUser($user, $db) as $id => $campaign) {
         $state = (string) ($campaign['effective_state'] ?? 'closed');
-        if (!in_array($state, ['active', 'full', 'scheduled', 'paused'], true)) { continue; }
+        if (!in_array($state, ['active', 'full', 'scheduled', 'paused'], true)) {
+            continue;
+        }
         $maximum = (int) $campaign['max_participants'];
         $approved = (int) $campaign['approved_participants'];
         $campaigns[$id] = [
@@ -212,11 +270,14 @@ function boostHubPublicCampaignsForUser(int $user, PDO $db = null): array {
             'tasks' => [],
         ];
     }
-    if (!$campaigns) { return []; }
+    if (!$campaigns) {
+        return [];
+    }
     return boostHubPublicCampaignsAttachTasks($campaigns, $user, $db);
 }
 
-function boostHubPublicCampaignsAttachTasks(array $campaigns, int $user, PDO $db): array {
+function boostHubPublicCampaignsAttachTasks(array $campaigns, int $user, PDO $db): array
+{
     $ids = implode(',', array_map('intval', array_keys($campaigns)));
     $taskSql = 'SELECT id,campaign_id,title,description,reward,task_category FROM mini_tasks WHERE task_group=\'boosthub\' AND is_active=1 AND campaign_id IN (' . $ids . ') ORDER BY campaign_id,id';
     $tasks = $db->query($taskSql)->fetchAll();
@@ -228,10 +289,18 @@ function boostHubPublicCampaignsAttachTasks(array $campaigns, int $user, PDO $db
         $task = (int) $log['task_id'];
         $status = (string) $log['status'];
         $meta = !empty($log['metadata']) ? (json_decode((string) $log['metadata'], true) ?: []) : [];
-        if ($status === 'completed') { $flags[$task]['completed'] = true; }
-        if ($status === 'submitted') { $flags[$task]['submitted'] = true; }
-        if ($status === 'pending') { $flags[$task]['assigned'] = true; }
-        if ($status === 'failed' && !empty($meta['correction_requested'])) { $flags[$task]['correction'] = true; }
+        if ($status === 'completed') {
+            $flags[$task]['completed'] = true;
+        }
+        if ($status === 'submitted') {
+            $flags[$task]['submitted'] = true;
+        }
+        if ($status === 'pending') {
+            $flags[$task]['assigned'] = true;
+        }
+        if ($status === 'failed' && !empty($meta['correction_requested'])) {
+            $flags[$task]['correction'] = true;
+        }
     }
     foreach ($tasks as $task) {
         $id = (int) $task['id'];
@@ -244,7 +313,7 @@ function boostHubPublicCampaignsAttachTasks(array $campaigns, int $user, PDO $db
     }
     foreach ($campaigns as &$campaign) {
         $total = count($campaign['tasks']);
-        $completed = count(array_filter($campaign['tasks'], static function(array $task): bool {
+        $completed = count(array_filter($campaign['tasks'], static function (array $task): bool {
             return ($task['user_state'] ?? '') === 'completed';
         }));
         $campaign['progress_completed'] = $completed;
@@ -255,11 +324,19 @@ function boostHubPublicCampaignsAttachTasks(array $campaigns, int $user, PDO $db
     return array_values($campaigns);
 }
 
-function ensureBoostHubLandingPopupSchema(PDO $db = null): bool {
+function ensureBoostHubLandingPopupSchema(?PDO $db = null): bool
+{
+    // Restored schemas are managed separately from application requests.
+    if (strtolower((string) getenv('COINREX_AUTO_SCHEMA')) === 'false') {
+        return true;
+    }
+
     static $results = [];
     $db = $db ?: getDBConnection();
     $key = spl_object_id($db);
-    if (array_key_exists($key, $results)) { return $results[$key]; }
+    if (array_key_exists($key, $results)) {
+        return $results[$key];
+    }
     $results[$key] = false;
     try {
         $db->exec("CREATE TABLE IF NOT EXISTS boosthub_landing_popup_settings (
@@ -292,7 +369,8 @@ function ensureBoostHubLandingPopupSchema(PDO $db = null): bool {
     return $results[$key];
 }
 
-function boostHubLandingPopupCampaign(PDO $db = null): ?array {
+function boostHubLandingPopupCampaign(?PDO $db = null): ?array
+{
     $db = $db ?: getDBConnection();
     if (ensureBoostHubLandingPopupSchema($db)) {
         $sql = 'SELECT s.*,c.campaign_name,c.project_name,c.project_cover,c.short_description
@@ -321,7 +399,9 @@ function boostHubLandingPopupCampaign(PDO $db = null): ?array {
         }
     }
 
-    if (!ensureBoostHubCampaignSchema($db)) { return null; }
+    if (!ensureBoostHubCampaignSchema($db)) {
+        return null;
+    }
     $sql = "SELECT * FROM boosthub_campaigns
             WHERE landing_popup_enabled = 1
               AND status IN ('active','scheduled')
@@ -332,7 +412,9 @@ function boostHubLandingPopupCampaign(PDO $db = null): ?array {
               id DESC
             LIMIT 1";
     $campaign = $db->query($sql)->fetch();
-    if (!$campaign) { return null; }
+    if (!$campaign) {
+        return null;
+    }
     $title = trim((string) ($campaign['landing_popup_title'] ?? ''));
     $message = trim((string) ($campaign['landing_popup_message'] ?? ''));
     $ctaLabel = trim((string) ($campaign['landing_popup_cta_label'] ?? ''));
@@ -349,7 +431,8 @@ function boostHubLandingPopupCampaign(PDO $db = null): ?array {
         'project_name' => (string) ($campaign['project_name'] ?? ''),
     ];
 }
-function boostHubStartCampaignTask(int $user, int $task, PDO $db = null): array {
+function boostHubStartCampaignTask(int $user, int $task, ?PDO $db = null): array
+{
     $db = $db ?: getDBConnection();
     if (!ensureBoostHubCampaignSchema($db)) {
         throw new RuntimeException('BoostHub campaigns are temporarily unavailable.');
@@ -360,18 +443,23 @@ function boostHubStartCampaignTask(int $user, int $task, PDO $db = null): array 
         $q = $db->prepare($sql);
         $q->execute(['task' => $task]);
         $campaign = $q->fetch();
-        if (!$campaign) { throw new RuntimeException('This campaign task is not available.'); }
+        if (!$campaign) {
+            throw new RuntimeException('This campaign task is not available.');
+        }
         boostHubCampaignAssertParticipation($campaign, $user, $db);
         $result = boostHubSwitchPendingAssignment($user, $task, (string) $campaign['title'], $db);
         $db->commit();
         return $result;
     } catch (Throwable $e) {
-        if ($db->inTransaction()) { $db->rollBack(); }
+        if ($db->inTransaction()) {
+            $db->rollBack();
+        }
         throw $e;
     }
 }
 
-function boostHubSwitchPendingAssignment(int $user, int $task, string $title, PDO $db): array {
+function boostHubSwitchPendingAssignment(int $user, int $task, string $title, PDO $db): array
+{
     $sql = 'SELECT l.id,l.task_id,l.metadata FROM user_task_logs l JOIN mini_tasks t ON t.id=l.task_id WHERE l.user_id=:user AND l.status=\'pending\' AND t.task_group=\'boosthub\' ORDER BY l.id DESC LIMIT 1 FOR UPDATE';
     $q = $db->prepare($sql);
     $q->execute(['user' => $user]);
@@ -384,9 +472,14 @@ function boostHubSwitchPendingAssignment(int $user, int $task, string $title, PD
     }
     $allowed = false;
     foreach (boostHubGetAssignableTasks($user, $db, (int) $current['task_id']) as $candidate) {
-        if ((int) $candidate['id'] === $task) { $allowed = true; break; }
+        if ((int) $candidate['id'] === $task) {
+            $allowed = true;
+            break;
+        }
     }
-    if (!$allowed) { throw new RuntimeException('This campaign task is not available for your account.'); }
+    if (!$allowed) {
+        throw new RuntimeException('This campaign task is not available for your account.');
+    }
     $metadata = !empty($current['metadata']) ? (json_decode((string) $current['metadata'], true) ?: []) : [];
     $metadata['skipped'] = true;
     $metadata['switched_to_campaign_task'] = $task;
@@ -396,10 +489,13 @@ function boostHubSwitchPendingAssignment(int $user, int $task, string $title, PD
     return ['task_id' => $task, 'task_title' => $title, 'already_assigned' => false];
 }
 
-function boostHubCampaignAnalytics(int $id, PDO $db = null): array {
+function boostHubCampaignAnalytics(int $id, ?PDO $db = null): array
+{
     $db = $db ?: getDBConnection();
     $campaign = boostHubCampaignGet($id, $db);
-    if (!$campaign) { throw new RuntimeException('Campaign not found.'); }
+    if (!$campaign) {
+        throw new RuntimeException('Campaign not found.');
+    }
     $summarySql = 'SELECT COUNT(l.id) total_submissions,COUNT(DISTINCT CASE WHEN l.status=\'completed\' THEN l.user_id END) unique_approved_participants,COALESCE(SUM(l.status=\'submitted\'),0) pending_submissions,COALESCE(SUM(l.status=\'completed\'),0) approved_submissions,COALESCE(SUM(l.status=\'failed\'),0) rejected_submissions,COALESCE(SUM(CASE WHEN l.status=\'completed\' THEN t.reward ELSE 0 END),0) total_rewards_issued FROM mini_tasks t LEFT JOIN user_task_logs l ON l.task_id=t.id WHERE t.campaign_id=:id';
     $actual = ' AND (l.status IN (0x7375626d6974746564,0x636f6d706c65746564) OR (l.status=0x6661696c6564 AND l.metadata LIKE 0x257265766965775f6f7574636f6d652572656a656374656425))';
     $summarySql = str_replace(' WHERE t.campaign_id=:id', $actual . ' WHERE t.campaign_id=:id', $summarySql);
@@ -417,7 +513,8 @@ function boostHubCampaignAnalytics(int $id, PDO $db = null): array {
     return boostHubCampaignFormatAnalytics($campaign, $summary, $tasks->fetchAll());
 }
 
-function boostHubCampaignFormatAnalytics(array $campaign, array $s, array $tasks): array {
+function boostHubCampaignFormatAnalytics(array $campaign, array $s, array $tasks): array
+{
     $participants = (int) ($s['unique_approved_participants'] ?? 0);
     $maximum = (int) ($campaign['max_participants'] ?? 0);
     $approved = (int) ($s['approved_submissions'] ?? 0);
@@ -429,7 +526,8 @@ function boostHubCampaignFormatAnalytics(array $campaign, array $s, array $tasks
     return ['campaign' => $campaign, 'summary' => $s, 'tasks' => $tasks];
 }
 
-function reviewTaskHubSubmissionSafely(int $log, bool $approve, PDO $db = null, array $options = []): array {
+function reviewTaskHubSubmissionSafely(int $log, bool $approve, ?PDO $db = null, array $options = []): array
+{
     $db = $db ?: getDBConnection();
     if (!ensureBoostHubCampaignSchema($db)) {
         return reviewTaskHubSubmission($log, $approve, $db, $options);
@@ -443,29 +541,42 @@ function reviewTaskHubSubmissionSafely(int $log, bool $approve, PDO $db = null, 
     ensureEarlyAirdropSchema($db);
 
     $owns = !$db->inTransaction();
-    if ($owns) { $db->beginTransaction(); }
+    if ($owns) {
+        $db->beginTransaction();
+    }
     try {
         $sql = 'SELECT l.user_id,t.campaign_id,t.task_group FROM user_task_logs l JOIN mini_tasks t ON t.id=l.task_id WHERE l.id=:id AND l.status=\'submitted\' LIMIT 1 FOR UPDATE';
         $q = $db->prepare($sql);
         $q->execute(['id' => $log]);
         $submission = $q->fetch();
-        if (!$submission) { throw new RuntimeException('Submission not found.'); }
+        if (!$submission) {
+            throw new RuntimeException('Submission not found.');
+        }
         boostHubCampaignLockForApproval($submission, $approve, $db);
         $result = reviewTaskHubSubmission($log, $approve, $db, $options);
-        if ($owns) { $db->commit(); }
+        if ($owns) {
+            $db->commit();
+        }
         return $result;
     } catch (Throwable $e) {
-        if ($owns && $db->inTransaction()) { $db->rollBack(); }
+        if ($owns && $db->inTransaction()) {
+            $db->rollBack();
+        }
         throw $e;
     }
 }
 
-function boostHubCampaignLockForApproval(array $submission, bool $approve, PDO $db): void {
-    if (!$approve || $submission['task_group'] !== 'boosthub' || empty($submission['campaign_id'])) { return; }
+function boostHubCampaignLockForApproval(array $submission, bool $approve, PDO $db): void
+{
+    if (!$approve || $submission['task_group'] !== 'boosthub' || empty($submission['campaign_id'])) {
+        return;
+    }
     $q = $db->prepare('SELECT * FROM boosthub_campaigns WHERE id=:id LIMIT 1 FOR UPDATE');
     $q->execute(['id' => (int) $submission['campaign_id']]);
     $campaign = $q->fetch();
-    if (!$campaign) { throw new RuntimeException('Campaign not found.'); }
+    if (!$campaign) {
+        throw new RuntimeException('Campaign not found.');
+    }
     $id = (int) $campaign['id'];
     $existing = boostHubCampaignUserIsParticipant($id, (int) $submission['user_id'], $db);
     $approved = boostHubCampaignParticipantCount($id, $db);
@@ -474,19 +585,29 @@ function boostHubCampaignLockForApproval(array $submission, bool $approve, PDO $
     }
 }
 
-function boostHubCampaignEffectiveState(array $campaign, ?int $now = null): string {
+function boostHubCampaignEffectiveState(array $campaign, ?int $now = null): string
+{
     $now = $now ?? time();
     $status = strtolower(trim((string) ($campaign['status'] ?? 'draft')));
-    if (!in_array($status, boostHubCampaignStatuses(), true)) { return 'closed'; }
-    if (in_array($status, ['draft', 'paused', 'completed'], true)) { return $status; }
+    if (!in_array($status, boostHubCampaignStatuses(), true)) {
+        return 'closed';
+    }
+    if (in_array($status, ['draft', 'paused', 'completed'], true)) {
+        return $status;
+    }
     $start = boostHubCampaignTimestamp((string) ($campaign['start_at'] ?? ''));
     $end = boostHubCampaignTimestamp((string) ($campaign['end_at'] ?? ''));
-    if (!$start || !$end || $now < $start) { return 'scheduled'; }
-    if ($now > $end) { return 'expired'; }
+    if (!$start || !$end || $now < $start) {
+        return 'scheduled';
+    }
+    if ($now > $end) {
+        return 'expired';
+    }
     return $status === 'active' ? 'active' : 'scheduled';
 }
 
-function boostHubCampaignAvailabilityMessage(string $state): string {
+function boostHubCampaignAvailabilityMessage(string $state): string
+{
     $messages = [
         'draft' => 'This campaign is not open yet.',
         'scheduled' => 'This campaign has not started yet.',

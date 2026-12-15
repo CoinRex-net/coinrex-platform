@@ -20,7 +20,7 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.2'
+          php-version: '8.4'
           tools: composer, phpcs
 
       - name: Validate composer.json
@@ -30,7 +30,9 @@ jobs:
         run: composer install --prefer-dist --no-progress
 
       - name: Run PHPCS
-        run: vendor/bin/phpcs --standard=phpcs.xml.dist
+        run: |
+          php tests/ci-baseline-validation.php
+          php tools/ci-baseline.php phpcs
 
   phpstan:
     name: PHP Static Analysis
@@ -41,34 +43,36 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.2'
+          php-version: '8.4'
           tools: composer
 
       - name: Install dependencies
         run: composer install --prefer-dist --no-progress
 
       - name: Run PHPStan
-        run: vendor/bin/phpstan analyse --configuration=phpstan.neon.dist --no-progress
+        run: |
+          php tests/ci-baseline-validation.php
+          php tools/ci-baseline.php phpstan
 
   phpunit:
     name: PHPUnit Tests
     runs-on: ubuntu-latest
     services:
       mysql:
-        image: mysql:8.0
+        image: mariadb:10.11
         env:
-          MYSQL_ALLOW_EMPTY_PASSWORD: yes
-          MYSQL_DATABASE: coinrex_test
+          MARIADB_ALLOW_EMPTY_ROOT_PASSWORD: '1'
+          MARIADB_DATABASE: coinrex_test
         ports:
           - 3306:3306
-        options: --health-cmd="mysqladmin ping" --health-interval=10s --health-timeout=5s --health-retries=3
+        options: --health-cmd="healthcheck.sh --connect --innodb_initialized" --health-interval=10s --health-timeout=5s --health-retries=10
     steps:
       - uses: actions/checkout@v4
 
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.2'
+          php-version: '8.4'
           tools: composer
 
       - name: Install dependencies
@@ -91,7 +95,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22.24.0'
           cache: npm
 
       - name: Install dependencies
@@ -109,7 +113,7 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.2'
+          php-version: '8.4'
           tools: composer
 
       - name: Install dependencies
@@ -131,3 +135,39 @@ jobs:
             exit 1
           fi
           echo "No placeholder secrets found."
+
+  release-validation:
+    name: Unified release validation (no deployment)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    services:
+      mariadb:
+        image: mariadb:10.11
+        env:
+          MARIADB_ALLOW_EMPTY_ROOT_PASSWORD: '1'
+          MARIADB_DATABASE: coinrex_release_test_ci
+        ports:
+          - 3306:3306
+        options: --health-cmd="healthcheck.sh --connect --innodb_initialized" --health-interval=10s --health-timeout=5s --health-retries=10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: dom, pdo_sqlite, pdo_mysql, mbstring, curl
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.24.0'
+          cache: npm
+      - run: npm ci --omit=dev --ignore-scripts
+      - run: npm audit --omit=dev
+      - run: npm run realtime:check && npm run rexlink:check && npm run rexlink:test
+      - run: node --test test/rexlink-production-schema.test.js
+      - run: php tests/seo-validation.php
+      - run: php tests/release-mariadb.php
+        env:
+          COINREX_RELEASE_TEST_ALLOW_WRITES: '1'
+          COINREX_RELEASE_TEST_DB: coinrex_release_test_ci
+      - run: python3 -m unittest discover -s tests -p 'test_release_*.py'
+      - run: node scripts/release-audit.cjs --committed

@@ -3,7 +3,8 @@
  * On-chain review eligibility helpers.
  */
 
-function reviewEligibilityEnv($key, $default = '') {
+function reviewEligibilityEnv($key, $default = '')
+{
     $value = getenv((string) $key);
     if (is_string($value) && trim($value) !== '') {
         return trim($value);
@@ -29,10 +30,19 @@ function reviewEligibilityEnv($key, $default = '') {
     return is_string($file_value) && trim($file_value) !== '' ? trim($file_value) : $default;
 }
 
-function ensureReviewEligibilitySchema(PDO $db = null) {
+/**
+ * @return bool|null
+ */
+function ensureReviewEligibilitySchema(?PDO $db = null)
+{
+    // Restored schemas are managed separately from application requests.
+    if (strtolower((string) getenv('COINREX_AUTO_SCHEMA')) === 'false') {
+        return true;
+    }
+
     static $ready = false;
     if ($ready) {
-        return;
+        return null;
     }
 
     $db = $db ?: getDBConnection();
@@ -114,15 +124,18 @@ function ensureReviewEligibilitySchema(PDO $db = null) {
     }
     try {
         $db->exec("ALTER TABLE reviews MODIFY tx_hash VARCHAR(255) NULL");
-    } catch (Throwable $e) {}
+    } catch (Throwable $e) {
+    }
     try {
         $db->exec("ALTER TABLE projects MODIFY contract_address VARCHAR(255) NULL");
         $db->exec("UPDATE projects SET contract_address = NULL WHERE TRIM(COALESCE(contract_address, '')) = ''");
-    } catch (Throwable $e) {}
+    } catch (Throwable $e) {
+    }
     try {
         $db->exec("ALTER TABLE project_contracts MODIFY contract_address VARCHAR(100) NULL");
         $db->exec("UPDATE project_contracts SET contract_address = NULL WHERE token_type = 'NATIVE' AND TRIM(COALESCE(contract_address, '')) = ''");
-    } catch (Throwable $e) {}
+    } catch (Throwable $e) {
+    }
 
     // Idempotent self-heal for project_contracts: existing tables created by the
     // 2026_06_25 migration lack the eligibility rule columns that the
@@ -138,14 +151,17 @@ function ensureReviewEligibilitySchema(PDO $db = null) {
         if (!tableHasColumn('project_contracts', $column)) {
             try {
                 $db->exec($sql);
-            } catch (Throwable $e) {}
+            } catch (Throwable $e) {
+            }
         }
     }
 
     $ready = true;
+    return null;
 }
 
-function reviewEligibilityFindWalletReviewUsage(PDO $db, $wallet_address, $exclude_review_id = 0, $project_id = 0) {
+function reviewEligibilityFindWalletReviewUsage(PDO $db, $wallet_address, $exclude_review_id = 0, $project_id = 0)
+{
     $wallet_address = strtolower(trim((string) $wallet_address));
     if (!preg_match('/^0x[a-f0-9]{40}$/', $wallet_address)) {
         return null;
@@ -192,13 +208,15 @@ function reviewEligibilityFindWalletReviewUsage(PDO $db, $wallet_address, $exclu
     return $row ?: null;
 }
 
-function reviewEligibilityNormalizeNetworkSlug($name) {
+function reviewEligibilityNormalizeNetworkSlug($name)
+{
     $slug = strtolower(trim((string) $name));
     $slug = preg_replace('/[^a-z0-9]+/', '-', $slug);
     return trim((string) $slug, '-');
 }
 
-function reviewEligibilityKnownNetworks() {
+function reviewEligibilityKnownNetworks()
+{
     return [
         'Ethereum' => ['slug' => 'ethereum', 'chain_id' => 1],
         'BNB Smart Chain' => ['slug' => 'bsc', 'chain_id' => 56],
@@ -210,7 +228,8 @@ function reviewEligibilityKnownNetworks() {
     ];
 }
 
-function reviewEligibilityNormalizeContractRows(array $source, array &$errors = []) {
+function reviewEligibilityNormalizeContractRows(array $source, array &$errors = [])
+{
     $rows = [];
     $networks = reviewEligibilityKnownNetworks();
     $names = $source['contract_network_name'] ?? [];
@@ -327,7 +346,8 @@ function reviewEligibilityNormalizeContractRows(array $source, array &$errors = 
     return $rows;
 }
 
-function reviewEligibilityParseBulkRows($bulk_text) {
+function reviewEligibilityParseBulkRows($bulk_text)
+{
     $rows = [];
     foreach (preg_split('/\r\n|\r|\n/', (string) $bulk_text) as $line) {
         $line = trim($line);
@@ -357,7 +377,8 @@ function reviewEligibilityParseBulkRows($bulk_text) {
     return $rows;
 }
 
-function reviewEligibilitySaveProjectContracts(PDO $db, $project_id, array $rows) {
+function reviewEligibilitySaveProjectContracts(PDO $db, $project_id, array $rows)
+{
     ensureReviewEligibilitySchema($db);
     $project_id = (int) $project_id;
     $db->prepare("DELETE FROM project_contracts WHERE project_id = ?")->execute([$project_id]);
@@ -389,7 +410,8 @@ function reviewEligibilitySaveProjectContracts(PDO $db, $project_id, array $rows
     }
 }
 
-function reviewEligibilityGetProjectContracts(PDO $db, $project_id, $active_only = true) {
+function reviewEligibilityGetProjectContracts(PDO $db, $project_id, $active_only = true)
+{
     ensureReviewEligibilitySchema($db);
     $sql = "SELECT * FROM project_contracts WHERE project_id = ?";
     if ($active_only) {
@@ -401,7 +423,8 @@ function reviewEligibilityGetProjectContracts(PDO $db, $project_id, $active_only
     return $stmt->fetchAll();
 }
 
-function reviewEligibilityGetFreshCheck(PDO $db, $user_id, $project_id, $wallet_address, $required_status = 'eligible') {
+function reviewEligibilityGetFreshCheck(PDO $db, $user_id, $project_id, $wallet_address, $required_status = 'eligible')
+{
     ensureReviewEligibilitySchema($db);
     $status_clause = $required_status === null || $required_status === ''
         ? ''
@@ -425,7 +448,8 @@ function reviewEligibilityGetFreshCheck(PDO $db, $user_id, $project_id, $wallet_
     return $stmt->fetch() ?: null;
 }
 
-function reviewEligibilityExplorerRequest($base_url, array $params) {
+function reviewEligibilityExplorerRequest($base_url, array $params)
+{
     $url = rtrim((string) $base_url, '?') . '?' . http_build_query($params);
     $context = stream_context_create([
         'http' => [
@@ -451,7 +475,8 @@ function reviewEligibilityExplorerRequest($base_url, array $params) {
     return ['ok' => true, 'status' => 'ok', 'message' => 'OK', 'raw' => $decoded, 'result' => $is_empty_txlist ? [] : ($decoded['result'] ?? '0')];
 }
 
-function reviewEligibilityTokenSymbol(array $contract) {
+function reviewEligibilityTokenSymbol(array $contract)
+{
     $symbol = strtoupper(trim((string) ($contract['token_symbol'] ?? '')));
     if ($symbol !== '') {
         return $symbol;
@@ -463,7 +488,8 @@ function reviewEligibilityTokenSymbol(array $contract) {
     return strtoupper((string) ($contract['token_type'] ?? 'TOKEN')) === 'NATIVE' ? 'NATIVE' : 'TOKEN';
 }
 
-function reviewEligibilityDecimalToFloat($value, $decimals = 18) {
+function reviewEligibilityDecimalToFloat($value, $decimals = 18)
+{
     $value = preg_replace('/\D/', '', (string) $value);
     if ($value === '') {
         return 0.0;
@@ -482,7 +508,8 @@ function reviewEligibilityDecimalToFloat($value, $decimals = 18) {
     return (float) ($whole . ($fraction !== '' ? '.' . $fraction : ''));
 }
 
-function reviewEligibilityNativePriceUsd($symbol) {
+function reviewEligibilityNativePriceUsd($symbol)
+{
     $symbol = strtoupper(trim((string) $symbol));
     $coin_ids = [
         'XPL' => 'plasma',
@@ -516,7 +543,8 @@ function reviewEligibilityNativePriceUsd($symbol) {
     ];
 }
 
-function reviewEligibilityAnalyzeNativeTransactions(array $transactions, $wallet_address, $current_balance_raw, $window_days) {
+function reviewEligibilityAnalyzeNativeTransactions(array $transactions, $wallet_address, $current_balance_raw, $window_days)
+{
     $wallet_address = strtolower((string) $wallet_address);
     $window_days = max(1, (int) $window_days);
     $now = time();
@@ -596,7 +624,8 @@ function reviewEligibilityAnalyzeNativeTransactions(array $transactions, $wallet
     ];
 }
 
-function reviewEligibilityCheckNativeToken(PDO $db, array $contract, array $project, $wallet_address, $api_base, $api_key) {
+function reviewEligibilityCheckNativeToken(PDO $db, array $contract, array $project, $wallet_address, $api_base, $api_key)
+{
     $chain_id = (int) ($contract['chain_id'] ?? 0);
     $symbol = reviewEligibilityTokenSymbol($contract);
     $required_balance = max(0.0, (float) ($project['min_holding_amount'] ?? 0));
@@ -713,7 +742,8 @@ function reviewEligibilityCheckNativeToken(PDO $db, array $contract, array $proj
     ];
 }
 
-function reviewEligibilityCheckProject(PDO $db, $user_id, $project_id, $wallet_address) {
+function reviewEligibilityCheckProject(PDO $db, $user_id, $project_id, $wallet_address)
+{
     ensureReviewEligibilitySchema($db);
     $wallet_address = strtolower(trim((string) $wallet_address));
     if (!preg_match('/^0x[a-f0-9]{40}$/', $wallet_address)) {
@@ -824,7 +854,8 @@ function reviewEligibilityCheckProject(PDO $db, $user_id, $project_id, $wallet_a
     ]);
 }
 
-function reviewEligibilityHexGreaterThanZero($hex) {
+function reviewEligibilityHexGreaterThanZero($hex)
+{
     $hex = strtolower(trim((string) $hex));
     if (strpos($hex, '0x') === 0) {
         $hex = substr($hex, 2);
@@ -833,7 +864,8 @@ function reviewEligibilityHexGreaterThanZero($hex) {
     return $hex !== '' && preg_match('/^[a-f0-9]+$/', $hex);
 }
 
-function reviewEligibilityStoreCheck(PDO $db, $user_id, $project_id, $wallet_address, array $data) {
+function reviewEligibilityStoreCheck(PDO $db, $user_id, $project_id, $wallet_address, array $data)
+{
     $stmt = $db->prepare("
         INSERT INTO review_eligibility_checks (
             user_id, project_id, wallet_address, status, matched_project_contract_id,
@@ -867,7 +899,8 @@ function reviewEligibilityStoreCheck(PDO $db, $user_id, $project_id, $wallet_add
  * and a human-readable reason. Stores the result in review_eligibility_checks
  * with a 30-minute expiry so submission can validate against it.
  */
-function reviewEligibilityInstantCheck(PDO $db, $user_id, $project_id, $wallet_address) {
+function reviewEligibilityInstantCheck(PDO $db, $user_id, $project_id, $wallet_address)
+{
     ensureReviewEligibilitySchema($db);
     $wallet_address = strtolower(trim((string) $wallet_address));
     if (!preg_match('/^0x[a-f0-9]{40}$/', $wallet_address)) {
@@ -1024,7 +1057,8 @@ function reviewEligibilityInstantCheck(PDO $db, $user_id, $project_id, $wallet_a
  * time between an incoming transfer and the next outgoing transfer that
  * drops the balance below the required minimum.
  */
-function reviewEligibilityInstantAnalyzeTransactions(array $transactions, $wallet_address, $required_amount, $required_days, $decimals = 18, $token_type = 'ERC20') {
+function reviewEligibilityInstantAnalyzeTransactions(array $transactions, $wallet_address, $required_amount, $required_days, $decimals = 18, $token_type = 'ERC20')
+{
     $wallet_address = strtolower((string) $wallet_address);
     $required_amount = max(0.0, (float) $required_amount);
     $required_days = max(1, (int) $required_days);

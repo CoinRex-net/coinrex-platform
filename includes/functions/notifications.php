@@ -1,7 +1,12 @@
 <?php
-/** In-app notification helpers */
 
-function notificationsTableExists(PDO $db = null) {
+/**
+ * In-app notification helpers
+ * @return bool
+ */
+
+function notificationsTableExists(?PDO $db = null)
+{
     static $cached = null;
     if ($cached !== null) {
         return $cached;
@@ -12,22 +17,26 @@ function notificationsTableExists(PDO $db = null) {
     return $cached;
 }
 
-function notificationNormalizeRecipientType($recipient_type) {
+function notificationNormalizeRecipientType($recipient_type)
+{
     $recipient_type = strtolower(trim((string) $recipient_type));
     return in_array($recipient_type, ['user', 'admin', 'developer'], true) ? $recipient_type : 'user';
 }
 
-function notificationNormalizePriority($priority) {
+function notificationNormalizePriority($priority)
+{
     $priority = strtolower(trim((string) $priority));
     return in_array($priority, ['low', 'normal', 'high'], true) ? $priority : 'normal';
 }
 
-function notificationNormalizeStatusFilter($status) {
+function notificationNormalizeStatusFilter($status)
+{
     $status = strtolower(trim((string) $status));
     return in_array($status, ['all', 'read', 'unread'], true) ? $status : 'all';
 }
 
-function notificationResolveActionUrl($url) {
+function notificationResolveActionUrl($url)
+{
     $url = trim((string) $url);
     if ($url === '') {
         return null;
@@ -49,7 +58,8 @@ function notificationResolveActionUrl($url) {
     return rtrim(BASE_URL, '/') . '/' . ltrim($url, '/');
 }
 
-function notificationTimeAgo($datetime, $age_seconds = null) {
+function notificationTimeAgo($datetime, $age_seconds = null)
+{
     $ts = strtotime((string) $datetime);
     if ($age_seconds !== null && is_numeric($age_seconds)) {
         $diff = max(0, (int) $age_seconds);
@@ -89,7 +99,8 @@ function notificationTimeAgo($datetime, $age_seconds = null) {
     return date('M j, Y', $ts);
 }
 
-function renderNotificationTemplateText($template, array $vars = []) {
+function renderNotificationTemplateText($template, array $vars = [])
+{
     $text = (string) $template;
     foreach ($vars as $key => $value) {
         $text = str_replace('{{' . $key . '}}', (string) $value, $text);
@@ -97,7 +108,12 @@ function renderNotificationTemplateText($template, array $vars = []) {
     return trim($text);
 }
 
-function getNotificationTemplate($template_key, PDO $db = null) {
+/**
+ * @param string|int|float|bool|\Stringable|null $template_key
+ * @return array|null
+ */
+function getNotificationTemplate($template_key, ?PDO $db = null)
+{
     $db = $db ?: getDBConnection();
     if (!notificationsTableExists($db)) {
         return null;
@@ -108,7 +124,13 @@ function getNotificationTemplate($template_key, PDO $db = null) {
     return $stmt->fetch() ?: null;
 }
 
-function createNotification($recipient_type, $recipient_id, array $payload, PDO $db = null) {
+/**
+ * @param int|float|string|bool|null $recipient_id
+ * @param string|int|float|bool|\Stringable|null $recipient_type
+ * @return null|int
+ */
+function createNotification($recipient_type, $recipient_id, array $payload, ?PDO $db = null)
+{
     $db = $db ?: getDBConnection();
     if (!notificationsTableExists($db)) {
         return null;
@@ -144,7 +166,14 @@ function createNotification($recipient_type, $recipient_id, array $payload, PDO 
     return (int) $db->lastInsertId();
 }
 
-function createTemplatedNotification($template_key, $recipient_type, $recipient_id, array $vars = [], array $overrides = [], PDO $db = null) {
+/**
+ * @param int|float|string|bool|null $recipient_id
+ * @param string|int|float|bool|\Stringable|null $recipient_type
+ * @param string|int|float|bool|\Stringable|null $template_key
+ * @return int|null
+ */
+function createTemplatedNotification($template_key, $recipient_type, $recipient_id, array $vars = [], array $overrides = [], ?PDO $db = null)
+{
     $db = $db ?: getDBConnection();
     $template = getNotificationTemplate($template_key, $db);
     if (!$template) {
@@ -166,7 +195,13 @@ function createTemplatedNotification($template_key, $recipient_type, $recipient_
     return createNotification($recipient_type, $recipient_id, $payload, $db);
 }
 
-function getUnreadNotificationCount($recipient_type, $recipient_id, PDO $db = null) {
+/**
+ * @return int
+ * @param int|float|string|bool|null $recipient_id
+ * @param string|int|float|bool|\Stringable|null $recipient_type
+ */
+function getUnreadNotificationCount($recipient_type, $recipient_id, ?PDO $db = null)
+{
     $db = $db ?: getDBConnection();
     if (!notificationsTableExists($db)) {
         return 0;
@@ -176,7 +211,13 @@ function getUnreadNotificationCount($recipient_type, $recipient_id, PDO $db = nu
     return (int) ($stmt->fetch()['total'] ?? 0);
 }
 
-function getNotificationCounts($recipient_type, $recipient_id, PDO $db = null) {
+/**
+ * @return array
+ * @param int|float|string|bool|null $recipient_id
+ * @param string|int|float|bool|\Stringable|null $recipient_type
+ */
+function getNotificationCounts($recipient_type, $recipient_id, ?PDO $db = null)
+{
     $db = $db ?: getDBConnection();
     if (!notificationsTableExists($db)) {
         return ['all' => 0, 'read' => 0, 'unread' => 0];
@@ -196,7 +237,14 @@ function getNotificationCounts($recipient_type, $recipient_id, PDO $db = null) {
     ];
 }
 
-function getNotifications($recipient_type, $recipient_id, $limit = 10, PDO $db = null) {
+/**
+ * @param int|float|string|bool|null $limit
+ * @param int|float|string|bool|null $recipient_id
+ * @param string|int|float|bool|\Stringable|null $recipient_type
+ * @return array
+ */
+function getNotifications($recipient_type, $recipient_id, $limit = 10, ?PDO $db = null)
+{
     $db = $db ?: getDBConnection();
     if (!notificationsTableExists($db)) {
         return [];
@@ -213,7 +261,16 @@ function getNotifications($recipient_type, $recipient_id, $limit = 10, PDO $db =
     return $rows;
 }
 
-function getNotificationsPaged($recipient_type, $recipient_id, $page = 1, $per_page = 20, $status = 'all', PDO $db = null) {
+/**
+ * @return array
+ * @param int|float|string|bool|null $page
+ * @param int|float|string|bool|null $per_page
+ * @param int|float|string|bool|null $recipient_id
+ * @param string|int|float|bool|\Stringable|null $recipient_type
+ * @param string|int|float|bool|\Stringable|null $status
+ */
+function getNotificationsPaged($recipient_type, $recipient_id, $page = 1, $per_page = 20, $status = 'all', ?PDO $db = null)
+{
     $db = $db ?: getDBConnection();
     if (!notificationsTableExists($db)) {
         return ['items' => [], 'total' => 0, 'page' => 1, 'per_page' => 20];
@@ -257,7 +314,13 @@ function getNotificationsPaged($recipient_type, $recipient_id, $page = 1, $per_p
     ];
 }
 
-function markAllNotificationsAsRead($recipient_type, $recipient_id, PDO $db = null) {
+/**
+ * @return int
+ * @param int|float|string|bool|null $recipient_id
+ * @param string|int|float|bool|\Stringable|null $recipient_type
+ */
+function markAllNotificationsAsRead($recipient_type, $recipient_id, ?PDO $db = null)
+{
     $db = $db ?: getDBConnection();
     if (!notificationsTableExists($db)) {
         return 0;
@@ -267,7 +330,14 @@ function markAllNotificationsAsRead($recipient_type, $recipient_id, PDO $db = nu
     return (int) $stmt->rowCount();
 }
 
-function markNotificationAsRead($notification_id, $recipient_type, $recipient_id, PDO $db = null) {
+/**
+ * @return int
+ * @param int|float|string|bool|null $notification_id
+ * @param int|float|string|bool|null $recipient_id
+ * @param string|int|float|bool|\Stringable|null $recipient_type
+ */
+function markNotificationAsRead($notification_id, $recipient_type, $recipient_id, ?PDO $db = null)
+{
     $db = $db ?: getDBConnection();
     if (!notificationsTableExists($db)) {
         return 0;
@@ -277,7 +347,13 @@ function markNotificationAsRead($notification_id, $recipient_type, $recipient_id
     return (int) $stmt->rowCount();
 }
 
-function sendBroadcastNotification($audience, $template_key, array $vars = [], array $filters = [], PDO $db = null) {
+/**
+ * @param string|int|float|bool|\Stringable|null $audience
+ * @param string|int|float|bool|\Stringable|null $template_key
+ * @return int
+ */
+function sendBroadcastNotification($audience, $template_key, array $vars = [], array $filters = [], ?PDO $db = null)
+{
     $db = $db ?: getDBConnection();
     if (!notificationsTableExists($db)) {
         return 0;

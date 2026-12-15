@@ -677,7 +677,7 @@ h1, h2, h3, h4 { color: var(--color-text-heading); margin: 0 0 0.5em; line-heigh
 /* ============================================================
    REVEAL ANIMATIONS
    ============================================================ */
-.wallet-reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+.wallet-reveal { opacity: 1; transform: none; transition: opacity .6s ease, transform .6s ease; }
 .wallet-reveal.is-visible { opacity: 1; transform: translateY(0); }
 .wallet-reveal-delay-1 { transition-delay: .05s; }
 .wallet-reveal-delay-2 { transition-delay: .12s; }
@@ -774,4 +774,9 @@ h1, h2, h3, h4 { color: var(--color-text-heading); margin: 0 0 0.5em; line-heigh
     .wallet-stats-bar { gap: 8px; padding: 18px 6px; }
     .wallet-stat-value { font-size: 1.2rem; }
     .wallet-hero-meta { gap: 10px 16px; }
+}
+
+/* Keep content visible without JavaScript and respect reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  .wallet-page *, .wallet-page *::before, .wallet-page *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }

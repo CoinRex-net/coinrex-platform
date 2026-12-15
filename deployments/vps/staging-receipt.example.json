@@ -1,0 +1,15 @@
+{
+  "commit": "REPLACE_APPROVED_40_CHARACTER_SHA",
+  "release": "/home/coinrex/releases/REPLACE_CANDIDATE",
+  "snapshot": "/root/coinrex-release-state/REPLACE_SNAPSHOT",
+  "checked_at": "REPLACE_WITH_UTC_ISO_TIMESTAMP_AFTER_VALIDATION",
+  "nginx_sha256": "REPLACE_SHA256_OF_ACTUAL_NGINX_T_STDOUT",
+  "source_manifest_sha256": "REPLACE_SHA256_OF_CANDIDATE_SOURCE_SHA256_FILE",
+  "source_links_sha256": "REPLACE_SHA256_OF_CANDIDATE_SOURCE_LINKS_FILE",
+  "gates": {
+    "php84": false, "mariadb1011": false, "node22240": false,
+    "nginx": false, "cloudpanel": false, "auth": false,
+    "coinrex": false, "wallet": false, "api": false,
+    "websocket": false, "downloads": false, "disabled_features": false
+  }
+}

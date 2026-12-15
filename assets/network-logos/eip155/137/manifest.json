@@ -1,0 +1,10 @@
+{
+  "chainId": 137,
+  "name": "Polygon Mainnet",
+  "nativeSymbol": "POL",
+  "nativeDecimals": 18,
+  "explorerUrl": "https://polygonscan.com",
+  "logoPath": "eip155/137/polygon-mainnet.png",
+  "sourceUrl": "https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/polygon/info/logo.png",
+  "updatedAt": "2026-12-05T08:59:07.073Z"
+}

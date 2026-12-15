@@ -6,6 +6,7 @@
  * Serves the APK file and records each download for the download counter.
  */
 
+header('X-Robots-Tag: noindex, nofollow', true);
 require_once __DIR__ . '/includes/config.php';
 
 if (!WALLET_DOWNLOADS_ENABLED) {

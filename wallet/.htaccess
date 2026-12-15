@@ -6,6 +6,15 @@ Options -Indexes
 # Prevent direct access to includes (config has DB credentials)
 <IfModule mod_rewrite.c>
     RewriteEngine On
+    RewriteCond %{HTTP_HOST} ^wallet\.coinrex\.xyz$ [NC]
+    RewriteCond %{THE_REQUEST} \s/+index\.php(?:[?\s]) [NC]
+    RewriteRule ^index\.php$ https://wallet.coinrex.xyz/ [R=301,L]
+    RewriteCond %{HTTP_HOST} ^wallet\.coinrex\.xyz$ [NC]
+    RewriteCond %{HTTPS} !=on
+    RewriteRule ^ https://wallet.coinrex.xyz%{REQUEST_URI} [R=301,L]
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ - [R=404,L]
 
     # Clean URLs: strip "/index.php" from any script so
     #   wallet.coinrex.xyz/index.php  ->  wallet.coinrex.xyz/

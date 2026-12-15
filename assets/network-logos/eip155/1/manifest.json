@@ -1,0 +1,10 @@
+{
+  "chainId": 1,
+  "name": "Ethereum Mainnet",
+  "nativeSymbol": "ETH",
+  "nativeDecimals": 18,
+  "explorerUrl": "https://etherscan.io",
+  "logoPath": "eip155/1/ethereum-mainnet.png",
+  "sourceUrl": "https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ethereum/info/logo.png",
+  "updatedAt": "2026-12-05T08:59:05.569Z"
+}

@@ -1,4 +1,5 @@
 <?php
+
 /**
  * RexLink API bootstrap.
  * Pairing/session endpoints for the extension-free CoinRex signer companion.
@@ -17,7 +18,8 @@ if (in_array($rex_signer_endpoint, ['create_pairing.php', 'complete_pairing.php'
 require_once dirname(__DIR__) . '/_bootstrap.php';
 require_once dirname(__DIR__, 2) . '/includes/functions/realtime.php';
 
-function rexSignerJsonInput() {
+function rexSignerJsonInput()
+{
     $raw = file_get_contents('php://input');
     if (!is_string($raw) || trim($raw) === '') {
         return [];
@@ -27,7 +29,8 @@ function rexSignerJsonInput() {
     return is_array($decoded) ? $decoded : [];
 }
 
-function rexSignerInput($key, $default = null) {
+function rexSignerInput($key, $default = null)
+{
     static $json = null;
     if ($json === null) {
         $json = rexSignerJsonInput();
@@ -44,19 +47,23 @@ function rexSignerInput($key, $default = null) {
     return array_key_exists($key, $json) ? $json[$key] : $default;
 }
 
-function rexSignerHashSecret($secret) {
+function rexSignerHashSecret($secret)
+{
     return hash('sha256', trim((string) $secret));
 }
 
-function rexSignerRandomToken($bytes = 32) {
+function rexSignerRandomToken($bytes = 32)
+{
     return rtrim(strtr(base64_encode(random_bytes((int) $bytes)), '+/', '-_'), '=');
 }
 
-function rexSignerGeneratePairCode() {
+function rexSignerGeneratePairCode()
+{
     return str_pad((string) random_int(0, 999999), 6, '0', STR_PAD_LEFT);
 }
 
-function rexSignerFormatPairCode($code) {
+function rexSignerFormatPairCode($code)
+{
     $digits = rexSignerNormalizePairCode($code);
     if (!preg_match('/^\d{6}$/', $digits)) {
         throw new InvalidArgumentException('Pairing code must be 6 digits.');
@@ -65,12 +72,14 @@ function rexSignerFormatPairCode($code) {
     return 'REX-' . substr($digits, 0, 3) . '-' . substr($digits, 3, 3);
 }
 
-function rexSignerNormalizePairCode($code) {
+function rexSignerNormalizePairCode($code)
+{
     $digits = preg_replace('/\D+/', '', (string) $code);
     return (string) $digits;
 }
 
-function rexSignerClampDuration($minutes) {
+function rexSignerClampDuration($minutes)
+{
     $minutes = (int) $minutes;
     if ($minutes <= 0) {
         return 10;
@@ -79,11 +88,13 @@ function rexSignerClampDuration($minutes) {
     return max(5, min($minutes, 60));
 }
 
-function rexSignerMissingLabel() {
+function rexSignerMissingLabel()
+{
     return 'Not provided by dApp';
 }
 
-function rexSignerLocalNetworkOverrides() {
+function rexSignerLocalNetworkOverrides()
+{
     static $cached = null;
     if ($cached !== null) {
         return $cached;
@@ -100,7 +111,8 @@ function rexSignerLocalNetworkOverrides() {
     return $cached;
 }
 
-function rexSignerHostFromUrl($value) {
+function rexSignerHostFromUrl($value)
+{
     $value = trim((string) $value);
     if ($value === '') {
         return '';
@@ -116,7 +128,8 @@ function rexSignerHostFromUrl($value) {
     return strpos($host, 'www.') === 0 ? substr($host, 4) : $host;
 }
 
-function rexSignerTitleFromHost($host) {
+function rexSignerTitleFromHost($host)
+{
     $first = strtolower(trim((string) $host));
     $first = explode('.', $first)[0] ?? '';
     $first = preg_replace('/[^a-z0-9\-_]+/', ' ', $first);
@@ -133,7 +146,8 @@ function rexSignerTitleFromHost($host) {
     }, $parts));
 }
 
-function rexSignerRequestOriginUrl() {
+function rexSignerRequestOriginUrl()
+{
     $origin = trim((string) ($_SERVER['HTTP_ORIGIN'] ?? ''));
     if ($origin !== '') {
         return $origin;
@@ -157,7 +171,8 @@ function rexSignerRequestOriginUrl() {
     return $url;
 }
 
-function rexSignerIsLocalHost($host) {
+function rexSignerIsLocalHost($host)
+{
     $host = strtolower(trim((string) $host));
     if ($host === '') {
         return false;
@@ -171,7 +186,8 @@ function rexSignerIsLocalHost($host) {
         || preg_match('/^172\.(1[6-9]|2\d|3[0-1])\./', $host) === 1;
 }
 
-function rexSignerNetworkContext(PDO $db, $network_slug = '', $chain_id = null) {
+function rexSignerNetworkContext(PDO $db, $network_slug = '', $chain_id = null)
+{
     $network_slug = trim((string) $network_slug);
     $chain_id_value = $chain_id !== null && $chain_id !== '' ? (int) $chain_id : 0;
     $row = null;
@@ -210,7 +226,8 @@ function rexSignerNetworkContext(PDO $db, $network_slug = '', $chain_id = null) 
     ];
 }
 
-function rexSignerRequestedNetworkSlugs($value) {
+function rexSignerRequestedNetworkSlugs($value)
+{
     if (is_string($value)) {
         $decoded = json_decode($value, true);
         $value = is_array($decoded) ? $decoded : explode(',', $value);
@@ -224,7 +241,8 @@ function rexSignerRequestedNetworkSlugs($value) {
     return array_values(array_unique(array_filter($slugs)));
 }
 
-function rexSignerResolvePairingNetworks(PDO $db, $value = []) {
+function rexSignerResolvePairingNetworks(PDO $db, $value = [])
+{
     $requested = rexSignerRequestedNetworkSlugs($value);
     $rows = $db->query('SELECT slug, name, chain_id, native_symbol FROM rex_signer_networks WHERE is_enabled = 1 AND chain_family = \'evm\' AND chain_id IS NOT NULL ORDER BY sort_order ASC')->fetchAll();
     $by_slug = [];
@@ -250,7 +268,8 @@ function rexSignerResolvePairingNetworks(PDO $db, $value = []) {
     return $resolved;
 }
 
-function rexSignerBuildDisplayContext(PDO $db, array $raw = []) {
+function rexSignerBuildDisplayContext(PDO $db, array $raw = [])
+{
     $payload = isset($raw['payload']) && is_array($raw['payload']) ? $raw['payload'] : [];
     $source = array_merge($payload, $raw);
     unset($source['payload']);
@@ -334,11 +353,13 @@ function rexSignerBuildDisplayContext(PDO $db, array $raw = []) {
     ];
 }
 
-function rexSignerActiveSessionWhere() {
+function rexSignerActiveSessionWhere()
+{
     return "status = 'active' AND expires_at > NOW()";
 }
 
-function rexSignerCancelPendingApprovalsForEndedSessions(PDO $db, $session_id = null, $reason = 'RexLink session ended before approval.') {
+function rexSignerCancelPendingApprovalsForEndedSessions(PDO $db, $session_id = null, $reason = 'RexLink session ended before approval.')
+{
     $params = [trim((string) $reason) ?: 'RexLink session ended before approval.'];
     $session_filter = '';
     if ($session_id !== null) {
@@ -363,7 +384,8 @@ function rexSignerCancelPendingApprovalsForEndedSessions(PDO $db, $session_id = 
     return (int) $stmt->rowCount();
 }
 
-function rexSignerReleaseApprovedClaimApprovalsForEndedSessions(PDO $db, $session_id = null, $reason = 'RexLink session ended before claim submission.') {
+function rexSignerReleaseApprovedClaimApprovalsForEndedSessions(PDO $db, $session_id = null, $reason = 'RexLink session ended before claim submission.')
+{
     $decision_note = trim((string) $reason) ?: 'RexLink session ended before claim submission.';
     $session_filter = '';
     if ($session_id !== null) {
@@ -439,7 +461,12 @@ function rexSignerReleaseApprovedClaimApprovalsForEndedSessions(PDO $db, $sessio
     return $released;
 }
 
-function rexSignerExpireOldRows(PDO $db, array $options = []) {
+function rexSignerExpireOldRows(PDO $db, array $options = [])
+{
+    if (strtolower((string) getenv('COINREX_BACKGROUND_TASKS')) === 'false') {
+        return;
+    }
+
     $publish_session_expired_events = !empty($options['publish_session_expired_events']);
     $expired_sessions = [];
     if ($publish_session_expired_events && tableExists('rex_signer_sessions')) {
@@ -470,7 +497,13 @@ function rexSignerExpireOldRows(PDO $db, array $options = []) {
     }
 }
 
-function rexSignerEnsureSchema(PDO $db = null) {
+function rexSignerEnsureSchema(?PDO $db = null)
+{
+    // Restored schemas are managed separately from application requests.
+    if (strtolower((string) getenv('COINREX_AUTO_SCHEMA')) === 'false') {
+        return true;
+    }
+
     static $ready = false;
     if ($ready) {
         return;
@@ -755,7 +788,8 @@ function rexSignerEnsureSchema(PDO $db = null) {
     $ready = true;
 }
 
-function rexSignerGetBearerToken() {
+function rexSignerGetBearerToken()
+{
     $header = $_SERVER['HTTP_AUTHORIZATION'] ?? $_SERVER['REDIRECT_HTTP_AUTHORIZATION'] ?? '';
     if ($header === '' && function_exists('apache_request_headers')) {
         $request_headers = apache_request_headers();
@@ -783,7 +817,8 @@ function rexSignerGetBearerToken() {
     return trim((string) rexSignerInput('session_token', ''));
 }
 
-function rexSignerGetSessionByToken(PDO $db, $token) {
+function rexSignerGetSessionByToken(PDO $db, $token)
+{
     $token = trim((string) $token);
     if ($token === '') {
         return null;
@@ -812,7 +847,8 @@ function rexSignerGetSessionByToken(PDO $db, $token) {
     return $session;
 }
 
-function rexSignerGetAnySessionByToken(PDO $db, $token) {
+function rexSignerGetAnySessionByToken(PDO $db, $token)
+{
     $token = trim((string) $token);
     if ($token === '') {
         return null;
@@ -832,7 +868,8 @@ function rexSignerGetAnySessionByToken(PDO $db, $token) {
     return $session ?: null;
 }
 
-function rexSignerGetActor(PDO $db = null, array $options = []) {
+function rexSignerGetActor(?PDO $db = null, array $options = [])
+{
     $db = $db ?: getDBConnection();
     if (empty($options['skip_schema'])) {
         rexSignerEnsureSchema($db);
@@ -883,7 +920,8 @@ function rexSignerGetActor(PDO $db = null, array $options = []) {
     ];
 }
 
-function rexSignerRequireUserActor(PDO $db = null, array $options = []) {
+function rexSignerRequireUserActor(?PDO $db = null, array $options = [])
+{
     $actor = rexSignerGetActor($db, $options);
     if (!empty($actor['user_id'])) {
         return $actor;
@@ -892,7 +930,8 @@ function rexSignerRequireUserActor(PDO $db = null, array $options = []) {
     apiErrorResponse(422, 'A user-scoped signer session is required.');
 }
 
-function rexSignerSessionPayload(array $row) {
+function rexSignerSessionPayload(array $row)
+{
     $expires_at_unix = isset($row['expires_at_unix']) && $row['expires_at_unix'] !== null
         ? (int) $row['expires_at_unix']
         : (!empty($row['expires_at']) ? strtotime((string) $row['expires_at']) : null);
@@ -913,7 +952,8 @@ function rexSignerSessionPayload(array $row) {
     ];
 }
 
-function rexSignerReadJsonFile($relative_path) {
+function rexSignerReadJsonFile($relative_path)
+{
     $path = dirname(__DIR__, 2) . '/' . ltrim((string) $relative_path, '/\\');
     if (!is_readable($path)) {
         return [];
@@ -923,7 +963,8 @@ function rexSignerReadJsonFile($relative_path) {
     return is_array($decoded) ? $decoded : [];
 }
 
-function rexSignerClaimNetworkConfig(PDO $db = null) {
+function rexSignerClaimNetworkConfig(?PDO $db = null)
+{
     static $resolved = null;
     if (is_array($resolved)) {
         return $resolved;
@@ -975,12 +1016,14 @@ function rexSignerClaimNetworkConfig(PDO $db = null) {
     throw new RuntimeException('Claim distributor deployment metadata is missing.');
 }
 
-function rexSignerClaimDistributorDeployment() {
+function rexSignerClaimDistributorDeployment()
+{
     $config = rexSignerClaimNetworkConfig();
     return (array) ($config['claim_deployment_data'] ?? []);
 }
 
-function rexSignerDecimalToWei($amount, $decimals = 18) {
+function rexSignerDecimalToWei($amount, $decimals = 18)
+{
     $amount = trim((string) $amount);
     if ($amount === '' || !preg_match('/^\d+(\.\d+)?$/', $amount)) {
         throw new InvalidArgumentException('Invalid claim amount.');
@@ -994,7 +1037,8 @@ function rexSignerDecimalToWei($amount, $decimals = 18) {
     return $combined === '' ? '0' : $combined;
 }
 
-function rexSignerSignClaimPayload(array $payload) {
+function rexSignerSignClaimPayload(array $payload)
+{
     $script = dirname(__DIR__, 2) . '/scripts/sign-rex-claim.js';
     if (!is_file($script)) {
         throw new RuntimeException('Claim signing helper is missing.');
@@ -1032,7 +1076,8 @@ function rexSignerSignClaimPayload(array $payload) {
     return $decoded;
 }
 
-function rexSignerBuildSignedClaim(PDO $db, $user_id, $wallet_address, $claim_amount = null) {
+function rexSignerBuildSignedClaim(PDO $db, $user_id, $wallet_address, $claim_amount = null)
+{
     $wallet_address = trim((string) $wallet_address);
     if (!preg_match('/^0x[a-fA-F0-9]{40}$/', $wallet_address)) {
         throw new InvalidArgumentException('Valid wallet address is required for claim approval.');
@@ -1099,7 +1144,8 @@ function rexSignerBuildSignedClaim(PDO $db, $user_id, $wallet_address, $claim_am
     }
 }
 
-function rexSignerRpcCall(string $rpc_url, string $method, array $params = []) {
+function rexSignerRpcCall(string $rpc_url, string $method, array $params = [])
+{
     $payload = json_encode([
         'jsonrpc' => '2.0',
         'id' => (string) random_int(1, 999999),
@@ -1180,7 +1226,8 @@ function rexSignerRpcCall(string $rpc_url, string $method, array $params = []) {
     return $decoded['result'] ?? null;
 }
 
-function rexSignerHexToDecimalString(string $hex_value) {
+function rexSignerHexToDecimalString(string $hex_value)
+{
     $hex = strtolower(trim((string) $hex_value));
     $hex = preg_replace('/^0x/', '', $hex);
     $hex = ltrim((string) $hex, '0');
@@ -1215,7 +1262,8 @@ function rexSignerHexToDecimalString(string $hex_value) {
     throw new RuntimeException('Neither GMP nor BCMath is available for large integer conversion.');
 }
 
-function rexSignerFormatTokenUnits(string $decimal_value, int $decimals = 18) {
+function rexSignerFormatTokenUnits(string $decimal_value, int $decimals = 18)
+{
     $value = ltrim(trim((string) $decimal_value), '0');
     if ($value === '') {
         return '0';
@@ -1240,7 +1288,8 @@ function rexSignerFormatTokenUnits(string $decimal_value, int $decimals = 18) {
     return $formatted !== '' ? $formatted : '0';
 }
 
-function rexSignerRpcGetNativeBalance(string $rpc_url, string $wallet_address) {
+function rexSignerRpcGetNativeBalance(string $rpc_url, string $wallet_address)
+{
     $result = rexSignerRpcCall($rpc_url, 'eth_getBalance', [$wallet_address, 'latest']);
 
     if (!is_string($result)) {
@@ -1262,7 +1311,8 @@ function rexSignerRpcGetNativeBalance(string $rpc_url, string $wallet_address) {
     ];
 }
 
-function rexSignerRpcGetErc20Balance(string $rpc_url, string $contract_address, string $wallet_address, int $decimals = 18) {
+function rexSignerRpcGetErc20Balance(string $rpc_url, string $contract_address, string $wallet_address, int $decimals = 18)
+{
     $balance_of_sig = '0x70a08231';
     $wallet_padded = str_pad(substr(strtolower($wallet_address), 2), 64, '0', STR_PAD_LEFT);
     $data = $balance_of_sig . $wallet_padded;

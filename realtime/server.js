@@ -28,6 +28,7 @@ loadEnvFile(path.join(rootDir, '.env'));
 loadEnvFile(path.join(rootDir, '.env.local'));
 
 const wsPort = Number(process.env.COINREX_REALTIME_WS_PORT || 8081);
+const wsHost = process.env.COINREX_REALTIME_WS_HOST || '127.0.0.1';
 const eventPort = Number(process.env.COINREX_REALTIME_EVENT_PORT || 8082);
 const eventHost = process.env.COINREX_REALTIME_EVENT_HOST || '127.0.0.1';
 const secret = String(process.env.COINREX_REALTIME_SECRET || process.env.COINREX_ENCRYPTION_KEY || process.env.COINREX_CSRF_KEY || 'coinrex-dev-realtime-secret');
@@ -164,7 +165,10 @@ function realtimeHealth() {
   };
 }
 
-const wss = new WebSocketServer({ port: wsPort });
+if (/^(production|prod)$/i.test(String(process.env.COINREX_ENV || '')) && secret === 'coinrex-dev-realtime-secret') {
+  throw new Error('A production realtime secret is required.');
+}
+const wss = new WebSocketServer({ host: wsHost, port: wsPort });
 
 wss.on('error', (error) => {
   console.error(`CoinRex realtime WebSocket failed on port ${wsPort}: ${error.message}`);
@@ -312,5 +316,5 @@ eventServer.listen(eventPort, eventHost, () => {
 });
 
 wss.on('listening', () => {
-  console.log(`CoinRex realtime WebSocket listening on ws://0.0.0.0:${wsPort}`);
+  console.log(`CoinRex realtime WebSocket listening on ws://${wsHost}:${wsPort}`);
 });

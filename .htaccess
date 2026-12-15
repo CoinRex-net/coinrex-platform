@@ -1,4 +1,29 @@
 RewriteEngine On
+
+# Keep local backups and application sources inaccessible; preserve ACME paths.
+RewriteRule (^|/)\.(?!well-known(?:/|$)) - [R=404,L]
+RewriteRule ^(?:config|cache|contracts|database|deployments|docs|includes|node_modules|realtime|rex-wallet|rexlink-service|scripts|src|test|tests|tools|vendor)/ - [R=404,L]
+
+# Public wallet documents have one production home. Keep POST/API/download flows.
+RewriteCond %{HTTP_HOST} ^(?:www\.)?coinrex\.xyz$ [NC]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteRule ^wallet/(?:index\.php)?$ https://wallet.coinrex.xyz/ [R=301,L]
+RewriteCond %{HTTP_HOST} ^(?:www\.)?coinrex\.xyz$ [NC]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteRule ^wallet/(about|contact|privacy|terms)\.php$ https://wallet.coinrex.xyz/$1.php [R=301,L]
+
+# Normalize explicit homepage requests and reject missing routes.
+RewriteCond %{HTTP_HOST} ^(?:www\.)?coinrex\.xyz$ [NC]
+RewriteCond %{THE_REQUEST} \s/+index\.php(?:[?\s]) [NC]
+RewriteRule ^index\.php$ https://coinrex.xyz/ [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+index\.php(?:[?\s]) [NC]
+RewriteRule ^index\.php$ ./ [R=301,L]
+
+<IfModule mod_headers.c>
+    <FilesMatch "^(auth|wallet|download)\.php$">
+        Header always set X-Robots-Tag "noindex, nofollow"
+    </FilesMatch>
+</IfModule>
 DirectoryIndex index.php
 Options -Indexes
 
@@ -67,4 +92,4 @@ RewriteRule ^public/blog-post\.php/(.+)$ public/blog-post.php?slug=$1 [L,QSA]
 # ============================================================
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^(.*)$ index.php [L]
+RewriteRule ^ - [R=404,L]

@@ -113,6 +113,9 @@ function isMailConfigured() {
 }
 
 function sendSmtpEmail($to_email, $to_name, $subject, $html_body, $text_body = '') {
+    if (in_array(strtolower(trim((string) getenv('COINREX_MAIL_DELIVERY_ENABLED'))), ['0', 'false', 'no', 'off'], true)) {
+        return ['success' => false, 'message' => 'Email delivery is disabled in this environment'];
+    }
     if (!class_exists('\PHPMailer\PHPMailer\PHPMailer')) {
         return ['success' => false, 'message' => 'PHPMailer is not installed'];
     }

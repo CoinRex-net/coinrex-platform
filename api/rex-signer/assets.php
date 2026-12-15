@@ -1,7 +1,9 @@
 <?php
+
 require_once __DIR__ . '/_bootstrap.php';
 
-function rexSignerReadDeploymentJson($relative_path) {
+function rexSignerReadDeploymentJson($relative_path)
+{
     $path = dirname(__DIR__, 2) . '/' . ltrim((string) $relative_path, '/\\');
     if (!is_file($path)) {
         return [];
@@ -11,7 +13,9 @@ function rexSignerReadDeploymentJson($relative_path) {
     return is_array($decoded) ? $decoded : [];
 }
 
-function rexSignerNetworkTokenDeployment($network_slug) {
+function rexSignerNetworkTokenDeployment($network_slug)
+{
+
     $slug = trim((string) $network_slug);
     if ($slug === '') {
         return [];
@@ -32,7 +36,9 @@ function rexSignerNetworkTokenDeployment($network_slug) {
     return [];
 }
 
-function rexSignerReliableRpcUrl($network_slug, $configured_url) {
+function rexSignerReliableRpcUrl($network_slug, $configured_url)
+{
+
     $slug = strtolower(trim((string) $network_slug));
     $configured = rtrim(trim((string) $configured_url), '/');
     $known_bad = [
@@ -46,7 +52,6 @@ function rexSignerReliableRpcUrl($network_slug, $configured_url) {
         'base' => 'https://mainnet.base.org',
         'plasma' => 'https://rpc.plasma.to',
     ];
-
     if ($configured === '' || in_array(strtolower($configured), $known_bad, true)) {
         return (string) ($preferred[$slug] ?? $configured);
     }
@@ -54,7 +59,8 @@ function rexSignerReliableRpcUrl($network_slug, $configured_url) {
     return $configured;
 }
 
-function rexSignerCachedCoinGeckoPrices() {
+function rexSignerCachedCoinGeckoPrices()
+{
     $cache_file = rtrim(sys_get_temp_dir(), DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR . 'coinrex_rex_signer_prices.json';
     $cache_ttl = 90;
 
@@ -121,9 +127,10 @@ function rexSignerCachedCoinGeckoPrices() {
     return $cache;
 }
 
-function rexSignerTokenPrice($symbol, array $price_cache) {
-    $symbol = strtoupper((string) $symbol);
+function rexSignerTokenPrice($symbol, array $price_cache)
+{
 
+    $symbol = strtoupper((string) $symbol);
     if ($symbol === 'USDT0' || $symbol === 'USDT' || $symbol === 'USDC') {
         return [
             'price_usd' => 1.0,
@@ -162,7 +169,8 @@ try {
         'polygon' => [
             'logo_key' => 'polygon',
             'logo_url' => 'https://assets.coingecko.com/coins/images/32440/standard/polygon.png',
-            'tokens' => static function(array $row) {
+            'tokens' => static function (array $row) {
+
                 return [
                 [
                     'symbol' => 'POL',
@@ -194,7 +202,8 @@ try {
         'base' => [
             'logo_key' => 'base',
             'logo_url' => null,
-            'tokens' => static function(array $row) {
+            'tokens' => static function (array $row) {
+
                 return [
                 [
                     'symbol' => 'ETH',
@@ -214,7 +223,8 @@ try {
         'plasma' => [
             'logo_key' => 'plasma',
             'logo_url' => null,
-            'tokens' => static function(array $row) {
+            'tokens' => static function (array $row) {
+
                 $has_rpc = !empty($row['rpc_url']);
                 return [
                 [
@@ -247,7 +257,8 @@ try {
         'polygon-amoy' => [
             'logo_key' => 'polygon',
             'logo_url' => 'https://assets.coingecko.com/coins/images/32440/standard/polygon.png',
-            'tokens' => static function(array $row) {
+            'tokens' => static function (array $row) {
+
                 return [
                 [
                     'symbol' => 'POL',
@@ -260,14 +271,15 @@ try {
                     'send_enabled' => true,
                     'receive_enabled' => true,
                     'balance_placeholder' => '0.000',
-                ],
-            ];
+                 ],
+                 ];
             },
-        ],
-        'plasma-testnet' => [
+            ],
+            'plasma-testnet' => [
             'logo_key' => 'plasma',
             'logo_url' => null,
-            'tokens' => static function(array $row) {
+            'tokens' => static function (array $row) {
+
                 $has_rpc = !empty($row['rpc_url']);
                 return [
                 [
@@ -297,9 +309,9 @@ try {
 
         $meta_tokens = is_callable($meta['tokens'] ?? null) ? $meta['tokens']($row) : ($meta['tokens'] ?? []);
         $meta_tokens = array_values(array_filter($meta_tokens, static function ($token) {
+
             return strtoupper((string) ($token['symbol'] ?? '')) !== 'REX';
         }));
-
         $native_balance = ['balance_wei' => '0', 'balance_formatted' => '0.000', 'balance_status' => 'unavailable'];
         $erc20_balances = [];
 
@@ -312,14 +324,11 @@ try {
             }
 
             foreach ($meta_tokens as $token) {
-                if (($token['asset_type'] ?? '') !== 'erc20' || empty($token['contract_address'])) continue;
+                if (($token['asset_type'] ?? '') !== 'erc20' || empty($token['contract_address'])) {
+                    continue;
+                }
                 try {
-                    $erc20_balances[$token['symbol']] = rexSignerRpcGetErc20Balance(
-                        $rpc_url,
-                        $token['contract_address'],
-                        $wallet_address,
-                        (int) ($token['decimals'] ?? 18)
-                    );
+                    $erc20_balances[$token['symbol']] = rexSignerRpcGetErc20Balance($rpc_url, $token['contract_address'], $wallet_address, (int) ($token['decimals'] ?? 18));
                 } catch (Throwable $e) {
                     $erc20_balances[$token['symbol']] = ['balance_wei' => '0', 'balance_formatted' => '0.00', 'balance_status' => 'rpc_error'];
                 }

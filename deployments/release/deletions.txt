@@ -1,0 +1,4 @@
+.codex/logs/coinrex-realtime.log
+.codex/logs/rexlink-node.log
+assets/downloads/RexLink.apk
+wallet/apk/RexLink.apk

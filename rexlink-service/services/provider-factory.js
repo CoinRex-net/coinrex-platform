@@ -159,6 +159,9 @@ function createProviderFactory({ config, db }) {
       ]);
       const normalRows = Array.isArray(normalData.result) ? normalData.result : [];
       const tokenRows = Array.isArray(tokenData.result) ? tokenData.result : [];
+      if (!Array.isArray(normalData.result) && !Array.isArray(tokenData.result)) {
+        throw new Error('Explorer history is unavailable.');
+      }
 
       const cutoff = Math.floor(Date.now() / 1000) - (7 * 24 * 60 * 60);
       const tokenHashes = new Set(tokenRows.map((row) => (row.hash || '').toLowerCase()).filter(Boolean));
@@ -171,6 +174,9 @@ function createProviderFactory({ config, db }) {
           fromAddr: tx.from || '',
           toAddr: tx.to || '',
           value: tx.value || '0',
+          rawAmount: tx.value || '0',
+          type: 'native',
+          tokenDecimals: 18,
           blockNumber: tx.blockNumber || 0,
           timestamp: tx.timeStamp || null,
           status: String(tx.txreceipt_status || '1') === '0' ? 'failed' : 'confirmed',
@@ -182,6 +188,10 @@ function createProviderFactory({ config, db }) {
           fromAddr: tx.from || '',
           toAddr: tx.to || '',
           value: tx.value || '0',
+          rawAmount: tx.value || '0',
+          type: 'token',
+          contractAddress: tx.contractAddress || '',
+          tokenDecimals: tx.tokenDecimal ?? '18',
           blockNumber: tx.blockNumber || 0,
           timestamp: tx.timeStamp || null,
           status: String(tx.txreceipt_status || '1') === '0' ? 'failed' : 'confirmed',
@@ -194,7 +204,7 @@ function createProviderFactory({ config, db }) {
 
       return history.sort((a, b) => Number(b.timestamp || 0) - Number(a.timestamp || 0)).slice(0, 100);
     } catch (_) {
-      return [];
+      throw new Error('Explorer history is unavailable.');
     }
   }
 

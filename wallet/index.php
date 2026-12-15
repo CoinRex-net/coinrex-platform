@@ -24,16 +24,16 @@ require_once __DIR__ . '/includes/header.php';
             <div class="wallet-hero-grid">
 
                 <div class="wallet-hero-copy wallet-reveal">
-                    <span class="wallet-hero-kicker"><i class="fas fa-wallet"></i> RexLink Mobile Wallet</span>
+                    <span class="wallet-hero-kicker"><i class="fas fa-wallet"></i> RexLink Wallet</span>
                     <h1 class="wallet-hero-title wallet-hero-title-rotating">
-                        <span class="wallet-hero-line wallet-hero-line-1">Extension-Free <span class="wallet-gradient-text">Web3 Access</span></span>
+                        <span class="wallet-hero-line wallet-hero-line-1 is-current">Extension-Free <span class="wallet-gradient-text">Web3 Access</span></span>
                         <span class="wallet-hero-line wallet-hero-line-2"><span class="wallet-gradient-text">CoinRex Companion</span> Mobile Wallet</span>
                     </h1>
                     <p class="wallet-hero-lead">
-                        <?php echo htmlspecialchars(WALLET_NAME, ENT_QUOTES, 'UTF-8'); ?> is the secure, non-custodial mobile
-                        companion for <?php echo htmlspecialchars(WALLET_SITE_NAME, ENT_QUOTES, 'UTF-8'); ?>. Keep your private
-                        keys on your phone, approve transactions with one tap, and link your wallet to unlock rewards —
-                        no browser extension needed.
+                        RexLink Wallet is an extension-free crypto wallet and network-first crypto wallet for the
+                        <a href="https://coinrex.xyz/">CoinRex Web3 Trust Layer</a>. Keep your private keys on your phone,
+                        pair your wallet and approve transactions without a browser extension.
+                        Check the download controls for RexLink APK availability.
                     </p>
                     <div class="wallet-hero-actions">
                         <?php echo walletDownloadButton(); ?>
@@ -41,7 +41,6 @@ require_once __DIR__ . '/includes/header.php';
                     </div>
                     <div class="wallet-hero-meta">
                         <span class="wallet-hero-meta-item"><i class="fas fa-tag"></i> v<?php echo htmlspecialchars($apkVersion, ENT_QUOTES, 'UTF-8'); ?></span>
-                        <span class="wallet-hero-meta-item"><span class="wallet-rating-stars">★★★★★</span> 4.8</span>
                         <span class="wallet-hero-meta-item"><i class="fas fa-mobile-screen-button"></i> Android 8.0+</span>
                         <span class="wallet-hero-meta-item"><i class="fas fa-shield-halved"></i> Non-Custodial</span>
                     </div>
@@ -82,7 +81,6 @@ require_once __DIR__ . '/includes/header.php';
             <!-- Stats bar -->
             <div class="wallet-stats-bar wallet-reveal">
                 <div class="wallet-stat"><span class="wallet-stat-value"><?php echo number_format($totalDl); ?></span><span class="wallet-stat-label">Downloads</span></div>
-                <div class="wallet-stat"><span class="wallet-stat-value">4.8<i class="fas fa-star"></i></span><span class="wallet-stat-label">Rating</span></div>
                 <div class="wallet-stat"><span class="wallet-stat-value"><?php echo $apkInfo['exists'] ? $apkInfo['size_mb'] . ' MB' : '—'; ?></span><span class="wallet-stat-label">Size</span></div>
                 <div class="wallet-stat"><span class="wallet-stat-value">Free</span><span class="wallet-stat-label">Price</span></div>
             </div>

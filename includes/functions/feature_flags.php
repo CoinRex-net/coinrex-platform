@@ -1,7 +1,8 @@
 <?php
 /** Feature visibility and access controls for MVP launch management. */
 
-function getDefaultFeatureFlags(): array {
+function getDefaultFeatureFlags(): array
+{
     $default_cta_guest = BASE_URL . '/index.php';
     $default_cta_user = BASE_URL . '/public/dashboard.php';
 
@@ -139,7 +140,13 @@ function getDefaultFeatureFlags(): array {
     ];
 }
 
-function ensureFeatureFlagsSchema(PDO $db = null): void {
+function ensureFeatureFlagsSchema(?PDO $db = null): void
+{
+    // Restored schemas are managed separately from application requests.
+    if (strtolower((string) getenv('COINREX_AUTO_SCHEMA')) === 'false') {
+        return;
+    }
+
     static $ensured = false;
     if ($ensured) {
         return;
@@ -173,7 +180,8 @@ function ensureFeatureFlagsSchema(PDO $db = null): void {
     $ensured = true;
 }
 
-function seedDefaultFeatureFlags(PDO $db = null, bool $resetMessages = false, bool $resetControls = true): void {
+function seedDefaultFeatureFlags(?PDO $db = null, bool $resetMessages = false, bool $resetControls = true): void
+{
     $db = $db ?: getDBConnection();
     $defaults = getDefaultFeatureFlags();
 
@@ -236,7 +244,8 @@ function seedDefaultFeatureFlags(PDO $db = null, bool $resetMessages = false, bo
     }
 }
 
-function getFeatureFlag(string $key): array {
+function getFeatureFlag(string $key): array
+{
     static $cache = [];
     $key = trim($key);
 
@@ -288,17 +297,20 @@ function getFeatureFlag(string $key): array {
     return $cache[$key];
 }
 
-function featureIsVisible(string $key): bool {
+function featureIsVisible(string $key): bool
+{
     $flag = getFeatureFlag($key);
     return !empty($flag['is_visible']);
 }
 
-function featureIsAccessible(string $key): bool {
+function featureIsAccessible(string $key): bool
+{
     $flag = getFeatureFlag($key);
     return !empty($flag['is_accessible']);
 }
 
-function renderFeatureFallback(array $flag, array $context = []): void {
+function renderFeatureFallback(array $flag, array $context = []): void
+{
     if (!headers_sent()) {
         http_response_code(503);
     }
@@ -345,7 +357,8 @@ function renderFeatureFallback(array $flag, array $context = []): void {
 <?php
 }
 
-function requireFeatureAccess(string $key, array $fallbackContext = []): void {
+function requireFeatureAccess(string $key, array $fallbackContext = []): void
+{
     if (featureIsAccessible($key)) {
         return;
     }

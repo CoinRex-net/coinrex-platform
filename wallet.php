@@ -7,6 +7,11 @@
  * Keeps old bookmarks and links working.
  */
 
+if (in_array(strtolower((string) ($_SERVER['HTTP_HOST'] ?? '')), ['coinrex.xyz', 'www.coinrex.xyz'], true)) {
+    header('Location: https://wallet.coinrex.xyz/', true, 301);
+    exit;
+}
+
 // Build the wallet base URL relative to this script.
 $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
 $host   = trim((string) ($_SERVER['HTTP_HOST'] ?? 'localhost'));
