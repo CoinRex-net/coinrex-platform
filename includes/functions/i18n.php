@@ -1,17 +1,21 @@
 <?php
+
 /** CoinRex UI localization helpers. */
 
-function coinrexSupportedLocales() {
+function coinrexSupportedLocales()
+{
     $locales = defined('SUPPORTED_LOCALES') ? SUPPORTED_LOCALES : ['en'];
     return is_array($locales) && !empty($locales) ? array_values($locales) : ['en'];
 }
 
-function coinrexDefaultLocale() {
+function coinrexDefaultLocale()
+{
     $default = defined('DEFAULT_LOCALE') ? (string) DEFAULT_LOCALE : 'en';
     return coinrexNormalizeLocale($default) ?: 'en';
 }
 
-function coinrexNormalizeLocale($locale) {
+function coinrexNormalizeLocale($locale)
+{
     $locale = trim(str_replace('_', '-', (string) $locale));
     if (strtolower($locale) === 'zh-cn') {
         $locale = 'zh-CN';
@@ -30,7 +34,8 @@ function coinrexNormalizeLocale($locale) {
     return in_array($locale, coinrexSupportedLocales(), true) ? $locale : '';
 }
 
-function coinrexLocaleLabel($locale) {
+function coinrexLocaleLabel($locale)
+{
     $labels = [
         'en' => 'English',
         'ur' => 'Urdu',
@@ -74,23 +79,27 @@ function coinrexLocaleLabel($locale) {
     return $labels[$locale] ?? strtoupper((string) $locale);
 }
 
-function coinrexLocaleDirection($locale = null) {
+function coinrexLocaleDirection($locale = null)
+{
     return 'ltr';
 }
 
-function coinrexLocaleCookieOptions($expires) {
+function coinrexLocaleCookieOptions($expires)
+{
     $secure = function_exists('coinrexIsHttpsRequest') ? coinrexIsHttpsRequest() : false;
     return ['expires' => (int) $expires, 'path' => '/', 'domain' => '', 'secure' => $secure, 'httponly' => true, 'samesite' => 'Lax'];
 }
 
-function coinrexUserLanguageColumnExists(?PDO $db = null) {
+function coinrexUserLanguageColumnExists(?PDO $db = null)
+{
     $db = $db ?: getDBConnection();
     $stmt = $db->prepare("SELECT COUNT(*) AS total FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = ? AND TABLE_NAME = 'users' AND COLUMN_NAME = 'language'");
     $stmt->execute([DB_NAME]);
     return ((int) ($stmt->fetch()['total'] ?? 0)) > 0;
 }
 
-function ensureUserLanguageSchema(?PDO $db = null) {
+function ensureUserLanguageSchema(?PDO $db = null)
+{
     // Restored schemas are managed separately from application requests.
     if (strtolower((string) getenv('COINREX_AUTO_SCHEMA')) === 'false') {
         return true;
@@ -113,7 +122,8 @@ function ensureUserLanguageSchema(?PDO $db = null) {
     $schema_ready = true;
 }
 
-function coinrexUserPreferredLocale(?PDO $db = null) {
+function coinrexUserPreferredLocale(?PDO $db = null)
+{
     if (empty($_SESSION['user_id'])) {
         return '';
     }
@@ -129,7 +139,8 @@ function coinrexUserPreferredLocale(?PDO $db = null) {
     return coinrexNormalizeLocale((string) ($row['language'] ?? ''));
 }
 
-function coinrexResolveLocale() {
+function coinrexResolveLocale()
+{
     $user_locale = '';
     if (!empty($_SESSION['user_id'])) {
         try {
@@ -139,30 +150,42 @@ function coinrexResolveLocale() {
         }
     }
 
-    if ($user_locale !== '') return $user_locale;
+    if ($user_locale !== '') {
+        return $user_locale;
+    }
 
     $session_locale = coinrexNormalizeLocale((string) ($_SESSION['locale'] ?? ''));
-    if ($session_locale !== '') return $session_locale;
+    if ($session_locale !== '') {
+        return $session_locale;
+    }
 
     $cookie_name = defined('LOCALE_COOKIE_NAME') ? LOCALE_COOKIE_NAME : 'coinrex_locale';
     $cookie_locale = coinrexNormalizeLocale((string) ($_COOKIE[$cookie_name] ?? ''));
-    if ($cookie_locale !== '') return $cookie_locale;
+    if ($cookie_locale !== '') {
+        return $cookie_locale;
+    }
 
     return coinrexDefaultLocale();
 }
 
-function coinrexInitializeLocale() {
+function coinrexInitializeLocale()
+{
     $_SESSION['locale'] = coinrexResolveLocale();
 }
 
-function coinrexCurrentLocale() {
+function coinrexCurrentLocale()
+{
     $locale = coinrexNormalizeLocale((string) ($_SESSION['locale'] ?? ''));
     return $locale !== '' ? $locale : coinrexDefaultLocale();
 }
 
-function coinrexSetLocale($locale, $user_id = null, ?PDO $db = null) {
+/** @return bool */
+function coinrexSetLocale($locale, $user_id = null, ?PDO $db = null)
+{
     $locale = coinrexNormalizeLocale($locale);
-    if ($locale === '') return false;
+    if ($locale === '') {
+        return false;
+    }
 
     $_SESSION['locale'] = $locale;
     $cookie_name = defined('LOCALE_COOKIE_NAME') ? LOCALE_COOKIE_NAME : 'coinrex_locale';
@@ -185,10 +208,13 @@ function coinrexSetLocale($locale, $user_id = null, ?PDO $db = null) {
     return true;
 }
 
-function coinrexLoadTranslationCatalog($locale) {
+function coinrexLoadTranslationCatalog($locale)
+{
     static $catalogs = [];
     $locale = coinrexNormalizeLocale($locale) ?: coinrexDefaultLocale();
-    if (isset($catalogs[$locale])) return $catalogs[$locale];
+    if (isset($catalogs[$locale])) {
+        return $catalogs[$locale];
+    }
 
     $path = BASE_PATH . '/lang/' . $locale . '/ui.php';
     $catalog = is_readable($path) ? require $path : [];
@@ -196,29 +222,36 @@ function coinrexLoadTranslationCatalog($locale) {
     return $catalogs[$locale];
 }
 
-function coinrexTranslationValue(array $catalog, $key) {
+function coinrexTranslationValue(array $catalog, $key)
+{
     $value = $catalog;
     foreach (explode('.', (string) $key) as $part) {
-        if (!is_array($value) || !array_key_exists($part, $value)) return null;
+        if (!is_array($value) || !array_key_exists($part, $value)) {
+            return null;
+        }
         $value = $value[$part];
     }
     return is_scalar($value) ? (string) $value : null;
 }
 
-function t($key, array $params = [], $locale = null) {
+function t($key, array $params = [], $locale = null)
+{
     $locale = $locale !== null ? coinrexNormalizeLocale($locale) : coinrexCurrentLocale();
     $default_locale = coinrexDefaultLocale();
     $text = coinrexTranslationValue(coinrexLoadTranslationCatalog($locale), $key);
     if ($text === null && $locale !== $default_locale) {
         $text = coinrexTranslationValue(coinrexLoadTranslationCatalog($default_locale), $key);
     }
-    if ($text === null) $text = (string) $key;
+    if ($text === null) {
+        $text = (string) $key;
+    }
     foreach ($params as $name => $value) {
         $text = str_replace('{' . $name . '}', (string) $value, $text);
     }
     return $text;
 }
 
-function te($key, array $params = [], $locale = null) {
+function te($key, array $params = [], $locale = null)
+{
     return htmlspecialchars(t($key, $params, $locale), ENT_QUOTES, 'UTF-8');
 }

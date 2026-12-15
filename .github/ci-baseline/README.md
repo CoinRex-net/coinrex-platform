@@ -24,6 +24,12 @@ changes require review of provenance, counts and source; do not regenerate from
 the current branch's diagnostics. Fixes require reviewed removal or adjustment of
 stale records, rather than allowing unmatched entries silently.
 
-This intentionally partial baseline does **not** make the jobs green: 900 PHPCS
-findings and 330 PHPStan findings remain outside the approved baseline and still
+After safe cleanup, 1458 resolved PHPCS records have been removed. Current
+allowances are 650 PHPCS and 447 PHPStan occurrences. Remaining records were
+re-anchored through verified identical syntax nodes after behavior-preserving
+formatting; original main source hashes are retained where anchors changed.
+No diagnostic allowances or occurrence counts were added.
+
+This intentionally partial baseline does **not** make the jobs green: 11 PHPCS
+findings and 288 PHPStan findings remain outside the approved baseline and still
 fail CI. Do not expand the baseline to cover behavior or security findings.

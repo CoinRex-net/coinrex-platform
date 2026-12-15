@@ -1,9 +1,11 @@
 <?php
+
 /**
  * Navigation management helpers for shared header/footer/mobile menus.
  */
 
-function getDefaultNavigationControls(): array {
+function getDefaultNavigationControls(): array
+{
     return [
         'header_home_guest' => [
             'nav_key' => 'header_home_guest',
@@ -1061,7 +1063,8 @@ function getDefaultNavigationControls(): array {
     ];
 }
 
-function ensureNavigationControlsSchema(?PDO $db = null): void {
+function ensureNavigationControlsSchema(?PDO $db = null): void
+{
     // Restored schemas are managed separately from application requests.
     if (strtolower((string) getenv('COINREX_AUTO_SCHEMA')) === 'false') {
         return;
@@ -1113,7 +1116,8 @@ function ensureNavigationControlsSchema(?PDO $db = null): void {
     $ensured = true;
 }
 
-function coinrexEnsureNavigationSlotsSchema(PDO $db): void {
+function coinrexEnsureNavigationSlotsSchema(PDO $db): void
+{
     $db->exec("
         CREATE TABLE IF NOT EXISTS navigation_slots (
             id INT UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -1146,7 +1150,8 @@ function coinrexEnsureNavigationSlotsSchema(PDO $db): void {
     }
 }
 
-function coinrexEnsureNavigationColumn(PDO $db, string $column, string $ddl): void {
+function coinrexEnsureNavigationColumn(PDO $db, string $column, string $ddl): void
+{
     $stmt = $db->prepare("
         SELECT 1
         FROM information_schema.COLUMNS
@@ -1163,7 +1168,8 @@ function coinrexEnsureNavigationColumn(PDO $db, string $column, string $ddl): vo
     $db->exec($ddl);
 }
 
-function coinrexEnsureNavigationSlotColumn(PDO $db, string $column, string $ddl): void {
+function coinrexEnsureNavigationSlotColumn(PDO $db, string $column, string $ddl): void
+{
     $stmt = $db->prepare("
         SELECT 1
         FROM information_schema.COLUMNS
@@ -1180,7 +1186,8 @@ function coinrexEnsureNavigationSlotColumn(PDO $db, string $column, string $ddl)
     $db->exec($ddl);
 }
 
-function coinrexLevelSlotGroup(string $baseSlotGroup, string $level): string {
+function coinrexLevelSlotGroup(string $baseSlotGroup, string $level): string
+{
     $level = strtolower(trim($level));
     if ($level === 'visitor') {
         return $baseSlotGroup . '_visitor';
@@ -1193,7 +1200,8 @@ function coinrexLevelSlotGroup(string $baseSlotGroup, string $level): string {
     return $baseSlotGroup . '_' . $level;
 }
 
-function seedDefaultNavigationControls(?PDO $db = null, bool $resetPresentation = false, bool $resetEnabled = false): void {
+function seedDefaultNavigationControls(?PDO $db = null, bool $resetPresentation = false, bool $resetEnabled = false): void
+{
     $db = $db ?: getDBConnection();
     $defaults = getDefaultNavigationControls();
 
@@ -1278,7 +1286,8 @@ function seedDefaultNavigationControls(?PDO $db = null, bool $resetPresentation 
     }
 }
 
-function getNavigationControlRegistry(bool $refresh = false): array {
+function getNavigationControlRegistry(bool $refresh = false): array
+{
     static $cache = null;
     if ($refresh) {
         $cache = null;
@@ -1352,7 +1361,8 @@ function getNavigationControlRegistry(bool $refresh = false): array {
     return $cache;
 }
 
-function coinrexNavigationSectionLabel(string $location, string $sectionKey): string {
+function coinrexNavigationSectionLabel(string $location, string $sectionKey): string
+{
     $map = [
         'header:primary' => 'Header Primary',
         'header:resources' => 'Header Resources',
@@ -1383,7 +1393,8 @@ function coinrexNavigationSectionLabel(string $location, string $sectionKey): st
     return trim($locationLabel . ' ' . $sectionLabel);
 }
 
-function coinrexGenerateNavigationKey(string $location, string $sectionKey, string $label): string {
+function coinrexGenerateNavigationKey(string $location, string $sectionKey, string $label): string
+{
     $base = strtolower(trim(preg_replace('/[^a-z0-9]+/i', '_', $label), '_'));
     if ($base === '') {
         $base = 'custom_link';
@@ -1392,7 +1403,8 @@ function coinrexGenerateNavigationKey(string $location, string $sectionKey, stri
     return strtolower($location . '_' . $sectionKey . '_' . $base . '_' . substr(sha1($location . '|' . $sectionKey . '|' . $label . '|' . microtime(true)), 0, 8));
 }
 
-function coinrexNavigationRouteUrl(string $routeKey, array $context = []): string {
+function coinrexNavigationRouteUrl(string $routeKey, array $context = []): string
+{
     switch ($routeKey) {
         case 'home':
             return BASE_URL . '/index.php';
@@ -1441,7 +1453,8 @@ function coinrexNavigationRouteUrl(string $routeKey, array $context = []): strin
     }
 }
 
-function coinrexNavigationCanRenderKey(string $navKey, array $context = []): bool {
+function coinrexNavigationCanRenderKey(string $navKey, array $context = []): bool
+{
     $isLoggedIn = !empty($context['is_logged_in']);
     $userLevel = (string) ($context['user_level'] ?? '');
     $taskhubCompleted = !empty($context['taskhub_mission_completed']);
@@ -1496,13 +1509,15 @@ function coinrexNavigationCanRenderKey(string $navKey, array $context = []): boo
     }
 }
 
-function coinrexNavigationItemIsActive(array $item, array $context = []): bool {
+function coinrexNavigationItemIsActive(array $item, array $context = []): bool
+{
     $currentPage = (string) ($context['current_page'] ?? '');
     $activePages = $item['active_pages'] ?? [];
     return in_array($currentPage, is_array($activePages) ? $activePages : [], true);
 }
 
-function coinrexPrepareNavigationItem(array $item, array $context = []): ?array {
+function coinrexPrepareNavigationItem(array $item, array $context = []): ?array
+{
     if (empty($item['is_enabled'])) {
         return null;
     }
@@ -1533,7 +1548,8 @@ function coinrexPrepareNavigationItem(array $item, array $context = []): ?array 
     return $item;
 }
 
-function getManagedNavigationItems(string $location, string $sectionKey = '', array $context = []): array {
+function getManagedNavigationItems(string $location, string $sectionKey = '', array $context = []): array
+{
     $registry = getNavigationControlRegistry();
     $items = [];
 
@@ -1562,7 +1578,8 @@ function getManagedNavigationItems(string $location, string $sectionKey = '', ar
     return $items;
 }
 
-function getFixedMobileBottomNavigationItems(array $context = []): array {
+function getFixedMobileBottomNavigationItems(array $context = []): array
+{
     $isLoggedIn = !empty($context['is_logged_in']);
     $userLevel = normalizeUserLevel((string) ($context['user_level'] ?? 'beginner'));
 
@@ -1609,7 +1626,8 @@ function getFixedMobileBottomNavigationItems(array $context = []): array {
     return array_slice($items, 0, 5);
 }
 
-function getManagedNavigationSlotItems(string $slotGroup, string $location, string $sectionKey, int $limit, array $context = []): array {
+function getManagedNavigationSlotItems(string $slotGroup, string $location, string $sectionKey, int $limit, array $context = []): array
+{
     $slotGroup = trim($slotGroup);
     if ($slotGroup === '') {
         return array_slice(getManagedNavigationItems($location, $sectionKey, $context), 0, $limit);
@@ -1637,8 +1655,7 @@ function getManagedNavigationSlotItems(string $slotGroup, string $location, stri
                 FROM navigation_slots
                 WHERE slot_group = ?
                 ORDER BY slot_number ASC
-                LIMIT " . (int) $limit
-            );
+                LIMIT " . (int) $limit);
             $stmt->execute([$candidateSlotGroup]);
             $slotRows = $stmt->fetchAll() ?: [];
             if ($slotRows) {
@@ -1707,4 +1724,3 @@ function getManagedNavigationSlotItems(string $slotGroup, string $location, stri
 
     return array_slice($items, 0, $limit);
 }
-

@@ -1,7 +1,9 @@
 <?php
+
 /** Public leaderboard helpers. */
 
-function getLeaderboardMetricOptions(): array {
+function getLeaderboardMetricOptions(): array
+{
     return [
         'valid_referrals' => [
             'label' => 'Valid Referral',
@@ -27,7 +29,8 @@ function getLeaderboardMetricOptions(): array {
     ];
 }
 
-function getLeaderboardPeriodOptions(): array {
+function getLeaderboardPeriodOptions(): array
+{
     return [
         'today' => [
             'label' => 'Today',
@@ -44,19 +47,22 @@ function getLeaderboardPeriodOptions(): array {
     ];
 }
 
-function normalizeLeaderboardMetric($metric): string {
+function normalizeLeaderboardMetric($metric): string
+{
     $metric = strtolower(trim((string) $metric));
     $options = getLeaderboardMetricOptions();
     return isset($options[$metric]) ? $metric : 'valid_referrals';
 }
 
-function normalizeLeaderboardPeriod($period): string {
+function normalizeLeaderboardPeriod($period): string
+{
     $period = strtolower(trim((string) $period));
     $options = getLeaderboardPeriodOptions();
     return isset($options[$period]) ? $period : 'today';
 }
 
-function getLeaderboardPeriodStart(string $period): string {
+function getLeaderboardPeriodStart(string $period): string
+{
     $period = normalizeLeaderboardPeriod($period);
     $timezone = new DateTimeZone(date_default_timezone_get());
     $now = new DateTimeImmutable('now', $timezone);
@@ -69,7 +75,8 @@ function getLeaderboardPeriodStart(string $period): string {
     return $now->modify('-' . max(1, $days - 1) . ' days')->setTime(0, 0, 0)->format('Y-m-d H:i:s');
 }
 
-function leaderboardBuildUserCard(array $row): array {
+function leaderboardBuildUserCard(array $row): array
+{
     $username = trim((string) ($row['username'] ?? ''));
     $full_name = trim((string) ($row['full_name'] ?? ''));
     $display_name = $username !== '' ? $username : ($full_name !== '' ? $full_name : 'User');
@@ -86,7 +93,8 @@ function leaderboardBuildUserCard(array $row): array {
     ];
 }
 
-function formatLeaderboardScore(string $metric, $score): string {
+function formatLeaderboardScore(string $metric, $score): string
+{
     $metric = normalizeLeaderboardMetric($metric);
     $score = (float) $score;
 
@@ -97,7 +105,8 @@ function formatLeaderboardScore(string $metric, $score): string {
     return number_format((int) round($score));
 }
 
-function getLeaderboardEntries($metric = 'valid_referrals', $period = 'today', $limit = 10, ?PDO $db = null): array {
+function getLeaderboardEntries($metric = 'valid_referrals', $period = 'today', $limit = 10, ?PDO $db = null): array
+{
     $db = $db ?: getDBConnection();
     ensureRewardClaimSchema($db);
     ensureLevelEngineSchema($db);
@@ -195,4 +204,3 @@ function getLeaderboardEntries($metric = 'valid_referrals', $period = 'today', $
 
     return $entries;
 }
-

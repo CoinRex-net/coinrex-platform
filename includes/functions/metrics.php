@@ -1,15 +1,19 @@
 <?php
+
 /** Investor metrics and lightweight activity tracking. */
 
-function coinrexMetricsTableExists(string $table): bool {
+function coinrexMetricsTableExists(string $table): bool
+{
     return function_exists('tableExists') && tableExists($table);
 }
 
-function coinrexMetricsColumnExists(string $table, string $column): bool {
+function coinrexMetricsColumnExists(string $table, string $column): bool
+{
     return function_exists('tableHasColumn') && tableHasColumn($table, $column);
 }
 
-function coinrexMetricsScalar(PDO $db, string $sql, array $params = [], $default = 0) {
+function coinrexMetricsScalar(PDO $db, string $sql, array $params = [], $default = 0)
+{
     try {
         $stmt = $db->prepare($sql);
         $stmt->execute($params);
@@ -21,7 +25,8 @@ function coinrexMetricsScalar(PDO $db, string $sql, array $params = [], $default
     }
 }
 
-function coinrexMetricsRows(PDO $db, string $sql, array $params = []): array {
+function coinrexMetricsRows(PDO $db, string $sql, array $params = []): array
+{
     try {
         $stmt = $db->prepare($sql);
         $stmt->execute($params);
@@ -33,11 +38,13 @@ function coinrexMetricsRows(PDO $db, string $sql, array $params = []): array {
     }
 }
 
-function coinrexMetricsPercent(float $part, float $total): float {
+function coinrexMetricsPercent(float $part, float $total): float
+{
     return $total > 0 ? round(($part / $total) * 100, 1) : 0.0;
 }
 
-function ensureInvestorMetricsSchema(?PDO $db = null): void {
+function ensureInvestorMetricsSchema(?PDO $db = null): void
+{
     // Restored schemas are managed separately from application requests.
     if (strtolower((string) getenv('COINREX_AUTO_SCHEMA')) === 'false') {
         return;
@@ -142,11 +149,13 @@ function ensureInvestorMetricsSchema(?PDO $db = null): void {
     $ready = true;
 }
 
-function coinrexInvestorMetricTokenChars(): string {
+function coinrexInvestorMetricTokenChars(): string
+{
     return 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';
 }
 
-function coinrexGenerateInvestorMetricToken(int $length = 12): string {
+function coinrexGenerateInvestorMetricToken(int $length = 12): string
+{
     $chars = coinrexInvestorMetricTokenChars();
     $max = strlen($chars) - 1;
     $token = '';
@@ -156,16 +165,19 @@ function coinrexGenerateInvestorMetricToken(int $length = 12): string {
     return $token;
 }
 
-function coinrexNormalizeInvestorMetricToken($token): string {
+function coinrexNormalizeInvestorMetricToken($token): string
+{
     $token = trim((string) $token);
     return preg_match('/^[A-Za-z0-9]{8,32}$/', $token) ? $token : '';
 }
 
-function coinrexHashInvestorMetricToken($token): string {
+function coinrexHashInvestorMetricToken($token): string
+{
     return hash('sha256', (string) $token);
 }
 
-function createInvestorMetricShareToken(string $label, int $admin_id = 0, ?PDO $db = null): array {
+function createInvestorMetricShareToken(string $label, int $admin_id = 0, ?PDO $db = null): array
+{
     $db = $db ?: getDBConnection();
     ensureInvestorMetricsSchema($db);
 
@@ -199,7 +211,8 @@ function createInvestorMetricShareToken(string $label, int $admin_id = 0, ?PDO $
     return ['success' => false, 'message' => 'Could not generate a unique token.'];
 }
 
-function validateInvestorMetricShareToken($token, ?PDO $db = null): ?array {
+function validateInvestorMetricShareToken($token, ?PDO $db = null): ?array
+{
     $token = coinrexNormalizeInvestorMetricToken($token);
     if ($token === '') {
         return null;
@@ -220,7 +233,8 @@ function validateInvestorMetricShareToken($token, ?PDO $db = null): ?array {
     return $row ?: null;
 }
 
-function touchInvestorMetricShareToken(int $token_id, ?PDO $db = null): void {
+function touchInvestorMetricShareToken(int $token_id, ?PDO $db = null): void
+{
     if ($token_id <= 0) {
         return;
     }
@@ -236,7 +250,8 @@ function touchInvestorMetricShareToken(int $token_id, ?PDO $db = null): void {
     $stmt->execute([$token_id]);
 }
 
-function revokeInvestorMetricShareToken(int $token_id, int $admin_id = 0, ?PDO $db = null): bool {
+function revokeInvestorMetricShareToken(int $token_id, int $admin_id = 0, ?PDO $db = null): bool
+{
     if ($token_id <= 0) {
         return false;
     }
@@ -255,7 +270,8 @@ function revokeInvestorMetricShareToken(int $token_id, int $admin_id = 0, ?PDO $
     return $stmt->rowCount() > 0;
 }
 
-function deleteInvestorMetricShareToken(int $token_id, ?PDO $db = null): bool {
+function deleteInvestorMetricShareToken(int $token_id, ?PDO $db = null): bool
+{
     if ($token_id <= 0) {
         return false;
     }
@@ -266,7 +282,8 @@ function deleteInvestorMetricShareToken(int $token_id, ?PDO $db = null): bool {
     return $stmt->rowCount() > 0;
 }
 
-function getInvestorMetricShareTokens(?PDO $db = null): array {
+function getInvestorMetricShareTokens(?PDO $db = null): array
+{
     $db = $db ?: getDBConnection();
     ensureInvestorMetricsSchema($db);
     return coinrexMetricsRows($db, "
@@ -278,13 +295,15 @@ function getInvestorMetricShareTokens(?PDO $db = null): array {
     ");
 }
 
-function coinrexMetricsNormalizeSource($source): string {
+function coinrexMetricsNormalizeSource($source): string
+{
     $source = strtolower(trim((string) $source));
     $source = preg_replace('/[^a-z0-9_\-]/', '', $source);
     return $source !== '' ? substr($source, 0, 30) : 'web';
 }
 
-function recordUserActivity($user_id, $source = 'web', ?PDO $db = null): bool {
+function recordUserActivity($user_id, $source = 'web', ?PDO $db = null): bool
+{
     $user_id = (int) $user_id;
     if ($user_id <= 0) {
         return false;
@@ -311,7 +330,8 @@ function recordUserActivity($user_id, $source = 'web', ?PDO $db = null): bool {
     }
 }
 
-function recordUserSessionHeartbeat($user_id, $source = 'web', ?PDO $db = null): bool {
+function recordUserSessionHeartbeat($user_id, $source = 'web', ?PDO $db = null): bool
+{
     $user_id = (int) $user_id;
     if ($user_id <= 0 || session_status() !== PHP_SESSION_ACTIVE) {
         return false;
@@ -346,7 +366,8 @@ function recordUserSessionHeartbeat($user_id, $source = 'web', ?PDO $db = null):
     }
 }
 
-function recordAuthenticatedUserMetrics($user_id, $source = 'web', ?PDO $db = null): bool {
+function recordAuthenticatedUserMetrics($user_id, $source = 'web', ?PDO $db = null): bool
+{
     $user_id = (int) $user_id;
     if ($user_id <= 0 || session_status() !== PHP_SESSION_ACTIVE) {
         return false;
@@ -366,7 +387,8 @@ function recordAuthenticatedUserMetrics($user_id, $source = 'web', ?PDO $db = nu
     return true;
 }
 
-function coinrexMetricsGrowthForWindow(PDO $db, int $days): float {
+function coinrexMetricsGrowthForWindow(PDO $db, int $days): float
+{
     $current = (float) coinrexMetricsScalar($db, "SELECT COUNT(*) FROM users WHERE created_at >= (NOW() - INTERVAL {$days} DAY)", [], 0);
     $previous = (float) coinrexMetricsScalar($db, "SELECT COUNT(*) FROM users WHERE created_at >= (NOW() - INTERVAL " . ($days * 2) . " DAY) AND created_at < (NOW() - INTERVAL {$days} DAY)", [], 0);
     if ($previous <= 0) {
@@ -375,7 +397,8 @@ function coinrexMetricsGrowthForWindow(PDO $db, int $days): float {
     return round((($current - $previous) / $previous) * 100, 1);
 }
 
-function coinrexMetricsRetentionRate(PDO $db, int $offset_days): float {
+function coinrexMetricsRetentionRate(PDO $db, int $offset_days): float
+{
     if (!coinrexMetricsTableExists('user_activity_days')) {
         return 0.0;
     }
@@ -398,7 +421,8 @@ function coinrexMetricsRetentionRate(PDO $db, int $offset_days): float {
     return coinrexMetricsPercent($retained, $cohort);
 }
 
-function coinrexMetricsEstimatedRetentionRate(PDO $db, int $offset_days): ?float {
+function coinrexMetricsEstimatedRetentionRate(PDO $db, int $offset_days): ?float
+{
     if (!coinrexMetricsColumnExists('users', 'last_active')) {
         return null;
     }
@@ -424,7 +448,8 @@ function coinrexMetricsEstimatedRetentionRate(PDO $db, int $offset_days): ?float
     return coinrexMetricsPercent($retained, $cohort);
 }
 
-function getAdminInvestorMetrics(PDO $db, string $window = '30d'): array {
+function getAdminInvestorMetrics(PDO $db, string $window = '30d'): array
+{
     ensureInvestorMetricsSchema($db);
 
     $window = strtolower(trim($window));

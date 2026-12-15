@@ -1,11 +1,13 @@
 <?php
+
 /**
  * RexSigner passwordless website authentication helpers.
  */
 
 require_once dirname(__DIR__) . '/_bootstrap.php';
 
-function rexSignerAuthTableHasIndex(PDO $db, $table, $index) {
+function rexSignerAuthTableHasIndex(PDO $db, $table, $index)
+{
     $stmt = $db->prepare("
         SELECT COUNT(*) AS total
         FROM information_schema.STATISTICS
@@ -17,7 +19,8 @@ function rexSignerAuthTableHasIndex(PDO $db, $table, $index) {
     return ((int) ($stmt->fetch()['total'] ?? 0)) > 0;
 }
 
-function rexSignerAuthNormalizeWallet($wallet_address) {
+function rexSignerAuthNormalizeWallet($wallet_address)
+{
     $wallet_address = trim((string) $wallet_address);
     if (!preg_match('/^0x[a-fA-F0-9]{40}$/', $wallet_address)) {
         throw new InvalidArgumentException('Valid wallet address is required.');
@@ -26,7 +29,8 @@ function rexSignerAuthNormalizeWallet($wallet_address) {
     return strtolower($wallet_address);
 }
 
-function rexSignerAuthEnsureSchema(?PDO $db = null) {
+function rexSignerAuthEnsureSchema(?PDO $db = null)
+{
     // Restored schemas are managed separately from application requests.
     if (strtolower((string) getenv('COINREX_AUTO_SCHEMA')) === 'false') {
         return true;
@@ -98,12 +102,14 @@ function rexSignerAuthEnsureSchema(?PDO $db = null) {
     $ready = true;
 }
 
-function rexSignerAuthGeneratedName($wallet_address) {
+function rexSignerAuthGeneratedName($wallet_address)
+{
     $wallet_address = rexSignerAuthNormalizeWallet($wallet_address);
     return 'REX User ' . substr($wallet_address, 0, 6) . '...' . substr($wallet_address, -4);
 }
 
-function rexSignerAuthGeneratedUsername(PDO $db, $wallet_address) {
+function rexSignerAuthGeneratedUsername(PDO $db, $wallet_address)
+{
     $wallet_address = rexSignerAuthNormalizeWallet($wallet_address);
     $base = 'rex' . substr(preg_replace('/[^a-f0-9]/', '', $wallet_address), 0, 10);
     $username = $base;
@@ -119,7 +125,8 @@ function rexSignerAuthGeneratedUsername(PDO $db, $wallet_address) {
     }
 }
 
-function rexSignerAuthUserCanLogin(array $user) {
+function rexSignerAuthUserCanLogin(array $user)
+{
     if (($user['status'] ?? '') !== 'active') {
         return 'Your account is ' . (string) ($user['status'] ?? 'not active') . '.';
     }
@@ -142,7 +149,8 @@ function rexSignerAuthUserCanLogin(array $user) {
     return '';
 }
 
-function rexSignerAuthFindUserByWallet(PDO $db, $wallet_address) {
+function rexSignerAuthFindUserByWallet(PDO $db, $wallet_address)
+{
     $wallet_address = rexSignerAuthNormalizeWallet($wallet_address);
     $stmt = $db->prepare("SELECT * FROM users WHERE wallet_address = ? LIMIT 1");
     $stmt->execute([$wallet_address]);
@@ -150,7 +158,8 @@ function rexSignerAuthFindUserByWallet(PDO $db, $wallet_address) {
     return $user ?: null;
 }
 
-function rexSignerAuthEnsureWalletRegistrationRewards(PDO $db, array $user): void {
+function rexSignerAuthEnsureWalletRegistrationRewards(PDO $db, array $user): void
+{
     $user_id = (int) ($user['id'] ?? 0);
     $provider = strtolower((string) ($user['auth_provider'] ?? ''));
     if ($user_id <= 0 || $provider !== 'rex_signer') {
@@ -199,7 +208,8 @@ function rexSignerAuthEnsureWalletRegistrationRewards(PDO $db, array $user): voi
     }
 }
 
-function rexSignerAuthCreateWalletUser(PDO $db, $wallet_address, $device_fingerprint = '', $incoming_referral_code = '') {
+function rexSignerAuthCreateWalletUser(PDO $db, $wallet_address, $device_fingerprint = '', $incoming_referral_code = '')
+{
     $wallet_address = rexSignerAuthNormalizeWallet($wallet_address);
     $signup_ip = resolveClientIpAddress();
     $user_agent = $_SERVER['HTTP_USER_AGENT'] ?? null;
@@ -325,7 +335,8 @@ function rexSignerAuthCreateWalletUser(PDO $db, $wallet_address, $device_fingerp
     return $fresh;
 }
 
-function rexSignerAuthFindOrCreateUser(PDO $db, $wallet_address, $device_fingerprint = '', $referral_code = '') {
+function rexSignerAuthFindOrCreateUser(PDO $db, $wallet_address, $device_fingerprint = '', $referral_code = '')
+{
     $wallet_address = rexSignerAuthNormalizeWallet($wallet_address);
     $existing = rexSignerAuthFindUserByWallet($db, $wallet_address);
     if ($existing) {

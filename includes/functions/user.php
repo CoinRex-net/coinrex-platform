@@ -1,16 +1,18 @@
 <?php
+
 /** Auto-split from legacy functions.php */
 
-function generateUsername($fullname, $email) {
+function generateUsername($fullname, $email)
+{
     // Try full name first
     $base = strtolower(preg_replace('/[^a-zA-Z0-9]/', '', str_replace(' ', '', $fullname)));
     if (strlen($base) < 3) {
         $base = explode('@', $email)[0];
     }
-    
+
     $username = $base;
     $counter = 1;
-    
+
     $db = getDBConnection();
     while (true) {
         $stmt = $db->prepare("SELECT id FROM users WHERE username = ?");
@@ -21,25 +23,28 @@ function generateUsername($fullname, $email) {
         $username = $base . $counter;
         $counter++;
     }
-    
+
     return $username;
 }
 
-function getUserById($user_id) {
+function getUserById($user_id)
+{
     $db = getDBConnection();
     $stmt = $db->prepare("SELECT * FROM users WHERE id = ?");
     $stmt->execute([$user_id]);
     return $stmt->fetch();
 }
 
-function getUserByUsername($username) {
+function getUserByUsername($username)
+{
     $db = getDBConnection();
     $stmt = $db->prepare("SELECT * FROM users WHERE username = ?");
     $stmt->execute([$username]);
     return $stmt->fetch();
 }
 
-function getUserByIdentifier($identifier) {
+function getUserByIdentifier($identifier)
+{
     $identifier = trim((string) $identifier);
     if ($identifier === '') {
         return null;
@@ -52,7 +57,8 @@ function getUserByIdentifier($identifier) {
     return getUserByUsername($identifier);
 }
 
-function getUserByReferralCode($code) {
+function getUserByReferralCode($code)
+{
     $db = getDBConnection();
     $code = normalizeReferralCode($code);
     $stmt = $db->prepare("SELECT * FROM users WHERE referral_code = ?");
@@ -60,15 +66,18 @@ function getUserByReferralCode($code) {
     return $stmt->fetch();
 }
 
-function getCurrentUserId() {
+function getCurrentUserId()
+{
     return isset($_SESSION['user_id']) ? $_SESSION['user_id'] : null;
 }
 
-function getSecuritySignalSalt() {
+function getSecuritySignalSalt()
+{
     return hash('sha256', DB_NAME . '|' . (defined('SITE_NAME') ? SITE_NAME : 'coinrex'));
 }
 
-function normalizeClientIpAddress($ip) {
+function normalizeClientIpAddress($ip)
+{
     $ip = trim((string) $ip);
     if ($ip === '') {
         return '';
@@ -82,7 +91,8 @@ function normalizeClientIpAddress($ip) {
     return filter_var($ip, FILTER_VALIDATE_IP) ? $ip : '';
 }
 
-function resolveClientIpAddress() {
+function resolveClientIpAddress()
+{
     $candidates = [
         $_SERVER['HTTP_CF_CONNECTING_IP'] ?? '',
         $_SERVER['HTTP_X_FORWARDED_FOR'] ?? '',
@@ -99,7 +109,8 @@ function resolveClientIpAddress() {
     return '';
 }
 
-function hashSecuritySignal($value) {
+function hashSecuritySignal($value)
+{
     $value = trim((string) $value);
     if ($value === '') {
         return '';
@@ -108,7 +119,9 @@ function hashSecuritySignal($value) {
     return hash('sha256', getSecuritySignalSalt() . '|' . $value);
 }
 
-function logFraudEvent($event_type, $severity = 'warning', array $payload = [], ?PDO $db = null) {
+/** @return void */
+function logFraudEvent($event_type, $severity = 'warning', array $payload = [], ?PDO $db = null)
+{
     $db = $db ?: getDBConnection();
     if (!tableExists('fraud_events')) {
         return;
@@ -126,7 +139,9 @@ function logFraudEvent($event_type, $severity = 'warning', array $payload = [], 
     ]);
 }
 
-function logUserSecuritySignal($user_id, $signal_type, array $payload = [], ?PDO $db = null) {
+/** @return void */
+function logUserSecuritySignal($user_id, $signal_type, array $payload = [], ?PDO $db = null)
+{
     $db = $db ?: getDBConnection();
     if (!tableExists('user_security_signals')) {
         return;
@@ -148,7 +163,9 @@ function logUserSecuritySignal($user_id, $signal_type, array $payload = [], ?PDO
     ]);
 }
 
-function evaluateRegistrationSecurityRisk($email, $device_fingerprint = null, ?PDO $db = null) {
+/** @return array */
+function evaluateRegistrationSecurityRisk($email, $device_fingerprint = null, ?PDO $db = null)
+{
     $db = $db ?: getDBConnection();
     $email = normalizeEmail($email);
     $raw_ip = resolveClientIpAddress();
@@ -201,7 +218,9 @@ function evaluateRegistrationSecurityRisk($email, $device_fingerprint = null, ?P
     ];
 }
 
-function applySecurityActionToUser($user_id, $action, array $options = [], ?PDO $db = null) {
+/** @return void */
+function applySecurityActionToUser($user_id, $action, array $options = [], ?PDO $db = null)
+{
     $db = $db ?: getDBConnection();
     $user_id = (int) $user_id;
     if ($user_id <= 0) {
@@ -241,7 +260,8 @@ function applySecurityActionToUser($user_id, $action, array $options = [], ?PDO 
     }
 }
 
-function enforceUserModuleAccess($user, $module) {
+function enforceUserModuleAccess($user, $module)
+{
     if (!$user) {
         throw new RuntimeException('User account not found.');
     }
@@ -266,7 +286,8 @@ function enforceUserModuleAccess($user, $module) {
     }
 }
 
-function registerUser($full_name, $email, $password, $referral_code = null) {
+function registerUser($full_name, $email, $password, $referral_code = null)
+{
     $db = getDBConnection();
     $full_name = sanitize($full_name);
     $email = normalizeEmail($email);
@@ -282,7 +303,7 @@ function registerUser($full_name, $email, $password, $referral_code = null) {
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         return ['success' => false, 'message' => 'Invalid email address'];
     }
-    
+
     if (isDisposableEmail($email)) {
         return ['success' => false, 'message' => 'Temporary email addresses are not allowed'];
     }
@@ -323,26 +344,26 @@ function registerUser($full_name, $email, $password, $referral_code = null) {
     if (!$password_validation['is_valid']) {
         return ['success' => false, 'message' => 'Password does not meet security requirements'];
     }
-    
+
     // Generate username
     $username = generateUsername($full_name, $email);
-    
+
     // Hash password
     $hashed_password = hashPassword($password);
-    
+
     // Get IP address
     $signup_ip = resolveClientIpAddress();
     if ($signup_ip === '') {
         $signup_ip = null;
     }
     $user_agent = $_SERVER['HTTP_USER_AGENT'] ?? null;
-    
+
     $early_airdrop_active = isEarlyAirdropActive($db);
 
     // Check referral
     $referred_by = null;
     $referral_bonus = 0;
-    
+
     if ($referral_code) {
         $referral_validation = validateReferralCode($referral_code);
         if (!$referral_validation['valid']) {
@@ -352,7 +373,7 @@ function registerUser($full_name, $email, $password, $referral_code = null) {
         $referred_by = $referral_validation['referrer']['id'];
         $referral_bonus = $early_airdrop_active ? EARLY_AIRDROP_REFERRAL_BONUS : REFERRAL_BONUS_REX;
     }
-    
+
     $total_bonus = 0;
 
     try {
@@ -437,7 +458,9 @@ function registerUser($full_name, $email, $password, $referral_code = null) {
     }
 }
 
-function getUserMiniTaskStats($user_id, ?PDO $db = null) {
+/** @return array */
+function getUserMiniTaskStats($user_id, ?PDO $db = null)
+{
     $db = $db ?: getDBConnection();
     ensureRewardClaimSchema($db);
 
@@ -461,7 +484,9 @@ function getUserMiniTaskStats($user_id, ?PDO $db = null) {
     ];
 }
 
-function getUserSecuritySignals($user_id, ?PDO $db = null) {
+/** @return array */
+function getUserSecuritySignals($user_id, ?PDO $db = null)
+{
     // TESTING_MODE: Bypass all security checks for local development
     if (defined('TESTING_MODE') && TESTING_MODE) {
         return [
@@ -546,7 +571,8 @@ function getUserSecuritySignals($user_id, ?PDO $db = null) {
     ];
 }
 
-function isUserProfileComplete(array $user) {
+function isUserProfileComplete(array $user)
+{
     return trim((string) ($user['full_name'] ?? '')) !== ''
         && trim((string) ($user['username'] ?? '')) !== ''
         && trim((string) ($user['country'] ?? '')) !== ''
@@ -554,7 +580,8 @@ function isUserProfileComplete(array $user) {
         && !empty($user['profile_completed_at']);
 }
 
-function uploadProfileAvatar($user_id, array $file) {
+function uploadProfileAvatar($user_id, array $file)
+{
     if ((int) ($file['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE) {
         return null;
     }
@@ -595,7 +622,8 @@ function uploadProfileAvatar($user_id, array $file) {
     return '/uploads/avatar/' . $safe_file_name;
 }
 
-function updateUserProfileBasics($user_id, array $data, array $files = [], ?PDO $db = null) {
+function updateUserProfileBasics($user_id, array $data, array $files = [], ?PDO $db = null)
+{
     $db = $db ?: getDBConnection();
     ensureRewardClaimSchema($db);
 
@@ -654,7 +682,9 @@ function updateUserProfileBasics($user_id, array $data, array $files = [], ?PDO 
     return $user;
 }
 
-function getUserReviewPerformanceStats($user_id, ?PDO $db = null) {
+/** @return array */
+function getUserReviewPerformanceStats($user_id, ?PDO $db = null)
+{
     $db = $db ?: getDBConnection();
     ensureLevelEngineSchema($db);
 
@@ -740,7 +770,9 @@ function getUserReviewPerformanceStats($user_id, ?PDO $db = null) {
     ];
 }
 
-function getUserLevelState($user_or_id, ?PDO $db = null, array $stats_override = []) {
+/** @return array */
+function getUserLevelState($user_or_id, ?PDO $db = null, array $stats_override = [])
+{
     $db = $db ?: getDBConnection();
     ensureLevelEngineSchema($db);
 
@@ -812,7 +844,9 @@ function getUserLevelState($user_or_id, ?PDO $db = null, array $stats_override =
     ];
 }
 
-function getUserLevelProgressData($user_or_id, ?PDO $db = null) {
+/** @return array */
+function getUserLevelProgressData($user_or_id, ?PDO $db = null)
+{
     $level_state = is_array($user_or_id) && isset($user_or_id['stats'])
         ? $user_or_id
         : getUserLevelState($user_or_id, $db);
@@ -873,7 +907,8 @@ function getUserLevelProgressData($user_or_id, ?PDO $db = null) {
     ];
 }
 
-function getCurrentUser() {
+function getCurrentUser()
+{
     if (!isLoggedIn()) {
         return null;
     }

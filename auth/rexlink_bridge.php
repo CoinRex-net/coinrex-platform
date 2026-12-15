@@ -1,20 +1,29 @@
 <?php
+
 ob_start();
 
 require_once dirname(__DIR__) . '/includes/config.php';
 require_once dirname(__DIR__) . '/includes/functions.php';
 
-function rexlinkBridgeBase64UrlDecode($value) {
+function rexlinkBridgeBase64UrlDecode($value)
+{
     $value = strtr((string) $value, '-_', '+/');
     $value .= str_repeat('=', (4 - strlen($value) % 4) % 4);
     return base64_decode($value, true);
 }
 
-function rexlinkBridgeSecret() {
+function rexlinkBridgeSecret()
+{
     $secret = trim((string) (getenv('COINREX_REALTIME_SECRET') ?: ''));
-    if ($secret !== '') return $secret;
-    if (defined('ENCRYPTION_KEY') && ENCRYPTION_KEY !== '') return ENCRYPTION_KEY;
-    if (defined('CSRF_KEY') && CSRF_KEY !== '') return CSRF_KEY;
+    if ($secret !== '') {
+        return $secret;
+    }
+    if (defined('ENCRYPTION_KEY') && ENCRYPTION_KEY !== '') {
+        return ENCRYPTION_KEY;
+    }
+    if (defined('CSRF_KEY') && CSRF_KEY !== '') {
+        return CSRF_KEY;
+    }
     return ENVIRONMENT === 'production' ? '' : 'coinrex-dev-realtime-secret';
 }
 

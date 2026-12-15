@@ -1,4 +1,5 @@
 <?php
+
 /**
  * CoinRex Core Helper Functions
  *
@@ -27,7 +28,8 @@ if (!defined('APP_CSRF_SESSION_KEY')) {
  * @param string $password The plain-text password.
  * @return string The bcrypt hash.
  */
-function hashPassword($password) {
+function hashPassword($password)
+{
     return password_hash($password, PASSWORD_BCRYPT, ['cost' => 12]);
 }
 
@@ -38,7 +40,8 @@ function hashPassword($password) {
  * @param string $hash     The stored bcrypt hash.
  * @return bool True if the password matches the hash.
  */
-function verifyPassword($password, $hash) {
+function verifyPassword($password, $hash)
+{
     return password_verify($password, $hash);
 }
 
@@ -51,7 +54,8 @@ function verifyPassword($password, $hash) {
  * @param string $column_name The column name.
  * @return bool True if the column exists.
  */
-function tableHasColumn($table_name, $column_name) {
+function tableHasColumn($table_name, $column_name)
+{
     static $column_cache = [];
 
     $cache_key = $table_name . '.' . $column_name;
@@ -83,7 +87,8 @@ function tableHasColumn($table_name, $column_name) {
  * @param string $table_name The table name.
  * @return bool True if the table exists.
  */
-function tableExists($table_name) {
+function tableExists($table_name)
+{
     static $table_cache = [];
 
     $cache_key = (string) $table_name;
@@ -112,7 +117,8 @@ function tableExists($table_name) {
  * @param string $key     The flash message key.
  * @param string $message The message content.
  */
-function setFlashMessage($key, $message) {
+function setFlashMessage($key, $message)
+{
     $_SESSION['_flash'][$key] = $message;
 }
 
@@ -122,7 +128,8 @@ function setFlashMessage($key, $message) {
  * @param string $key The flash message key.
  * @return string The message content, or empty string if not found.
  */
-function consumeFlashMessage($key) {
+function consumeFlashMessage($key)
+{
     if (!isset($_SESSION['_flash'][$key])) {
         return '';
     }
@@ -143,7 +150,8 @@ function consumeFlashMessage($key) {
  * @param array $user The user record.
  * @return array Result with 'success' bool and 'message' string.
  */
-function startPendingPasswordReset($user) {
+function startPendingPasswordReset($user)
+{
     $fresh_user = getUserById($user['id']);
     if (!$fresh_user) {
         return ['success' => false, 'message' => 'User not found for password reset'];
@@ -186,7 +194,8 @@ function startPendingPasswordReset($user) {
 /**
  * Clear the pending password reset session state.
  */
-function clearPendingPasswordReset() {
+function clearPendingPasswordReset()
+{
     unset($_SESSION['pending_password_reset_user_id']);
     unset($_SESSION['pending_password_reset_email']);
     unset($_SESSION['pending_password_reset_last_sent_at']);
@@ -199,7 +208,8 @@ function clearPendingPasswordReset() {
  *
  * @return array|null The user record, or null if none pending.
  */
-function getPendingPasswordResetUser() {
+function getPendingPasswordResetUser()
+{
     $user_id = $_SESSION['pending_password_reset_user_id'] ?? null;
     if (!$user_id) {
         return null;
@@ -219,7 +229,8 @@ function getPendingPasswordResetUser() {
  *
  * @return int Remaining seconds.
  */
-function getPasswordResetResendRemainingSeconds() {
+function getPasswordResetResendRemainingSeconds()
+{
     $last_sent_at = (int) ($_SESSION['pending_password_reset_last_sent_at'] ?? 0);
     if ($last_sent_at <= 0) {
         return 0;
@@ -236,7 +247,8 @@ function getPasswordResetResendRemainingSeconds() {
  * @param string $password The new plain-text password.
  * @return bool True on success.
  */
-function resetUserPassword($user_id, $password) {
+function resetUserPassword($user_id, $password)
+{
     $db = getDBConnection();
     $hashed_password = hashPassword($password);
     $stmt = $db->prepare("
@@ -258,7 +270,8 @@ function resetUserPassword($user_id, $password) {
  *
  * @return array|null The user record, or null if none pending.
  */
-function getPendingVerificationUser() {
+function getPendingVerificationUser()
+{
     $user_id = $_SESSION['pending_verification_user_id'] ?? null;
     if (!$user_id) {
         return null;
@@ -279,7 +292,8 @@ function getPendingVerificationUser() {
  * @param int $user_id The user ID.
  * @return bool True if the user is a verified developer.
  */
-function isVerifiedDeveloper($user_id) {
+function isVerifiedDeveloper($user_id)
+{
     if (!$user_id) {
         return false;
     }
@@ -325,7 +339,8 @@ function isVerifiedDeveloper($user_id) {
  *
  * @return PDO The database connection.
  */
-function getDevHubDB() {
+function getDevHubDB()
+{
     return getDBConnection();
 }
 
@@ -336,7 +351,8 @@ function getDevHubDB() {
  * @param PDO  $db      Optional database connection.
  * @return array List of tasks with availability metadata.
  */
-function getMiniTasksForUser($user_id, ?PDO $db = null) {
+function getMiniTasksForUser($user_id, ?PDO $db = null)
+{
     $db = $db ?: getDBConnection();
     ensureRewardClaimSchema($db);
 
@@ -415,8 +431,10 @@ function getMiniTasksForUser($user_id, ?PDO $db = null) {
  * @param int    $task_id The task ID.
  * @param string $status  'completed' or 'blocked'.
  * @param PDO    $db      Optional database connection.
+ * @return void
  */
-function logMiniTaskAction($user_id, $task_id, $status, ?PDO $db = null) {
+function logMiniTaskAction($user_id, $task_id, $status, ?PDO $db = null)
+{
     $db = $db ?: getDBConnection();
     $stmt = $db->prepare("
         INSERT INTO user_task_logs (user_id, task_id, status)
@@ -435,7 +453,8 @@ function logMiniTaskAction($user_id, $task_id, $status, ?PDO $db = null) {
  * @return array Result with 'entry' or 'submitted' key.
  * @throws RuntimeException On validation failure.
  */
-function completeMiniTask($user_id, $task_id, array $payload = [], ?PDO $db = null) {
+function completeMiniTask($user_id, $task_id, array $payload = [], ?PDO $db = null)
+{
     $db = $db ?: getDBConnection();
     ensureRewardClaimSchema($db);
 
@@ -474,7 +493,9 @@ function completeMiniTask($user_id, $task_id, array $payload = [], ?PDO $db = nu
 
         if (!empty($task['campaign_id'])) {
             $campaign = boostHubCampaignGet((int) $task['campaign_id'], $db);
-            if (!$campaign) { throw new RuntimeException('This task campaign is unavailable.'); }
+            if (!$campaign) {
+                throw new RuntimeException('This task campaign is unavailable.');
+            }
             boostHubCampaignAssertParticipation($campaign, (int) $user_id, $db);
             $task['campaign'] = $campaign;
         }
@@ -642,7 +663,8 @@ function completeMiniTask($user_id, $task_id, array $payload = [], ?PDO $db = nu
  * @param int $total_count    Total number of reviews.
  * @return float Accuracy percentage (0-100).
  */
-function calculateAccuracyRate($approved_count, $total_count) {
+function calculateAccuracyRate($approved_count, $total_count)
+{
     $approved_count = max(0, (int) $approved_count);
     $total_count = max(0, (int) $total_count);
 
@@ -660,7 +682,8 @@ function calculateAccuracyRate($approved_count, $total_count) {
  * @param int $total_count    Total number of reviews.
  * @return float Rejection ratio (0-1).
  */
-function calculateRejectionRatio($rejected_count, $total_count) {
+function calculateRejectionRatio($rejected_count, $total_count)
+{
     $rejected_count = max(0, (int) $rejected_count);
     $total_count = max(0, (int) $total_count);
 
@@ -677,7 +700,8 @@ function calculateRejectionRatio($rejected_count, $total_count) {
  * @param array $user_or_level_state User record or level state array.
  * @return string The approval lane label.
  */
-function getApprovalLaneLabel($user_or_level_state) {
+function getApprovalLaneLabel($user_or_level_state)
+{
     $level_state = is_array($user_or_level_state) ? $user_or_level_state : getUserLevelState($user_or_level_state);
     return (string) ($level_state['approval_label'] ?? '24-48 hours');
 }
@@ -692,7 +716,8 @@ function getApprovalLaneLabel($user_or_level_state) {
  * @param PDO    $db          Optional database connection.
  * @return array Result with 'success' bool and 'message' string.
  */
-function submitContentFlag($user_id, $target_type, $target_id, $reason = '', ?PDO $db = null) {
+function submitContentFlag($user_id, $target_type, $target_id, $reason = '', ?PDO $db = null)
+{
     $db = $db ?: getDBConnection();
     ensureLevelEngineSchema($db);
 

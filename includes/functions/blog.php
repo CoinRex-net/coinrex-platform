@@ -10,7 +10,8 @@ if (file_exists(__DIR__ . '/../../vendor/parsedown.php')) {
 /**
  * Convert Markdown text to HTML using Parsedown (with fallback).
  */
-function blogMarkdownToHtml(string $markdown): string {
+function blogMarkdownToHtml(string $markdown): string
+{
     if (class_exists('Parsedown')) {
         $parsedown = new Parsedown();
         return $parsedown->text($markdown);
@@ -19,14 +20,16 @@ function blogMarkdownToHtml(string $markdown): string {
     return nl2br(htmlspecialchars($markdown, ENT_QUOTES, 'UTF-8'));
 }
 
-function blogSlugify($text) {
+function blogSlugify($text)
+{
     $text = strtolower(trim((string) $text));
     $text = preg_replace('/[^a-z0-9\s-]/', '', $text);
     $text = preg_replace('/[\s-]+/', '-', $text);
     return trim((string) $text, '-') ?: 'post';
 }
 
-function blogUniqueSlug(PDO $db, $title, $excludeId = 0) {
+function blogUniqueSlug(PDO $db, $title, $excludeId = 0)
+{
     $base = blogSlugify($title);
     $slug = $base;
     $i = 2;
@@ -34,20 +37,27 @@ function blogUniqueSlug(PDO $db, $title, $excludeId = 0) {
         $sql = 'SELECT id FROM blog_posts WHERE slug = ?' . ($excludeId > 0 ? ' AND id <> ?' : '') . ' LIMIT 1';
         $stmt = $db->prepare($sql);
         $params = [$slug];
-        if ($excludeId > 0) $params[] = (int) $excludeId;
+        if ($excludeId > 0) {
+            $params[] = (int) $excludeId;
+        }
         $stmt->execute($params);
-        if (!$stmt->fetch()) return $slug;
+        if (!$stmt->fetch()) {
+            return $slug;
+        }
         $slug = $base . '-' . $i;
         $i++;
     }
 }
 
-function blogReadTime($content) {
+function blogReadTime($content)
+{
     $words = str_word_count(strip_tags((string) $content));
     return max(1, (int) ceil($words / 200));
 }
 
-function blogFeaturedImageUrl($path): string {
+function blogFeaturedImageUrl($path): string
+{
+
     $path = trim((string) $path);
     if ($path === '') {
         return '';
@@ -60,7 +70,9 @@ function blogFeaturedImageUrl($path): string {
     return rtrim((string) BASE_URL, '/') . '/' . ltrim($path, '/');
 }
 
-function blogDeleteFeaturedImage(?string $path): void {
+function blogDeleteFeaturedImage(?string $path): void
+{
+
     $path = trim((string) $path);
     if ($path === '' || preg_match('#^https?://#i', $path)) {
         return;
@@ -73,7 +85,9 @@ function blogDeleteFeaturedImage(?string $path): void {
     }
 }
 
-function blogUploadFeaturedImage(array $file, string $current = ''): string {
+function blogUploadFeaturedImage(array $file, string $current = ''): string
+{
+
     $error = (int) ($file['error'] ?? UPLOAD_ERR_NO_FILE);
     if ($error === UPLOAD_ERR_NO_FILE) {
         return $current;
@@ -119,14 +133,12 @@ function blogUploadFeaturedImage(array $file, string $current = ''): string {
     $ratio = min(1, $maxWidth / max(1, $sourceWidth), $maxHeight / max(1, $sourceHeight));
     $targetWidth = max(1, (int) floor($sourceWidth * $ratio));
     $targetHeight = max(1, (int) floor($sourceHeight * $ratio));
-
     $target = imagecreatetruecolor($targetWidth, $targetHeight);
     imagealphablending($target, true);
     imagesavealpha($target, true);
     $transparent = imagecolorallocatealpha($target, 0, 0, 0, 127);
     imagefilledrectangle($target, 0, 0, $targetWidth, $targetHeight, $transparent);
     imagecopyresampled($target, $source, 0, 0, 0, 0, $targetWidth, $targetHeight, $sourceWidth, $sourceHeight);
-
     $directory = BASE_PATH . '/uploads/blog/' . date('Y');
     if (!is_dir($directory) && !mkdir($directory, 0755, true) && !is_dir($directory)) {
         imagedestroy($source);
@@ -141,10 +153,8 @@ function blogUploadFeaturedImage(array $file, string $current = ''): string {
     $saved = $useWebp
         ? imagewebp($target, $destination, 82)
         : imagejpeg($target, $destination, 82);
-
     imagedestroy($source);
     imagedestroy($target);
-
     if (!$saved || !is_file($destination)) {
         throw new RuntimeException('Post image could not be saved.');
     }
@@ -155,8 +165,11 @@ function blogUploadFeaturedImage(array $file, string $current = ''): string {
 
     return '/uploads/blog/' . date('Y') . '/' . $filename;
 }
-function blogGetLatest($limit = 3) {
-    if (!tableExists('blog_posts')) return [];
+function blogGetLatest($limit = 3)
+{
+    if (!tableExists('blog_posts')) {
+        return [];
+    }
     $db = getDBConnection();
     $stmt = $db->prepare("SELECT id,title,slug,excerpt,featured_image,published_at,created_at FROM blog_posts WHERE status='published' ORDER BY COALESCE(published_at, created_at) DESC LIMIT ?");
     $stmt->bindValue(1, (int) $limit, PDO::PARAM_INT);
@@ -164,7 +177,9 @@ function blogGetLatest($limit = 3) {
     return $stmt->fetchAll() ?: [];
 }
 
-function blogAdPlacementOptions(): array {
+function blogAdPlacementOptions(): array
+{
+
     return [
         'blog_leaderboard' => 'Blog - Leaderboard',
         'blog_infeed' => 'Blog - In-feed',
@@ -175,9 +190,11 @@ function blogAdPlacementOptions(): array {
     ];
 }
 
-function blogEnsureHubAdPlacements(PDO $db): bool {
-    if (!tableExists('blog_ads')) return false;
-
+function blogEnsureHubAdPlacements(PDO $db): bool
+{
+    if (!tableExists('blog_ads')) {
+        return false;
+    }
     try {
         $stmt = $db->query("SHOW COLUMNS FROM blog_ads LIKE 'placement'");
         $column = $stmt ? $stmt->fetch() : null;
@@ -193,8 +210,11 @@ function blogEnsureHubAdPlacements(PDO $db): bool {
         return false;
     }
 }
-function blogGetAdByPlacement(PDO $db, string $placement): ?array {
-    if (!tableExists('blog_ads')) return null;
+function blogGetAdByPlacement(PDO $db, string $placement): ?array
+{
+    if (!tableExists('blog_ads')) {
+        return null;
+    }
     $sql = "SELECT * FROM blog_ads
             WHERE placement = ?
               AND is_active = 1
@@ -249,8 +269,11 @@ function blogRenderSponsorSpotlight(?array $ad, string $surface = 'hub', string 
     <?php
     return (string) ob_get_clean();
 }
-function blogGetRandomAdByPlacement(PDO $db, string $placement): ?array {
-    if (!tableExists('blog_ads')) return null;
+function blogGetRandomAdByPlacement(PDO $db, string $placement): ?array
+{
+    if (!tableExists('blog_ads')) {
+        return null;
+    }
     $sql = "SELECT * FROM blog_ads
             WHERE placement = ?
               AND is_active = 1
@@ -308,7 +331,8 @@ function blogRenderAadsUnit(string $surface = 'site'): string {
  * Render exactly one sponsor source in a shared slot. When both an admin ad
  * and A-ADS are available, choose one with an even per-request shuffle.
  */
-function blogRenderRotatingSponsorSlot(?array $admin_ad, string $surface = 'site', string $label = 'Sponsor spotlight'): string {
+function blogRenderRotatingSponsorSlot(?array $admin_ad, string $surface = 'site', string $label = 'Sponsor spotlight'): string
+{
     $aads_html = blogRenderAadsUnit($surface);
     $has_admin_ad = !empty($admin_ad);
     $has_aads = trim($aads_html) !== '';

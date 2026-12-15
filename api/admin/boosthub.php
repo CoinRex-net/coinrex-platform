@@ -1,4 +1,5 @@
 <?php
+
 /**
  * BoostHub Admin API — AJAX CRUD
  * Handles: list tasks, create/update task, delete task, toggle active, review submissions
@@ -65,7 +66,7 @@ try {
         $action = trim((string) ($_GET['action'] ?? ''));
 
         if ($action === 'reviews') {
-            // Return pending evidence submissions
+// Return pending evidence submissions
             $campaign_id = max(0, (int) ($_GET['campaign_id'] ?? 0));
             $rows = adminRewardGetBoosthubReviewRows($db);
             if ($campaign_id > 0) {
@@ -76,13 +77,12 @@ try {
         }
 
         if ($action === 'all_evidence') {
-            // Return all evidence with pagination and filtering
+// Return all evidence with pagination and filtering
             $task_category = trim((string) ($_GET['task_category'] ?? 'all'));
             $status_filter = trim((string) ($_GET['status'] ?? 'all'));
             $page = max(1, (int) ($_GET['page'] ?? 1));
             $perPage = max(1, min(100, (int) ($_GET['per_page'] ?? 20)));
             $user_id = max(0, (int) ($_GET['user_id'] ?? 0));
-
             $result = adminRewardGetBoosthubAllEvidence($db, $task_category, $status_filter, $page, $perPage, $user_id);
             boostHubJsonResponse([
                 'success' => true,
@@ -192,12 +192,16 @@ try {
         // ── Toggle active ──
         if ($action === 'toggle') {
             $task_id = (int) ($_POST['task_id'] ?? 0);
-            if ($task_id <= 0) throw new RuntimeException('Invalid task ID.');
+            if ($task_id <= 0) {
+                throw new RuntimeException('Invalid task ID.');
+            }
 
             $stmt = $db->prepare("SELECT is_active FROM mini_tasks WHERE id = ? AND task_group = 'boosthub'");
             $stmt->execute([$task_id]);
             $task = $stmt->fetch();
-            if (!$task) throw new RuntimeException('Task not found.');
+            if (!$task) {
+                throw new RuntimeException('Task not found.');
+            }
 
             $new_active = empty($task['is_active']) ? 1 : 0;
             $stmt = $db->prepare("UPDATE mini_tasks SET is_active = ? WHERE id = ?");
@@ -211,7 +215,9 @@ try {
         // ── Delete ──
         if ($action === 'delete') {
             $task_id = (int) ($_POST['task_id'] ?? 0);
-            if ($task_id <= 0) throw new RuntimeException('Invalid task ID.');
+            if ($task_id <= 0) {
+                throw new RuntimeException('Invalid task ID.');
+            }
 
             $stmt = $db->prepare("DELETE FROM mini_tasks WHERE id = ? AND task_group = 'boosthub'");
             $stmt->execute([$task_id]);
@@ -223,7 +229,9 @@ try {
         // ── Delete evidence ──
         if ($action === 'delete_evidence') {
             $log_id = (int) ($_POST['id'] ?? ($_GET['id'] ?? 0));
-            if ($log_id <= 0) throw new RuntimeException('Invalid evidence ID.');
+            if ($log_id <= 0) {
+                throw new RuntimeException('Invalid evidence ID.');
+            }
 
             $stmt = $db->prepare("DELETE FROM user_task_logs WHERE id = ?");
             $stmt->execute([$log_id]);
@@ -261,7 +269,6 @@ try {
     }
 
     throw new RuntimeException('Method not allowed.');
-
 } catch (Throwable $e) {
     http_response_code(400);
     while (ob_get_level() > 0) {

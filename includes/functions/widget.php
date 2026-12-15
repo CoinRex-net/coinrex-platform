@@ -1,13 +1,16 @@
 <?php
+
 /**
  * CoinRex embeddable widget helpers.
  */
 
-function coinrexWidgetBase64UrlEncode($value) {
+function coinrexWidgetBase64UrlEncode($value)
+{
     return rtrim(strtr(base64_encode((string) $value), '+/', '-_'), '=');
 }
 
-function coinrexWidgetBase64UrlDecode($value) {
+function coinrexWidgetBase64UrlDecode($value)
+{
     $value = strtr((string) $value, '-_', '+/');
     $padding = strlen($value) % 4;
     if ($padding > 0) {
@@ -18,14 +21,16 @@ function coinrexWidgetBase64UrlDecode($value) {
     return $decoded === false ? '' : $decoded;
 }
 
-function coinrexWidgetNormalizeSlug($slug) {
+function coinrexWidgetNormalizeSlug($slug)
+{
     $slug = strtolower(trim((string) $slug));
     $slug = preg_replace('/[^a-z0-9\-]+/', '-', $slug);
     $slug = preg_replace('/-+/', '-', (string) $slug);
     return trim((string) $slug, '-');
 }
 
-function coinrexWidgetNormalizeDomain($domain) {
+function coinrexWidgetNormalizeDomain($domain)
+{
     $domain = strtolower(trim((string) $domain));
     if ($domain === '') {
         return '';
@@ -48,7 +53,8 @@ function coinrexWidgetNormalizeDomain($domain) {
     return $host;
 }
 
-function coinrexWidgetNormalizeDomainsInput($input) {
+function coinrexWidgetNormalizeDomainsInput($input)
+{
     if (is_array($input)) {
         $parts = $input;
     } else {
@@ -66,7 +72,8 @@ function coinrexWidgetNormalizeDomainsInput($input) {
     return $domains;
 }
 
-function coinrexWidgetGetRequestOrigin() {
+function coinrexWidgetGetRequestOrigin()
+{
     $origin = trim((string) ($_SERVER['HTTP_ORIGIN'] ?? ''));
     if ($origin !== '') {
         return $origin;
@@ -85,7 +92,8 @@ function coinrexWidgetGetRequestOrigin() {
     return strtolower($parts['scheme']) . '://' . strtolower($parts['host']);
 }
 
-function coinrexWidgetGetOriginHost($origin = null) {
+function coinrexWidgetGetOriginHost($origin = null)
+{
     $origin = $origin === null ? coinrexWidgetGetRequestOrigin() : trim((string) $origin);
     if ($origin === '') {
         return '';
@@ -99,7 +107,8 @@ function coinrexWidgetGetOriginHost($origin = null) {
     return coinrexWidgetNormalizeDomain($host);
 }
 
-function coinrexWidgetOriginIsAllowed($origin, array $allowed_domains) {
+function coinrexWidgetOriginIsAllowed($origin, array $allowed_domains)
+{
     $origin_host = coinrexWidgetGetOriginHost($origin);
     if ($origin_host === '') {
         return false;
@@ -119,7 +128,8 @@ function coinrexWidgetOriginIsAllowed($origin, array $allowed_domains) {
     return false;
 }
 
-function coinrexWidgetIsoTimestamp($value) {
+function coinrexWidgetIsoTimestamp($value)
+{
     $timestamp = $value ? strtotime((string) $value) : false;
     if ($timestamp === false) {
         $timestamp = time();
@@ -128,7 +138,8 @@ function coinrexWidgetIsoTimestamp($value) {
     return gmdate('Y-m-d\TH:i:s\Z', $timestamp);
 }
 
-function coinrexWidgetBuildThemeContract() {
+function coinrexWidgetBuildThemeContract()
+{
     return [
         'customizable' => ['bg', 'opacity', 'blur', 'radius', 'shadow', 'spacing'],
         'locked_brand_tokens' => ['royal_blue', 'gold_stars', 'white_typography', 'logo_styling', 'verification_badge_colors'],
@@ -150,7 +161,8 @@ function coinrexWidgetBuildThemeContract() {
     ];
 }
 
-function coinrexWidgetGetSecret() {
+function coinrexWidgetGetSecret()
+{
     $secret = trim((string) (getenv('COINREX_WIDGET_SECRET') ?: ''));
     if ($secret !== '') {
         return $secret;
@@ -164,7 +176,8 @@ function coinrexWidgetGetSecret() {
     return ENVIRONMENT === 'production' ? '' : 'coinrex-dev-widget-secret';
 }
 
-function coinrexGenerateWidgetToken($slug, array $allowed_domains, $ttl_seconds = null, array $extra = []) {
+function coinrexGenerateWidgetToken($slug, array $allowed_domains, $ttl_seconds = null, array $extra = [])
+{
     $secret = coinrexWidgetGetSecret();
     $slug = coinrexWidgetNormalizeSlug($slug);
     $allowed_domains = array_values(array_filter(array_map('coinrexWidgetNormalizeDomain', $allowed_domains)));
@@ -192,7 +205,8 @@ function coinrexGenerateWidgetToken($slug, array $allowed_domains, $ttl_seconds 
     return $encoded_payload . '.' . $signature;
 }
 
-function coinrexValidateWidgetToken($token) {
+function coinrexValidateWidgetToken($token)
+{
     $token = trim((string) $token);
     if ($token === '') {
         return ['valid' => false, 'message' => 'Widget token is required.', 'payload' => null];
@@ -235,14 +249,16 @@ function coinrexValidateWidgetToken($token) {
     return ['valid' => true, 'message' => 'Token valid.', 'payload' => $payload];
 }
 
-function coinrexWidgetSendSecurityHeaders() {
+function coinrexWidgetSendSecurityHeaders()
+{
     header('X-Content-Type-Options: nosniff');
     header('Referrer-Policy: strict-origin-when-cross-origin');
     header('X-Frame-Options: SAMEORIGIN');
     header('Cross-Origin-Resource-Policy: cross-origin');
 }
 
-function coinrexWidgetSendCorsHeaders($origin = '*') {
+function coinrexWidgetSendCorsHeaders($origin = '*')
+{
     $origin = trim((string) $origin);
     if ($origin === '') {
         return;
@@ -255,7 +271,8 @@ function coinrexWidgetSendCorsHeaders($origin = '*') {
     header('Access-Control-Allow-Origin: ' . $origin);
 }
 
-function coinrexWidgetClientFingerprint($scope = '') {
+function coinrexWidgetClientFingerprint($scope = '')
+{
     $scope = trim((string) $scope);
     $ip = getClientIpAddress();
     $ua = trim((string) ($_SERVER['HTTP_USER_AGENT'] ?? 'unknown'));
@@ -263,7 +280,8 @@ function coinrexWidgetClientFingerprint($scope = '') {
     return hash('sha256', implode('|', [$scope, $ip, $ua, $origin_host]));
 }
 
-function coinrexWidgetEnforceRateLimit($bucket, $identifier, $limit, $window_seconds = 60) {
+function coinrexWidgetEnforceRateLimit($bucket, $identifier, $limit, $window_seconds = 60)
+{
     $bucket = trim((string) $bucket);
     $identifier = trim((string) $identifier);
     $limit = max(1, (int) $limit);
@@ -321,7 +339,8 @@ function coinrexWidgetEnforceRateLimit($bucket, $identifier, $limit, $window_sec
     }
 }
 
-function coinrexWidgetGetProjectRatingBySlug($slug, ?PDO $db = null) {
+function coinrexWidgetGetProjectRatingBySlug($slug, ?PDO $db = null)
+{
     $slug = coinrexWidgetNormalizeSlug($slug);
     if ($slug === '' || !tableHasColumn('projects', 'slug')) {
         return null;
@@ -372,7 +391,8 @@ function coinrexWidgetGetProjectRatingBySlug($slug, ?PDO $db = null) {
     ];
 }
 
-function coinrexWidgetBuildWidgetPayload(array $rating_payload) {
+function coinrexWidgetBuildWidgetPayload(array $rating_payload)
+{
     $theme_contract = coinrexWidgetBuildThemeContract();
 
     return array_merge($rating_payload, [

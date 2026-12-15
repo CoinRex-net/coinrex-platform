@@ -1,7 +1,9 @@
 <?php
+
 /** Auto-split from legacy functions.php */
 
-function validateReviewerRegistrationSubmission($full_name, $email, $password, $confirm_password, $referral_code = null, $terms_accepted = false) {
+function validateReviewerRegistrationSubmission($full_name, $email, $password, $confirm_password, $referral_code = null, $terms_accepted = false)
+{
     $full_name = sanitize($full_name);
     $email = normalizeEmail($email);
     $password = (string) $password;
@@ -51,7 +53,8 @@ function validateReviewerRegistrationSubmission($full_name, $email, $password, $
     ];
 }
 
-function establishAuthenticatedSession($user, $remember = false) {
+function establishAuthenticatedSession($user, $remember = false)
+{
     $db = getDBConnection();
     ensureRememberMeSchema($db);
 
@@ -84,7 +87,8 @@ function establishAuthenticatedSession($user, $remember = false) {
     }
 }
 
-function ensureRememberMeSchema(?PDO $db = null) {
+function ensureRememberMeSchema(?PDO $db = null)
+{
     // Restored schemas are managed separately from application requests.
     if (strtolower((string) getenv('COINREX_AUTO_SCHEMA')) === 'false') {
         return true;
@@ -122,7 +126,8 @@ function ensureRememberMeSchema(?PDO $db = null) {
     $schema_ready = true;
 }
 
-function rememberMeColumnsExist(?PDO $db = null, array $columns = ['remember_token_hash', 'remember_token_expires_at']) {
+function rememberMeColumnsExist(?PDO $db = null, array $columns = ['remember_token_hash', 'remember_token_expires_at'])
+{
     $db = $db ?: getDBConnection();
     $placeholders = implode(',', array_fill(0, count($columns), '?'));
 
@@ -141,7 +146,8 @@ function rememberMeColumnsExist(?PDO $db = null, array $columns = ['remember_tok
     return count(array_intersect($columns, $found_columns)) === count($columns);
 }
 
-function setRememberMeCookie($token, $expires_at) {
+function setRememberMeCookie($token, $expires_at)
+{
     $is_https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
         || (isset($_SERVER['SERVER_PORT']) && (int) $_SERVER['SERVER_PORT'] === 443)
         || strtolower(trim($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '')) === 'https';
@@ -156,7 +162,8 @@ function setRememberMeCookie($token, $expires_at) {
     $_COOKIE[REMEMBER_ME_COOKIE_NAME] = $token;
 }
 
-function clearRememberMeCookie() {
+function clearRememberMeCookie()
+{
     $is_https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
         || (isset($_SERVER['SERVER_PORT']) && (int) $_SERVER['SERVER_PORT'] === 443)
         || strtolower(trim($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '')) === 'https';
@@ -171,7 +178,9 @@ function clearRememberMeCookie() {
     unset($_COOKIE[REMEMBER_ME_COOKIE_NAME]);
 }
 
-function clearRememberMeTokenForUser($user_id, ?PDO $db = null) {
+/** @return void */
+function clearRememberMeTokenForUser($user_id, ?PDO $db = null)
+{
     $user_id = (int) $user_id;
     if ($user_id <= 0) {
         clearRememberMeCookie();
@@ -194,7 +203,9 @@ function clearRememberMeTokenForUser($user_id, ?PDO $db = null) {
     clearRememberMeCookie();
 }
 
-function clearRememberMeTokenByCookie(?PDO $db = null) {
+/** @return void */
+function clearRememberMeTokenByCookie(?PDO $db = null)
+{
     $raw_token = (string) ($_COOKIE[REMEMBER_ME_COOKIE_NAME] ?? '');
     if ($raw_token === '') {
         clearRememberMeCookie();
@@ -218,7 +229,9 @@ function clearRememberMeTokenByCookie(?PDO $db = null) {
     clearRememberMeCookie();
 }
 
-function issueRememberMeToken($user_id, ?PDO $db = null) {
+/** @return bool */
+function issueRememberMeToken($user_id, ?PDO $db = null)
+{
     $user_id = (int) $user_id;
     if ($user_id <= 0) {
         return false;
@@ -245,7 +258,9 @@ function issueRememberMeToken($user_id, ?PDO $db = null) {
     return true;
 }
 
-function refreshRememberMeTokenIfPresent($user_id, ?PDO $db = null) {
+/** @return bool */
+function refreshRememberMeTokenIfPresent($user_id, ?PDO $db = null)
+{
     $user_id = (int) $user_id;
     $raw_token = (string) ($_COOKIE[REMEMBER_ME_COOKIE_NAME] ?? '');
 
@@ -276,7 +291,9 @@ function refreshRememberMeTokenIfPresent($user_id, ?PDO $db = null) {
     return false;
 }
 
-function touchAuthenticatedUserActivity($user_id, ?PDO $db = null) {
+/** @return bool */
+function touchAuthenticatedUserActivity($user_id, ?PDO $db = null)
+{
     $user_id = (int) $user_id;
     if ($user_id <= 0) {
         return false;
@@ -298,7 +315,8 @@ function touchAuthenticatedUserActivity($user_id, ?PDO $db = null) {
     return true;
 }
 
-function restoreRememberedSession() {
+function restoreRememberedSession()
+{
     $raw_token = (string) ($_COOKIE[REMEMBER_ME_COOKIE_NAME] ?? '');
     if ($raw_token === '') {
         return false;
@@ -334,7 +352,8 @@ function restoreRememberedSession() {
     return true;
 }
 
-function userAuthIdentityVerified(array $user) {
+function userAuthIdentityVerified(array $user)
+{
     if (($user['status'] ?? '') !== 'active') {
         return false;
     }
@@ -351,16 +370,17 @@ function userAuthIdentityVerified(array $user) {
     return (int) ($user['email_verified'] ?? 0) === 1;
 }
 
-function loginUser($email, $password, $remember = false) {
+function loginUser($email, $password, $remember = false)
+{
     $db = getDBConnection();
     $email = normalizeEmail($email);
-    
+
     $user = getUserByEmail($email);
-    
+
     if (!$user) {
         return ['success' => false, 'message' => 'Invalid email or password'];
     }
-    
+
     if ($user['status'] !== 'active') {
         return ['success' => false, 'message' => 'Your account is ' . $user['status']];
     }
@@ -368,13 +388,13 @@ function loginUser($email, $password, $remember = false) {
     if ((int) ($user['login_attempts'] ?? 0) >= ANTI_FARM_MAX_LOGIN_ATTEMPTS) {
         return ['success' => false, 'message' => 'Too many failed login attempts. Please reset your password or contact support.'];
     }
-    
+
     if (!verifyPassword($password, $user['password'])) {
         // Update login attempts
         $update = "UPDATE users SET login_attempts = login_attempts + 1 WHERE id = ?";
         $stmt = $db->prepare($update);
         $stmt->execute([$user['id']]);
-        
+
         return ['success' => false, 'message' => 'Invalid email or password'];
     }
 
@@ -393,9 +413,9 @@ function loginUser($email, $password, $remember = false) {
             'otp_sent' => $verification_mail['success'],
         ];
     }
-    
+
     establishAuthenticatedSession($user, $remember);
-    
+
     return [
         'success' => true,
         'user' => [
@@ -409,7 +429,8 @@ function loginUser($email, $password, $remember = false) {
     ];
 }
 
-function isLoggedIn() {
+function isLoggedIn()
+{
     if (isset($_SESSION['user_id'])) {
         $user_id = (int) $_SESSION['user_id'];
         if ($user_id <= 0) {
@@ -439,7 +460,8 @@ function isLoggedIn() {
     return restoreRememberedSession();
 }
 
-function revokeRexSignerSessionsForLogout(PDO $db, int $user_id, int $preferred_session_id = 0): void {
+function revokeRexSignerSessionsForLogout(PDO $db, int $user_id, int $preferred_session_id = 0): void
+{
     if ($user_id <= 0 || !function_exists('tableExists') || !tableExists('rex_signer_sessions')) {
         return;
     }
@@ -527,7 +549,8 @@ function revokeRexSignerSessionsForLogout(PDO $db, int $user_id, int $preferred_
     }
 }
 
-function logoutUser() {
+function logoutUser()
+{
     $db = getDBConnection();
 
     if (isset($_SESSION['user_id'])) {
